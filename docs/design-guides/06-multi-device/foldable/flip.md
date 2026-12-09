@@ -1,0 +1,252 @@
+---
+title: "阔折叠"
+object_id: "flip-0000002321233974"
+catalog: "doccenter-ux-design"
+category_path: ["针对多设备设计", "折叠屏", "阔折叠"]
+source_url: "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/flip-0000002321233974"
+source_format: "official-md"
+version: "latest"
+synced_at: "2026-12-09T08:29:23Z"
+---
+
+# 阔折叠
+
+阔折叠手机是折叠手机的一种，以其宽阔的横向视窗为核心特征，展开态接近书本比例，旨在提供更符合人类视觉习惯的宽屏体验。相较于内屏，外屏幕尺寸较小，对应用的显示和操作要求更高，需要有针对性的设计，确保应用在不同折叠形态间均能提供直观、舒适的交互体验。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/29/v3/uN7jmNSgTcu76gQmE_-SgQ/zh-cn_image_0000002355099621.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=A763D8A370542591D321307B0FEA2DBE5740166146A2C7444F2830B26A77E4FC "点击放大")
+
+## 通用基础体验设计
+
+### 布局完整
+
+设备在折叠、展开或横竖屏切换时，应用窗口中的图片、视频等界面元素应避免出现错位、截断、变形模糊等问题。
+
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/5b/v3/mhCY44WgRBOYj6oYXkZB8g/zh-cn_image_0000002321100904.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=967FB23F3D0935F59EAF758278AE25E3C8726A4E87C39DBB2719940F7C0F07A8 "点击放大")|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/73/v3/uSht71IvQZq223bozqcUVw/zh-cn_image_0000002355219445.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=4D16640F2C9843C53B5C1E5E5D74C01A67AA11DBAE6062A5A96F9B01739C8F8B "点击放大")|
+|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/0e/v3/1N1AALUpR3yt_fGYi_0QbQ/zh-cn_image_0000002321260736.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=B4DCD103E8B944A8503E1E409998ADD699EDF2CE76C4EACE1FBD94E232B11B98 "点击放大") 不推荐（弹框截断）|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/41/v3/gINxl0hXRmCvnRMvxokxOQ/zh-cn_image_0000002355099641.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=A148DF68BEDECEB2084F3184F72B46E3151D609A028712FEEBE0C4009BBA4FC4 "点击放大") 不推荐（视频截断、元素重叠）|
+
+外屏文字、图标大小应与内屏保持一致。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/c8/v3/RMPyqXJtQAGTywVQl6MJQg/zh-cn_image_0000002321100920.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=B7BEFF6A6278232172326CCBCFFB49FB2E41410C88A9BC327995500586D7618F "点击放大")
+
+### 导航条适配
+
+外屏无需显示导航条，同时不显示导航条所占的纵向空间。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/ed/v3/EWhQg7fQS1ePqTl93Zo6Wg/zh-cn_image_0000002355219457.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=994A410A02E1DCA1270E03BB0A300460D33E3134256C655C68865D8F3AB41A2E "点击放大")
+
+### 状态栏适配
+
+外屏状态栏应隐藏，释放其所占用的纵向空间，增加内容显示区域。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/5a/v3/9_i7NbMtS46dFt13uWVAHg/zh-cn_image_0000002321260740.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=0F6F840FB8BC285CC3EE8DFC7711436086B299E514705B002503920FD1B97D84 "点击放大")
+
+### 多窗适配
+
+Pura X 外屏不支持悬浮窗、分屏功能，内屏已经形成的悬浮窗或分屏，设备折叠后焦点窗口外屏全屏打开，非焦点窗口退后台。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/0f/v3/4rnLA1ZaQvexalEqvNxdNw/zh-cn_image_0000002355099645.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=9BAC6D0B2B9CDD1A6FEED72C5A5FB3147B8CA985F8245990170A2DAB25761B37 "点击放大")
+
+### 画中画适配
+
+外屏支持画中画功能，通过点击画中画按钮、视频详情上滑退出应用等方式可启动画中画。
+
+内屏已经打开画中画，设备折叠进入外屏画中画接续不中断。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/10/v3/52XWwAMpTQeIQ_dCMjVLQw/zh-cn_image_0000002321100924.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=580A5974A5AE2B3D857E5BCBEC44B05098BA62A6BD1C241BC704EA5494780081 "点击放大")
+
+### 通用应用架构
+
+应用的基础布局结构一般为：
+
+* 标题区：大标题、子页签、搜索图标等都在顶部标题区域显示。
+* 内容区：内容区显示页面的主要内容，常见的内容区有列表、宫格、瀑布流等布局。
+* 底部区 (可选)：底部操作区域，常见为底 tab、工具栏，底部区域为可选区域。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/df/v3/M0kYKzsdShaOEYm32qO4jw/zh-cn_image_0000002355219497.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=96DBE8732D3061A1FD67C8E978B50BCF8029F28B95BF98FECE8EE60119BB19E9 "点击放大")
+
+(内屏通用架构)
+
+外屏应与内屏保持一致的应用架构，保证功能和显示完整可交互。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/d8/v3/WO7cKGccTRqJJTr2A-9lYQ/zh-cn_image_0000002321260784.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=63EC0E8ED6858D9F80E734D0EF749EEE642BCADD59ADE9A7E3AC342D5B4BC7DC "点击放大")
+
+(外屏通用架构)
+
+**瀑布流布局**
+
+* 设备折叠，应用界面遵循基础的布局结构不变，确保功能正常操作。
+* 窗口高度发生变化，界面上可滑动的内容溢出到屏幕外，滚动页面查看。滑动过程中，顶部与底部结构如标题栏、底部导航栏可临时隐藏。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/9f/v3/La17oocbQXGvwlNdFzr4SA/zh-cn_image_0000002355099709.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=E6C077A44ABCA53302A31FCF85DE1D2959CAA430C0908B6741D76B0ACF44A663 "点击放大")
+
+**固定布局**
+
+外屏固定布局应用，界面内元素需支持一定的压缩和变形，在确保功能完整、可交互的前提下保证内容完整显示。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/f0/v3/AIbV2vtnS52-r8mjJf1QWQ/zh-cn_image_0000002321100996.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=5FBDB18525B83C8B0B7CF5A5701037ED55ED500411C73B90B9CFD92436A03CAC "点击放大")
+
+### 滑动沉浸
+
+旨在消除复杂界面对内容主体的干扰，通过动态的交互响应建立"无界"的操作体验。在浏览型页面中，可采用滑动或点击的方式，将顶部或底部的标题栏、导航栏等控件隐藏或弱化处理，以提供更大的信息显示量。此设计旨在提供更好的沉浸感视觉体验，适用于新闻阅读、社交通讯、便捷生活、电商购物、商务办公等场景。
+
+**滑动沉浸适配规则**
+
+考虑到设备种类繁多，小尺寸屏幕设备上，沉浸浏览可以更好地发挥价值。因此提供以下组合判断条件，将屏幕尺寸分为以下两个区间，以判断不同尺寸的设备分别适用于何种沉浸浏览类型，以确保在合适的设备上提供最优的用户体验，同时兼顾不同设备的适配性需求。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/73/v3/myCH_8LLRnKo41xnbw8IqA/zh-cn_image_0000002602612301.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=859A2AEC1E170AE180491587BBB218F41B1F031AB69CB7703521DD1C068AC5B4 "点击放大")
+
+**交互范式**
+
+|  |类别|说明|
+|:---|:-----------------------|:---------------|
+|触发方式|上滑隐藏底 Tab/工具栏/标题栏；下滑恢复显示|适用于新闻资讯、信息流等通用场景|
+|触发方式|下滑隐藏；上滑或点击恢复显示|适用于短信、聊天记录场景|
+|触发方式|点击隐藏；再次点击恢复显示|适用于小说阅读器场景|
+
+**一、滑动隐藏**
+
+1. 上滑时隐藏，下滑时恢复显示，滑动页面至顶部或底部时恢复显示。此方式适用于新闻资讯、信息流等通用场景。
+
+2. 下滑时隐藏，上滑时恢复显示，滑动页面至顶部或底部时恢复显示。业务也可根据需要采用下滑隐藏，上滑不恢复，点击页面恢复显示的交互方式。此方式适用于短信、聊天记录等浏览更多内容时需要下滑页面的场景。
+
+**二、点击隐藏**
+
+点击隐藏，再次点击即可恢复显示。此方式适用于小说阅读器等场景。
+
+**沉浸类型**
+
+范式一：全部隐藏
+
+滑动或点击应用内容区，同时隐藏顶部和底部的控件，以帮助用户更加专注于页面内容，避免受到非必要元素的干扰，提升浏览沉浸感。此范式适用于新闻阅读、浏览器、资讯详情页等场景。本场景的开发指南，请参阅[滑动沉浸式浏览](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-purax-guide#section28531824202114)。
+
+|--------------------------------------|--------------------------------------|--------------------------|
+| | | |
+|上滑同时隐藏，触底时同时恢复显示；下滑一并恢复显示 (仅作 Demo 演示)|上滑分段隐藏，触底时同时恢复显示；下滑同时恢复显示 (仅作 Demo 演示)|点击隐藏，再次点击恢复显示 (仅作 Demo 演示)|
+
+范式二：局部隐藏
+
+滑动应用内容区，隐藏部分顶部栏或底部栏，以增加内容区域可视空间，同时保留轻量级内容，帮助用户更快速地获取信息，提升浏览效率。此范式适用于列表、信息流等场景。
+
+|---------------------------|-----------------------|
+| | |
+|悬浮按钮置顶后，固定顶部显示 (仅作 Demo 演示)|底部悬浮按钮固定显示 (仅作 Demo 演示)|
+
+范式三：渐变模糊
+
+滑动应用内容区，隐藏部分顶部栏或底部栏，以增加内容区域可视空间，同时保留轻量级内容，帮助用户更快速地获取信息，提升浏览效率。此范式适用于列表、信息流等场景。
+
+### 横幅 Banner 适配
+
+应用横幅 Banner 区域在屏幕顶部沉浸式显示，外屏应用横幅 Banner 尺寸需要进行一定的压缩，最大高度不超过屏幕高度的 60% ，压缩后需要确保图片、文字不变形，核心内容在窗口完整显示，例如视频应用。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/92/v3/MAkWEY8zSCmckVIx487oww/zh-cn_image_0000002323816076.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=5106AB88E3E3E39FCF086E3ACD57079BE8D8BA286C947AC93B00CEAAE6972FDC "点击放大")
+
+## 组件适配
+
+### 标题栏
+
+外屏应用大标题切为小标题显示，以减少留白区域，增加核心内容显示空间。
+
+本场景的开发指南，请参阅[标题栏外屏适配](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/ts-basic-components-navigation#title)。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/d5/v3/BoV0zft0R9WhC4amMHGUOw/zh-cn_image_0000002321260816.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=17CF01C3F08A296F41DC9E3B8633E7A8155B65155E21407492E4F6DC71FEA62A "点击放大")
+
+### 搜索框
+
+外屏应用搜索框切换为搜索图标，与标题栏同行显示。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/18/v3/AAE_fUHlSMu_mJT_zRkbaQ/zh-cn_image_0000002355099717.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=1E84C61B4CF00ECB66EB14601E7C5077A000ADF402799F6E770E193C43B75309 "点击放大")
+
+### 索引条
+
+外屏采用分段式索引条，长按指定分段可滑动选取具体字母进行索引。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/51/v3/g5KeIgvORYGSWAc99ZJixw/zh-cn_image_0000002321101008.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=7485BEEFF99685A6F09E196E91B5B5D06AD395710CFF14A541913920966BE05F "点击放大")
+
+### 弹出框
+
+建议调用系统的弹出框控件，以便更好地适配不同的屏幕尺寸，保持体验的一致性。
+
+弹出框包括系统弹窗、隐私声明、权限弹窗、提示弹窗、Toast、运营类弹窗等。
+
+外屏弹出框需在屏幕内完整显示，包括弹框主体及弹框主体外的交互对象 (按钮等)，弹出框在外屏显示的最大高度不超过屏幕高度的 90% 。
+
+本场景的开发指南，请参阅[弹出框适配](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-purax-guide)。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/8d/v3/2e3Av45yTi6TNYaWUrbrhQ/zh-cn_image_0000002357735057.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=42FDC6964474BFA019298C65C87DB8A0FC8319AA29A4CACE16444BACB5C142C1 "点击放大")
+
+### 半模态
+
+半模态控件在外屏需要保持功能完整，超出窗口的内容支持可滑动，最大尺寸为距离窗口顶部 8vp。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/02/v3/_Rt9OYx8SLKctcfSfN51Xg/zh-cn_image_0000002323820932.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=16CC29433A99182C93491090508406A7F60E5DEF61EADFBA58CD0D7BFE7620CD "点击放大")
+
+## 典型场景
+
+### 图文详情页
+
+**单图**
+
+外屏上图下文形式的内容详情类页面，图片等比缩放，高度不超过窗口高度的 60% ，确保图片和文本详情都在窗口内显示。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/5e/v3/TNj_fwzvTqujjSYSAK9lqA/zh-cn_image_0000002357581677.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=637406DA8B9F025B78175308EF96FDFDB39ED4B596061BEFB9361262926113A0 "点击放大")
+
+**多图**
+
+使用外屏时，多图的上图下文形式的内容详情类页面图片等比缩放后，原滑动显示的图片采用延展布局显示。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/a8/v3/FhZKLd0dRa-eBYjcT-JMaw/zh-cn_image_0000002357581869.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=13AE20D83FBBBB6A9790B2D274B4B1E408D81F2CB7CBD3A43C235758BD2B5AA4 "点击放大")
+
+### 长视频
+
+**视频播放详情**
+
+* 外屏视频类应用视频画面区域在窗口内完整显示，顶部设置固定冻结区域
+* 上滑页面时顶部冻结区域可等比缩放至屏幕高度的 40% ，下滑恢复
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/30/v3/tkYCUe7rSBKo3NZ9KyM8ig/zh-cn_image_0000002323823156.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=B36DE8A86EDA2D8AE4AD8723D8AE1B649CA9964B276CF8B39C728BAB1CC8124B "点击放大")
+
+**视频全屏播放不旋转**
+
+外屏视频全屏播放，窗口不旋转，保持当前方向播放。
+
+### 短视频
+
+**短视频播放详情**
+
+* 短视频、直播等视频画面区域在屏幕内完整，画面不被截断
+* 横向比例的视频窗口 (16:9、21:9、4:3) 确保宽度占满屏幕，自适应缩放高度
+* 纵向比例的视频窗口 (9:16) 确保高度占满纵向内容区自适应缩放宽度。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/43/v3/7ij6d2TXTNCn0iSoy086mQ/zh-cn_image_0000002321260880.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=DBB8CC8921E02418390F45C4AE46BA5AB1B9724BEA6EE4AD2619AC62EAD329BF "点击放大")
+
+**侧边控件**
+
+外屏应用侧边控件应避免显示截断或重叠，并支持滑动显示。
+
+**直播弹幕**
+
+外屏直播类应用底部弹幕最大高度不超过窗口高度的 50% 。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/7b/v3/E2mbow2GRI6kxStvWupxjw/zh-cn_image_0000002323823588.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=5A55DA7C5D521823B44013F6A9B0B1919AB24A35F9277CB3D64D5FB489D13423 "点击放大")
+
+**评论区页面**
+
+* 外屏应用的评论区默认高度最小为屏幕高度 40%
+* 评论输入框需完整显示
+* 评论区上拉占满全屏，下拉恢复
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/53/v3/iR6_vB2vQP-MrmOprvx_6A/zh-cn_image_0000002323664344.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=924D841A1DF1EE6A6C3E6E0EE42CAA326DEC65F90D3509EFA88F8D910ADF56EE "点击放大")
+
+**登录页**
+
+* 压缩留白区域
+* 顶部和底部操作区固定显示
+* 内容显示不全，需支持滑动查看
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/af/v3/GI3Tx4OgRPu1XLl5opQpVw/zh-cn_image_0000002357583489.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=A3B5D33724F4BE22DC5E211164D786C257348670F6BAE250EFBE215CF92740A5 "点击放大")
+
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/a7/v3/9R8ItypLR_uSijMSPnQBFA/zh-cn_image_0000002321260896.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=3DA16CD3DBB0D89A3B88305F84AF366ADC9E8FBB533E92FC298C07DB05EF306F "点击放大")![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/47/v3/CuTy3hjHTguwknBuZlV3Dg/zh-cn_image_0000002355099777.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=49D265B9AAA3CA4CDD689CE9CCE4A9C2290F6CDE3C61F220DC2351EE13B59BA6 "点击放大") 不推荐（元素重叠）|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/f3/v3/WIpiLL0MRoeE-LvQrQc3bg/zh-cn_image_0000002321101076.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=99F27F911CFD062EB3A0E5D54F6537042B934BEFB60563AE03B51280E8ECCAA0 "点击放大")![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/c0/v3/9JOelO8LR_OtVo-JE379gQ/zh-cn_image_0000002355219637.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=802DBFAA47A7275F8387BC0AC5514B5DD6AA7B63E6B01211CAB0DDED56902F05 "点击放大") 不推荐（页面固定布局且不支持滚动，导致截断）|
+|  |  |

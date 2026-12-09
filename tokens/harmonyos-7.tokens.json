@@ -1,0 +1,320 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "meta": {
+    "name": "HarmonyOS 7 Design Tokens",
+    "version": "7.0.0-hdc2026",
+    "source": "https://developer.huawei.com/consumer/cn/design",
+    "source_docs": [
+      "docs/design-guides/01-general-foundations/visual-style/color.md",
+      "docs/design-guides/01-general-foundations/visual-style/font.md",
+      "docs/design-guides/01-general-foundations/visual-style/typography.md",
+      "docs/design-guides/01-general-foundations/visual-style/corner-radius-parameter.md",
+      "docs/design-guides/01-general-foundations/visual-style/interval-parameter.md",
+      "docs/design-guides/01-general-foundations/layout/design-layout-basics.md",
+      "docs/design-guides/01-general-foundations/motion/animation-attributes.md",
+      "docs/design-guides/04-system-features-and-capabilities/system-features/dark-mode.md"
+    ],
+    "units": {
+      "layout": "vp (density-independent virtual pixel)",
+      "typography": "fp (font pixel; 1fp = 1vp * systemFontScale)",
+      "duration": "ms"
+    }
+  },
+  "color": {
+    "semantic": {
+      "brand": {
+        "$type": "color",
+        "light": "#0A59F7",
+        "dark": "#317AF7",
+        "wearable_dark": "#1F71FF",
+        "argb_light": "#ff0a59f7",
+        "argb_dark": "#ff317af7",
+        "$description": "宇宙蓝 — 系统主题色与高亮强调色"
+      },
+      "warning": {
+        "$type": "color",
+        "light": "#E84026",
+        "dark": "#D94838",
+        "wearable_dark": "#E84026",
+        "$description": "一级警示色（删除、错误、危险）"
+      },
+      "alert": {
+        "$type": "color",
+        "light": "#ED6F21",
+        "dark": "#DB6B42",
+        "wearable_dark": "#ED6F21",
+        "$description": "二级警示色（提醒、注意）"
+      },
+      "confirm": {
+        "$type": "color",
+        "light": "#64BB5C",
+        "dark": "#5BA854",
+        "wearable_dark": "#64BB5C",
+        "$description": "确认与成功语义色"
+      }
+    },
+    "font": {
+      "font_primary": { "$type": "color", "light": "rgba(0, 0, 0, 0.90)", "dark": "rgba(255, 255, 255, 0.90)", "wearable_dark": "#FFFFFF", "argb_light": "#e5000000", "argb_dark": "#e5ffffff" },
+      "font_secondary": { "$type": "color", "light": "rgba(0, 0, 0, 0.60)", "dark": "rgba(255, 255, 255, 0.60)", "wearable_dark": "rgba(255, 255, 255, 0.66)", "argb_light": "#99000000", "argb_dark": "#99ffffff" },
+      "font_tertiary": { "$type": "color", "light": "rgba(0, 0, 0, 0.40)", "dark": "rgba(255, 255, 255, 0.40)", "argb_light": "#66000000", "argb_dark": "#66ffffff" },
+      "font_fourth": { "$type": "color", "light": "rgba(0, 0, 0, 0.20)", "dark": "rgba(255, 255, 255, 0.20)", "argb_light": "#33000000", "argb_dark": "#33ffffff" },
+      "font_emphasize": { "$type": "color", "light": "#0A59F7", "dark": "#317AF7", "wearable_dark": "#5EA1FF" },
+      "font_on_primary": { "$type": "color", "light": "#FFFFFF", "dark": "#FFFFFF" },
+      "font_on_secondary": { "$type": "color", "light": "rgba(255, 255, 255, 0.60)", "dark": "rgba(255, 255, 255, 0.60)", "wearable_dark": "rgba(255, 255, 255, 0.66)" },
+      "font_on_tertiary": { "$type": "color", "light": "rgba(255, 255, 255, 0.40)", "dark": "rgba(255, 255, 255, 0.40)" },
+      "font_on_fourth": { "$type": "color", "light": "rgba(255, 255, 255, 0.20)", "dark": "rgba(255, 255, 255, 0.20)" }
+    },
+    "icon": {
+      "icon_primary": { "$type": "color", "light": "rgba(0, 0, 0, 0.90)", "dark": "rgba(255, 255, 255, 0.90)", "wearable_dark": "#FFFFFF" },
+      "icon_secondary": { "$type": "color", "light": "rgba(0, 0, 0, 0.60)", "dark": "rgba(255, 255, 255, 0.60)", "wearable_light": "rgba(0, 0, 0, 0.66)", "wearable_dark": "rgba(255, 255, 255, 0.66)" },
+      "icon_tertiary": { "$type": "color", "light": "rgba(0, 0, 0, 0.40)", "dark": "rgba(255, 255, 255, 0.40)" },
+      "icon_fourth": { "$type": "color", "light": "rgba(0, 0, 0, 0.20)", "dark": "rgba(255, 255, 255, 0.20)" },
+      "icon_emphasize": { "$type": "color", "light": "#0A59F7", "dark": "#317AF7", "wearable_dark": "#5EA1FF" },
+      "icon_sub_emphasize": { "$type": "color", "light": "rgba(10, 89, 247, 0.40)", "dark": "rgba(49, 122, 247, 0.40)", "wearable_dark": "rgba(94, 161, 255, 0.40)" },
+      "icon_on_primary": { "$type": "color", "light": "#FFFFFF", "dark": "#FFFFFF" },
+      "icon_on_secondary": { "$type": "color", "light": "rgba(255, 255, 255, 0.60)", "dark": "rgba(255, 255, 255, 0.60)", "wearable_dark": "rgba(255, 255, 255, 0.66)" },
+      "icon_on_tertiary": { "$type": "color", "light": "rgba(255, 255, 255, 0.40)", "dark": "rgba(255, 255, 255, 0.40)" },
+      "icon_on_fourth": { "$type": "color", "light": "rgba(255, 255, 255, 0.20)", "dark": "rgba(255, 255, 255, 0.20)" }
+    },
+    "background": {
+      "background_primary": { "$type": "color", "light": "#FFFFFF", "dark": "#000000", "$description": "一级页面实色背景（浅色纯白；深色通用页面画布纯黑，不可透明）" },
+      "background_secondary": { "$type": "color", "light": "#F1F3F5", "dark": "#191A1C", "$description": "二级背景 — 雪域灰（深色基础页底亦收敛纯黑，分组抬升用 #191A1C）" },
+      "background_tertiary": { "$type": "color", "light": "#E5E5EA", "dark": "#202224", "$description": "三级实色抬升背景" },
+      "background_fourth": { "$type": "color", "light": "#D1D1D6", "dark": "#2E3033", "$description": "四级实色抬升背景" },
+      "background_emphasize": { "$type": "color", "light": "#0A59F7", "dark": "#317AF7", "wearable_dark": "#1F71FF" }
+    },
+    "component": {
+      "comp_foreground_primary": { "$type": "color", "light": "#000000", "dark": "#E5E5E5" },
+      "comp_background_primary": { "$type": "color", "light": "#FFFFFF", "dark": "#202224", "$description": "卡片与列表主容器背景色" },
+      "comp_background_primary_contrary": { "$type": "color", "light": "#FFFFFF", "dark": "#E5E5E5" },
+      "comp_background_gray": { "$type": "color", "light": "#F1F3F5", "dark": "#E5E5EA" },
+      "comp_background_secondary": { "$type": "color", "light": "rgba(0, 0, 0, 0.10)", "dark": "rgba(255, 255, 255, 0.10)", "argb_light": "#19000000", "argb_dark": "#19ffffff" },
+      "comp_background_tertiary": { "$type": "color", "light": "rgba(0, 0, 0, 0.05)", "dark": "rgba(255, 255, 255, 0.05)", "argb_light": "#0c000000", "argb_dark": "#0cffffff" },
+      "comp_background_emphasize": { "$type": "color", "light": "#0A59F7", "dark": "#317AF7", "wearable_dark": "#1F71FF" },
+      "comp_background_neutral": { "$type": "color", "light": "#000000", "dark": "#FFFFFF" },
+      "comp_emphasize_secondary": { "$type": "color", "light": "rgba(10, 89, 247, 0.20)", "dark": "rgba(49, 122, 247, 0.20)", "wearable_dark": "rgba(31, 113, 255, 0.20)" },
+      "comp_emphasize_tertiary": { "$type": "color", "light": "rgba(10, 89, 247, 0.10)", "dark": "rgba(49, 122, 247, 0.10)", "wearable_dark": "rgba(31, 113, 255, 0.10)" },
+      "comp_divider": { "$type": "color", "light": "rgba(0, 0, 0, 0.20)", "dark": "rgba(255, 255, 255, 0.20)" },
+      "comp_common_contrary": { "$type": "color", "light": "#FFFFFF", "dark": "#000000" },
+      "comp_background_focus": { "$type": "color", "light": "#F1F3F5", "dark": "#000000" },
+      "comp_focused_primary": { "$type": "color", "light": "rgba(0, 0, 0, 0.90)", "dark": "rgba(255, 255, 255, 0.90)" },
+      "comp_focused_secondary": { "$type": "color", "light": "rgba(0, 0, 0, 0.60)", "dark": "rgba(255, 255, 255, 0.60)" },
+      "comp_focused_tertiary": { "$type": "color", "light": "rgba(0, 0, 0, 0.40)", "dark": "rgba(255, 255, 255, 0.40)" }
+    },
+    "interactive": {
+      "interactive_hover": { "$type": "color", "light": "rgba(0, 0, 0, 0.05)", "dark": "rgba(255, 255, 255, 0.05)" },
+      "interactive_pressed": { "$type": "color", "light": "rgba(0, 0, 0, 0.10)", "dark": "rgba(255, 255, 255, 0.10)" },
+      "interactive_click": { "$type": "color", "light": "rgba(0, 0, 0, 0.10)", "dark": "rgba(255, 255, 255, 0.10)" },
+      "interactive_focus": { "$type": "color", "light": "#0A59F7", "dark": "#317AF7" },
+      "interactive_active": { "$type": "color", "light": "#0A59F7", "dark": "#317AF7" },
+      "interactive_select": { "$type": "color", "light": "rgba(10, 89, 247, 0.20)", "dark": "rgba(49, 122, 247, 0.20)" }
+    },
+    "contrast_guardrails": {
+      "primary_text_light_recommended": 4.5,
+      "primary_text_dark_recommended": 5.0,
+      "primary_text_minimum": 3.0,
+      "large_or_secondary_text_recommended": 3.0,
+      "large_or_secondary_text_minimum": 1.9,
+      "active_control_vs_background_minimum": 2.2,
+      "multi_color_delta_euv_minimum": 20,
+      "dark_mode_text_glare_ceiling": 17.6,
+      "dark_mode_small_media_glare_ceiling": 15.7,
+      "vision_tv_dark_body_range": [11.0, 15.1],
+      "wearable_dark_small_text_minimum": 8.0,
+      "smart_cockpit_day_minimum": 7.0,
+      "smart_cockpit_night_range": [10.0, 17.0]
+    }
+  },
+  "typography": {
+    "font_family": {
+      "primary": ["HarmonyOS Sans SC", "HarmonyOS Sans", "sans-serif"],
+      "traditional_chinese": ["HarmonyOS Sans TC", "HarmonyOS Sans", "sans-serif"],
+      "condensed": ["HarmonyOS Sans Condensed", "HarmonyOS Sans", "sans-serif"],
+      "arabic": ["HarmonyOS Sans Naskh Arabic UI", "HarmonyOS Sans Naskh Arabic", "sans-serif"],
+      "symbol": ["HMSymbol"]
+    },
+    "font_weights": {
+      "thin": 100,
+      "ultralight": 200,
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "heavy": 800,
+      "black": 900
+    },
+    "scale": {
+      "Display_L": { "weight": 300, "phone_vp": 56, "pc_vp": 54, "watch_vp": 56 },
+      "Display_M": { "weight": 300, "phone_vp": 48, "pc_vp": 46, "watch_vp": 48 },
+      "Display_S": { "weight": 300, "phone_vp": 38, "pc_vp": 36, "watch_vp": 38 },
+      "Title_L": { "weight": 700, "phone_vp": 30, "pc_vp": 28, "watch_vp": 30 },
+      "Title_M": { "weight": 700, "phone_vp": 24, "pc_vp": 22, "watch_vp": 24 },
+      "Title_S": { "weight": 700, "phone_vp": 20, "pc_vp": 18, "watch_vp": 20 },
+      "Subtitle_L": { "weight": 500, "phone_vp": 18, "pc_vp": 16, "watch_vp": 18 },
+      "Subtitle_M": { "weight": 500, "phone_vp": 16, "pc_vp": 14, "watch_vp": 16 },
+      "Subtitle_S": { "weight": 500, "phone_vp": 14, "pc_vp": 12, "watch_vp": 14 },
+      "Body_L": { "weight": 500, "phone_vp": 16, "pc_vp": 14, "watch_vp": 16 },
+      "Body_M": { "weight": 400, "phone_vp": 14, "pc_vp": 14, "watch_vp": 14 },
+      "Body_S": { "weight": 400, "phone_vp": 12, "pc_vp": 14, "watch_vp": 12 },
+      "Caption_L": { "weight": 500, "phone_vp": 12, "pc_vp": 12, "watch_vp": 12 },
+      "Caption_M": { "weight": 500, "phone_vp": 10, "pc_vp": 9, "watch_vp": 10 },
+      "Caption_S": { "weight": 500, "phone_vp": null, "pc_vp": null, "watch_vp": 8 }
+    },
+    "opentype_features": ["tnum", "pnum", "sups", "subs", "sinf", "numr", "dnom", "frac", "case", "ordn", "liga", "fwid", "hwid", "vert"]
+  },
+  "corner_radius": {
+    "common": {
+      "xs": { "value": 4, "token": "corner_radius_level2", "usage": "标签、角标、状态标识、线形数据条" },
+      "sm": { "value": 8, "token": "corner_radius_level4", "usage": "图片、图标背板、小尺寸容器" },
+      "md": { "value": 16, "token": "corner_radius_level8", "usage": "通知卡片、内容卡片、中型面板" },
+      "lg": { "value": 20, "token": "corner_radius_level10", "usage": "按钮、菜单、选项卡、常用交互控件" },
+      "xl": { "value": 32, "token": "corner_radius_level16", "usage": "半模态面板、弹出框、顶层浮层" },
+      "full": { "value": 9999, "usage": "胶囊按钮、悬浮底部页签、圆形图标" }
+    },
+    "scale_vp": {
+      "corner_radius_none": 0,
+      "corner_radius_level1": 2,
+      "corner_radius_level2": 4,
+      "corner_radius_level3": 6,
+      "corner_radius_level4": 8,
+      "corner_radius_level5": 10,
+      "corner_radius_level6": 12,
+      "corner_radius_level7": 14,
+      "corner_radius_level8": 16,
+      "corner_radius_level9": 18,
+      "corner_radius_level10": 20,
+      "corner_radius_level11": 22,
+      "corner_radius_level12": 24,
+      "corner_radius_level13": 26,
+      "corner_radius_level16": 32,
+      "corner_radius_level18": 36
+    }
+  },
+  "spacing": {
+    "base_unit_vp": 8,
+    "fine_unit_vp": 4,
+    "device_screen_margins_vp": {
+      "phone": { "horizontal": 16, "top": 36, "bottom": 28 },
+      "foldable": { "horizontal": 24, "top": 36, "bottom": 28 },
+      "tablet": { "horizontal": 32, "top": 36, "bottom": 28 },
+      "pc": { "horizontal": 40, "top": null, "bottom": null },
+      "smart_cockpit": { "horizontal": 48, "top": null, "bottom": null },
+      "vision_tv": { "horizontal_interval_doc": 48, "horizontal_ux_mandatory": 56, "top_ux_mandatory": 22, "bottom_ux_mandatory": 22 },
+      "wearable_round": { "horizontal": 26, "top": 20, "bottom": 6, "scroll_bottom": 40 },
+      "wearable_square": { "horizontal": 12, "top": 12, "bottom": 6, "scroll_bottom": 36 }
+    },
+    "semantic_gaps_vp": {
+      "phone_card_gap": 12,
+      "phone_bounded_control_gap": 16,
+      "phone_unbounded_control_gap": 8,
+      "phone_text_vertical_gap": 2,
+      "phone_text_horizontal_gap": 8,
+      "vision_bounded_control_gap": 24,
+      "vision_unbounded_control_gap": 12,
+      "vision_paragraph_levels": [32, 24, 16, 8, 4]
+    },
+    "padding_scale_vp": {
+      "Padding_level0": 0,
+      "Padding_level1": 2,
+      "Padding_level2": 4,
+      "Padding_level3": 6,
+      "Padding_level4": 8,
+      "Padding_level5": 10,
+      "Padding_level6": 12,
+      "Padding_level7": 14,
+      "Padding_level8": 16,
+      "Padding_level9": 18,
+      "Padding_level10": 20,
+      "Padding_level11": 22,
+      "Padding_level12": 24,
+      "Padding_level13": 26,
+      "Padding_level16": 32,
+      "Padding_level17": 34,
+      "Padding_level18": 36,
+      "Padding_level19": 38,
+      "Padding_level20": 40,
+      "Padding_level21": 42,
+      "Padding_level22": 44,
+      "Padding_level23": 46,
+      "Padding_level25": 50,
+      "Padding_level26": 52,
+      "Padding_level27": 54,
+      "Padding_level28": 56,
+      "Padding_level29": 58,
+      "Padding_level30": 60,
+      "Padding_level32": 64,
+      "Padding_level33": 66,
+      "Padding_level34": 68,
+      "Padding_level35": 70,
+      "Padding_level36": 72
+    }
+  },
+  "layout": {
+    "max_grid_width_vp": 2220,
+    "horizontal_breakpoints_vp": {
+      "xs": { "min": 0, "max": 320, "columns": 4, "margin": 16, "gutter": 8 },
+      "sm": { "min": 320, "max": 600, "columns": 4, "margin": 16, "gutter": 8, "gutter_relaxed": 16 },
+      "md": { "min": 600, "max": 840, "columns": 8, "margin": 24, "gutter": 12 },
+      "lg": { "min": 840, "max": 1440, "columns": 12, "margin": 32, "gutter": 16 },
+      "xl": { "min": 1440, "max": null, "columns": 12, "margin": 32, "gutter": 20 }
+    },
+    "vertical_aspect_ratio_breakpoints": {
+      "sm": { "min": 0, "max": 0.8, "label": "landscape_wide" },
+      "md": { "min": 0.8, "max": 1.2, "label": "square_like" },
+      "lg": { "min": 1.2, "max": null, "label": "portrait_tall" }
+    },
+    "component_width_ceilings_vp": {
+      "overlay_max_width": 400,
+      "button_and_segment_max_width": 448,
+      "bindsheet_centered_width": 480,
+      "bindsheet_centered_height": 560,
+      "menu_phone_fixed_width": 224,
+      "menu_pc_min_floor_width": 64
+    },
+    "touch_target_floors": {
+      "phone_foldable_tablet_recommended_vp": 48,
+      "phone_foldable_tablet_mandatory_vp": 40,
+      "wearable_recommended_vp": 46,
+      "wearable_mandatory_vp": 40,
+      "pc_cursor_mandatory_mm": 5,
+      "pc_touch_mandatory_mm": 7,
+      "vision_tv_recommended_cm": 4.0,
+      "vision_tv_mandatory_cm": 2.5,
+      "smart_cockpit_recommended_mm": 15.4,
+      "smart_cockpit_mandatory_mm": 10.7
+    }
+  },
+  "motion": {
+    "fps_interactive_target": 60,
+    "fps_high_refresh_supported": [90, 120],
+    "durations_ms": {
+      "simple_color": 100,
+      "small_area_max": 150,
+      "local_area": 200,
+      "short_distance_max": 250,
+      "complex_rotation": 300,
+      "long_distance_max": 350,
+      "fullscreen_transition_floor_under_8_5_in": 200,
+      "fullscreen_transition_floor_8_5_to_12_in": 250,
+      "fullscreen_transition_floor_over_12_in": 300,
+      "progress_linear_minimum": 400,
+      "long_press_target": 500,
+      "long_press_range": [400, 650],
+      "double_tap_range": [70, 400]
+    },
+    "bezier_curves": {
+      "standard": [0.4, 0.0, 0.2, 1.0],
+      "standard_sharp": [0.2, 0.0, 0.1, 1.0],
+      "standard_gentle": [0.33, 0.0, 0.67, 1.0],
+      "deceleration": [0.0, 0.0, 0.4, 1.0],
+      "deceleration_strong": [0.0, 0.0, 0.2, 1.0],
+      "acceleration": [0.4, 0.0, 1.0, 1.0]
+    },
+    "springs": {
+      "reference_micro_underdamped": { "stiffness": 128, "damping": 12, "mass": 1, "velocity": 0, "equivalent_response": 0.555, "equivalent_damping_fraction": 0.53 },
+      "smart_reachability_in_screen": { "stiffness": 200, "damping": 17, "mass": 1, "velocity": 0 },
+      "smart_reachability_edge_wrap": { "stiffness": 170, "damping": 17, "mass": 1, "velocity": 0 }
+    }
+  }
+}

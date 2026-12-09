@@ -1,0 +1,139 @@
+{
+  "name": "HarmonyOS 7 Immersive Light Specification",
+  "version": "7.0.0-api26",
+  "source_docs": [
+    "docs/design-guides/01-general-foundations/visual-style/immersivelight.md",
+    "docs/immersive-light-specs/arkts-immersive-light-sense-overview.md",
+    "docs/immersive-light-specs/arkts-immersive-light-sense-enable.md",
+    "docs/immersive-light-specs/arkts-immersive-light-sense-component-adaptation.md",
+    "docs/immersive-light-specs/arkts-immersive-light-sense-common-capability.md",
+    "docs/immersive-light-specs/arkts-immersive-light-sense-constraints.md",
+    "docs/immersive-light-specs/arkts-immersive-light-sense-faq.md",
+    "docs/immersive-light-specs/ui-design-hds-component-material.md"
+  ],
+  "optical_layers": [
+    "backdrop_material_filter",
+    "edge_optical_refraction",
+    "specular_rim_and_point_light",
+    "translucent_material_tint",
+    "ambient_contact_shadow",
+    "dynamic_foreground_color_invert"
+  ],
+  "material_thickness_tiers": {
+    "ULTRA_THIN": {
+      "role": "顶部悬浮交互组件（高通透、强边缘折射）",
+      "supports_color_invert": true,
+      "default_components": ["TitleBar", "FloatingToolBar", "SelectTrigger", "ChipGroup", "SwiperIndicator"],
+      "cross_engine_balanced_reference": {
+        "blur_radius_vp": 14,
+        "backdrop_saturate": 1.45,
+        "tint_light": "rgba(255, 255, 255, 0.22)",
+        "tint_dark": "rgba(40, 44, 52, 0.28)",
+        "rim_highlight_light": "rgba(255, 255, 255, 0.65)",
+        "rim_highlight_dark": "rgba(255, 255, 255, 0.28)",
+        "refraction_strength": "high",
+        "smooth_fallback_light": { "bg": "rgba(255, 255, 255, 0.90)", "border": "rgba(0, 0, 0, 0.08)" },
+        "smooth_fallback_dark": { "bg": "rgba(38, 40, 44, 0.92)", "border": "rgba(255, 255, 255, 0.12)" }
+      }
+    },
+    "THIN": {
+      "role": "底部悬浮与轻薄容器（较强通透、清晰分层）",
+      "supports_color_invert": true,
+      "default_components": ["FloatingBottomTab", "Search", "SegmentButton", "FloatingButton"],
+      "cross_engine_balanced_reference": {
+        "blur_radius_vp": 20,
+        "backdrop_saturate": 1.38,
+        "tint_light": "rgba(255, 255, 255, 0.36)",
+        "tint_dark": "rgba(40, 44, 52, 0.42)",
+        "rim_highlight_light": "rgba(255, 255, 255, 0.60)",
+        "rim_highlight_dark": "rgba(255, 255, 255, 0.24)",
+        "refraction_strength": "medium_high",
+        "smooth_fallback_light": { "bg": "rgba(255, 255, 255, 0.94)", "border": "rgba(0, 0, 0, 0.08)" },
+        "smooth_fallback_dark": { "bg": "rgba(38, 40, 44, 0.94)", "border": "rgba(255, 255, 255, 0.12)" }
+      }
+    },
+    "REGULAR": {
+      "role": "通用局部悬浮信息容器",
+      "supports_color_invert": false,
+      "default_components": ["LocalFloatingContainer"],
+      "cross_engine_balanced_reference": {
+        "blur_radius_vp": 28,
+        "backdrop_saturate": 1.25,
+        "tint_light": "rgba(255, 255, 255, 0.52)",
+        "tint_dark": "rgba(42, 45, 50, 0.58)",
+        "rim_highlight_light": "rgba(255, 255, 255, 0.50)",
+        "rim_highlight_dark": "rgba(255, 255, 255, 0.20)",
+        "refraction_strength": "medium",
+        "smooth_fallback_light": { "bg": "#F7F8FA", "border": "rgba(0, 0, 0, 0.08)" },
+        "smooth_fallback_dark": { "bg": "#26282C", "border": "rgba(255, 255, 255, 0.12)" }
+      }
+    },
+    "THICK": {
+      "role": "任意位置非驻留弹出浮层（强模糊保障复杂背景可读）",
+      "supports_color_invert": false,
+      "default_components": ["Menu", "SelectMenu", "Toast", "SnackBar", "Popup", "Tips", "AlphabetIndexerPopup", "TextSelectionMenu"],
+      "cross_engine_balanced_reference": {
+        "blur_radius_vp": 42,
+        "backdrop_saturate": 1.2,
+        "tint_light": "rgba(248, 250, 252, 0.72)",
+        "tint_dark": "rgba(38, 40, 44, 0.76)",
+        "rim_highlight_light": "rgba(255, 255, 255, 0.45)",
+        "rim_highlight_dark": "rgba(255, 255, 255, 0.16)",
+        "refraction_strength": "low",
+        "smooth_fallback_light": { "bg": "#FFFFFF", "border": "rgba(0, 0, 0, 0.08)" },
+        "smooth_fallback_dark": { "bg": "#24262A", "border": "rgba(255, 255, 255, 0.12)" }
+      }
+    },
+    "ULTRA_THICK": {
+      "role": "大面积高信息密度浮层（极强模糊、清晰阅读底板）",
+      "supports_color_invert": false,
+      "default_components": ["AlertDialog", "CustomDialog", "ActionSheet", "PickerDialog", "BindSheet"],
+      "cross_engine_balanced_reference": {
+        "blur_radius_vp": 64,
+        "backdrop_saturate": 1.15,
+        "tint_light": "rgba(248, 250, 252, 0.84)",
+        "tint_dark": "rgba(34, 36, 40, 0.86)",
+        "rim_highlight_light": "rgba(255, 255, 255, 0.40)",
+        "rim_highlight_dark": "rgba(255, 255, 255, 0.14)",
+        "refraction_strength": "minimal",
+        "smooth_fallback_light": { "bg": "#FFFFFF", "border": "rgba(0, 0, 0, 0.08)" },
+        "smooth_fallback_dark": { "bg": "#202224", "border": "rgba(255, 255, 255, 0.12)" }
+      }
+    }
+  },
+  "user_intensity_tiers": {
+    "STRONG": { "label": "强档", "opacity_multiplier": 0.78, "refraction_multiplier": 1.35, "spatial_fx": "full_particles_and_flowing_light" },
+    "BALANCED": { "label": "均衡档（系统默认）", "opacity_multiplier": 1.0, "refraction_multiplier": 1.0, "spatial_fx": "soft_edge_ambient_light" },
+    "WEAK": { "label": "弱档", "opacity_multiplier": 1.25, "refraction_multiplier": 0.4, "spatial_fx": "restrained_high_contrast" }
+  },
+  "compute_material_levels": {
+    "EXQUISITE": { "tier": "high", "blur": true, "refraction": true, "flowing_light": true, "spatial_morph": true, "color_invert": true, "shadow": true },
+    "GENTLE": { "tier": "medium", "blur": true, "refraction": "subtle", "flowing_light": "subtle", "spatial_morph": "reduced", "color_invert": true, "shadow": true },
+    "SMOOTH": { "tier": "low", "blur": false, "refraction": false, "flowing_light": false, "spatial_morph": false, "color_invert": false, "shadow": true, "fallback": "solid_bg_plus_1px_border_plus_shadow" }
+  },
+  "spatial_motion_primitives": {
+    "nonlinear_morph": { "targets": ["AlertDialog", "CustomDialog", "ActionSheet", "Menu"], "description": "打破规整边界的有机形变弹出" },
+    "edge_flowing_light": { "targets": ["AlertDialog", "CustomDialog", "ActionSheet", "Menu"], "description": "沿轮廓流转引导焦点的环境流光" },
+    "glowing_particles": { "targets": ["Slider"], "description": "拖拽调参时以光点粒子具象传递数值变化" },
+    "interactive_deformation": { "option": "interactive", "description": "按压弹性微形变、松手物理回弹" },
+    "fingertip_point_light": { "option": "lightEffect", "description": "指尖点光源跟随光晕与距离衰减边缘照亮，取代默认按压/悬停色块" }
+  },
+  "coupled_component_rules": {
+    "TitleBar": { "tier": "ULTRA_THIN", "extension_layer": "gradient_blur_below_32vp", "stack_overlap_required": true, "couple_with": ["Search", "ChipGroup", "SegmentButton"] },
+    "FloatingBottomTab": { "tier": "THIN", "height_vp": 56, "extension_layer": "color_gradient_scrim_above_16vp", "requires_overlap_horizontal_end": true },
+    "SegmentButton": { "tier": "THIN", "selected_pill_opacity_max": 0.2, "selected_pill_inset_vp": 4, "drag_switch_enabled": true, "unsupported_variant": "multi_select_capsule" },
+    "BindSheet": { "tier": "ULTRA_THICK", "inner_card_opacity_max": 0.6, "close_button_must_use_immersive_light": true, "titlebar_uses_uniform_blur": true },
+    "ToggleSwitch": { "scope": "full_page", "drag_toggle_enabled": true, "unsupported_variant": "ToggleType.Checkbox" },
+    "Slider": { "scope": "full_page", "particle_effect_enabled": true, "requires_default_thumb_style": true }
+  },
+  "hard_constraints": [
+    "Treat Immersive Light as a scarce resource: never cover full-screen canvas or mass repeating cards.",
+    "Non-popup, non-(Slider/Toggle/Select) components only take effect in Navigation/NavDestination TitleBar or horizontal bottom TabBar.",
+    "Never nest Immersive Light materials inside the same view subtree.",
+    "Never stack backgroundBlurStyle/backgroundEffect on top of Immersive Light.",
+    "Host container backgroundColor must remain transparent; use translucent materialColor for tinting (opaque kills the filter).",
+    "Never pin Immersive Light over continuously playing video, GIFs, or high-frequency animations.",
+    "colorInvert works only on ULTRA_THIN / THIN with semantic system color tokens (never hardcoded hex) and high/medium compute.",
+    "Avoid near-fullscreen giant dialogs with spatial morphing; disable applyShadow before applying custom shadows; keep material bounds aligned with visible borderRadius."
+  ]
+}

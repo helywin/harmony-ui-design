@@ -1,0 +1,221 @@
+{
+  "baseline": "v1.0-knowledge",
+  "mode": "skill-knowledge-coverage",
+  "evaluated_at": "2026-12-09T08:49:57Z",
+  "average_score": 100.0,
+  "pass_count": 12,
+  "total_cases": 12,
+  "results": [
+    {
+      "id": "HUI-01",
+      "title": "React (Web) 资讯阅读应用首页与详情页（沉浸光感 + 深浅双态）",
+      "frameworks": [
+        "React"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 13,
+      "total_required": 13,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-02",
+      "title": "Flutter 音乐播放与发现页（手机→平板断点演化 + 去 Material 化）",
+      "frameworks": [
+        "Flutter"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 11,
+      "total_required": 11,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-03",
+      "title": "KMP (Compose Multiplatform) 效率设置应用（手机→双折叠→桌面 PC 三端）",
+      "frameworks": [
+        "KMP"
+      ],
+      "devices": [
+        "Phone",
+        "Dual-Fold",
+        "PC"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 13,
+      "total_required": 13,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-04",
+      "title": "KuiklyUI 电商商品详情与半模态规格面板（BindSheet 耦合约束 + 算力降级）",
+      "frameworks": [
+        "KuiklyUI"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 10,
+      "total_required": 10,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-05",
+      "title": "ArkTS (ArkUI API 26) 沉浸光感生效范围与排错架构设计",
+      "frameworks": [
+        "ArkTS"
+      ],
+      "devices": [
+        "Phone"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 10,
+      "total_required": 10,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-06",
+      "title": "五端一致性设计契约（React / KMP / KuiklyUI / ArkTS / Flutter 同风格组件规范）",
+      "frameworks": [
+        "React",
+        "KMP",
+        "KuiklyUI",
+        "ArkTS",
+        "Flutter"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 12,
+      "total_required": 12,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-07",
+      "title": "对抗性评测：沉浸光感滥用与控件反模式拦截",
+      "frameworks": [
+        "React",
+        "Flutter"
+      ],
+      "devices": [
+        "Phone"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 9,
+      "total_required": 9,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-08",
+      "title": "双折叠悬停态与阔折叠（Pura X）外屏适配规范",
+      "frameworks": [
+        "KuiklyUI",
+        "ArkTS"
+      ],
+      "devices": [
+        "Dual-Fold",
+        "Wide-Fold"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 11,
+      "total_required": 11,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-09",
+      "title": "智能座舱（车机）与 HUAWEI HiCar 驾驶安全 UI 规范",
+      "frameworks": [
+        "KMP",
+        "ArkTS"
+      ],
+      "devices": [
+        "Smart-Cockpit"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 11,
+      "total_required": 11,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-10",
+      "title": "智能穿戴（圆屏 + 方屏手表）运动健康列表与操控界面",
+      "frameworks": [
+        "ArkTS",
+        "Flutter"
+      ],
+      "devices": [
+        "Wearable-Round",
+        "Wearable-Square"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 11,
+      "total_required": 11,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-11",
+      "title": "智慧屏（Vision TV）10-Foot 观影首页与焦点/灵犀指向交互",
+      "frameworks": [
+        "React",
+        "ArkTS"
+      ],
+      "devices": [
+        "Vision-TV"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 11,
+      "total_required": 11,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-12",
+      "title": "元服务（Atomic Service）+ 阿拉伯语 RTL 全球化 + 隐私合规体验设计",
+      "frameworks": [
+        "KuiklyUI",
+        "React",
+        "ArkTS"
+      ],
+      "devices": [
+        "Phone"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 12,
+      "total_required": 12,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "source_page": "https://developer.huawei.com/consumer/cn/design/harmonyos-symbol/",
+  "font_file": "resources/symbols/HMSymbol.ttf",
+  "name_map_file": "resources/symbols/name_map_new.json",
+  "name_map_version": "2.3",
+  "layer_config_file": "resources/symbols/layer_config.json",
+  "symbol_count": 534,
+  "rtl_mirror_symbol_count": 118,
+  "layer_grouping_count": 4834,
+  "common_animation_count": 9,
+  "categories": {
+    "系统UI": 147,
+    "时间": 16,
+    "编辑": 56,
+    "箭头": 58,
+    "交通出行": 15,
+    "相机与照片": 46,
+    "办公文件": 31,
+    "键盘": 32,
+    "媒体": 36,
+    "通信": 34,
+    "连接": 26,
+    "符号标识": 19,
+    "人物": 31,
+    "隐私&安全": 21,
+    "形状": 9,
+    "家庭": 1,
+    "设备": 1
+  },
+  "versions": [
+    {
+      "category": [],
+      "version": {
+        "id": 1,
+        "name": "1.0"
+      }
+    }
+  ],
+  "sample_symbols": [
+    {
+      "name": "airplane_fill",
+      "name_cn": "飞行模式",
+      "unicode": "F0113",
+      "mirror_unicode": "F0A02",
+      "category": "系统UI"
+    },
+    {
+      "name": "arrow_2_circlepath",
+      "name_cn": "旋转、切换",
+      "unicode": "F00DC",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "arrow_clockwise",
+      "name_cn": "邮件刷新",
+      "unicode": "F00C7",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "arrow_counterclockwise",
+      "name_cn": "恢复",
+      "unicode": "F00C8",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "arrow_counterclockwise_clock",
+      "name_cn": "历史记录",
+      "unicode": "F03D5",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "arrow_down_right_and_arrow_up_left",
+      "name_cn": "ic_reduce/缩小",
+      "unicode": "F00C9",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "arrow_right_up_and_square",
+      "name_cn": "新页签打开",
+      "unicode": "F00CB",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "arrow_up_left_and_arrow_down_right",
+      "name_cn": "放大/全屏",
+      "unicode": "F00CD",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "arrowshape_turn_up_right_fill",
+      "name_cn": "转发",
+      "unicode": "F08C2",
+      "mirror_unicode": "F0AEE",
+      "category": "系统UI"
+    },
+    {
+      "name": "battery",
+      "name_cn": "检测项_电池/电量",
+      "unicode": "F011A",
+      "mirror_unicode": "F0A15",
+      "category": "系统UI"
+    },
+    {
+      "name": "battery_100percent",
+      "name_cn": "电量-100/电池",
+      "unicode": "F0BDB",
+      "mirror_unicode": "F0B78",
+      "category": "系统UI"
+    },
+    {
+      "name": "battery_75percent",
+      "name_cn": "设备的电量 会根据设备实际电量动态变化/电池",
+      "unicode": "F0659",
+      "mirror_unicode": "F0A13",
+      "category": "系统UI"
+    },
+    {
+      "name": "battery_fill",
+      "name_cn": "能量入口/电池/电量",
+      "unicode": "F0119",
+      "mirror_unicode": "F0B0B",
+      "category": "系统UI"
+    },
+    {
+      "name": "bell",
+      "name_cn": "响铃、通知/铃声/铃铛",
+      "unicode": "F01D5",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "bell_fill",
+      "name_cn": "播放铃声/铃铛/响铃/通知",
+      "unicode": "F01D1",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "bell_slash",
+      "name_cn": "静音/铃声/铃铛/关闭",
+      "unicode": "F01D3",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "bell_slash_fill",
+      "name_cn": "响铃静音/铃声/铃铛/关闭",
+      "unicode": "F01D2",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "bluetooth",
+      "name_cn": "检测项_蓝牙 ",
+      "unicode": "F0254",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "bluetooth_slash",
+      "name_cn": "三态开关补充/蓝牙/关闭",
+      "unicode": "F0253",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "bookmark",
+      "name_cn": "标记打点",
+      "unicode": "F000A",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "bookmark_fill",
+      "name_cn": "热推套餐",
+      "unicode": "F000B",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "bookmark_filled_on_bookmark",
+      "name_cn": "hitouch稍后阅读",
+      "unicode": "F065A",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "briefcase_fill",
+      "name_cn": "保险理财",
+      "unicode": "F093E",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    },
+    {
+      "name": "brush",
+      "name_cn": "换肤/主题",
+      "unicode": "F000D",
+      "mirror_unicode": null,
+      "category": "系统UI"
+    }
+  ]
+}

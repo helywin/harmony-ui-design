@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Optional heavy on-demand resource packs (downloaded via scripts/sync_resources.py --all / --category)
+resources/optional-packs/
+docs/images/
+
+# Eval scratch outputs
+evals/runs/tmp/

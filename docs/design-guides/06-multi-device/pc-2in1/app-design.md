@@ -1,0 +1,86 @@
+---
+title: "应用设计"
+object_id: "app-design-0000002353509845"
+catalog: "doccenter-ux-design"
+category_path: ["针对多设备设计", "电脑", "应用设计"]
+source_url: "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/app-design-0000002353509845"
+source_format: "official-md"
+version: "latest"
+synced_at: "2026-12-09T08:29:23Z"
+---
+
+# 应用设计
+
+应用窗口的内容区作为展示信息的空间，需要根据业务类型合理选择布局、控件元素和响应式布局。
+
+## 应用布局
+
+目前电脑端上常见的应用布局，可以分为以下三种。
+
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/c7/v3/QUPBawvhS0GT3bCBE4gW_Q/zh-cn_image_0000002355795981.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=5FEAC3C1EDA7F79A22DB57FF0D45CE5992B5DC0F6828194B5C1EC76D37302C3B "点击放大")|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/35/v3/BV5zKySbR8adIa8ayiEmTQ/zh-cn_image_0000002355636149.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=9CFFB01FDC7D7365A5ED3779528E2D78A10806A3923BBFECB44643DB5A75FA18 "点击放大")|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/17/v3/LtfXgx02Rv6hyEtaVzIqRA/zh-cn_image_0000002321877318.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=765DC0D56360E547720E0622122219BFFD71F45EC31D2C56C59CBCB634EA7DE7 "点击放大")|
+|通栏|双分栏|三分栏|
+
+### 通栏布局
+
+通栏布局适用于层级关系简单，注重内容呈现效率的应用。应用可在窗口顶部区域添加菜单栏、工具栏，收纳复杂操作，使用户将注意力集中在更大的主要任务区上。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/31/v3/SddnNjRcT-Gh4OIwTfTSBw/zh-cn_image_0000002321718418.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=196486D90C0718BD7CF645E31FC0CFB16B024616D4C380B80FCE04015494E0BA "点击放大")
+
+### 双分栏布局
+
+适用于具备父子层级结构，以左侧列表 + 右侧内容的形式高效呈现信息。
+
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/3f/v3/czWqtRK-RQOEwDd_TqVv-A/zh-cn_image_0000002355796945.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=211732783B15351ED2A1922A907F4B9B422CADB9967D83466845716BBDAD645C "点击放大")|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/79/v3/H7wsMgh1TSiLIh_ogS00sA/zh-cn_image_0000002355637105.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=80BE1CBBBAF813B1D3789A660C5CD3605429F109F120CD1FEE99AD1B4F4B0AB9 "点击放大")|
+|内容区为一级界面时，标题栏与通栏平级呈现|内容区为非一级界面时，返回按钮与标题栏结合呈现|
+
+双分栏结构也适用于大多数移动端适配到大屏设备上的应用，适配时通常将底部 tab 适配为侧边导航，右侧内容区占比较大，所承载的内容及控件元素更为丰富、自由。
+
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/56/v3/o3oVRZhbRSG5VAlt3mIw8w/zh-cn_image_0000002321878258.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=9714BC4D1F7D88FDCF51F1B8C932D3DD2DBDC6C59C66C517D519C90446EBC2BE "点击放大")|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/db/v3/1oevK6kiTQOo9xmrjpzD_Q/zh-cn_image_0000002321718422.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=3DF8C591F372AD68CD5D3A805E69281C5C4F4280DE489CB501F1AEC91D85036E "点击放大")|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/7d/v3/jYYwyi6yRgiPhu1eEXFdHw/zh-cn_image_0000002355796949.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=BC7D960A86A2C354F55505CFE959C59620FE44143DBD480523AD21F3B48C207E "点击放大")|
+|示例: 左侧抽屉按钮 + 右侧工具栏|示例: 右侧工具栏 + 搜索框的复杂构成|示例: 内容区内居中呈现的分段按钮|
+|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/e5/v3/qewxDXBxQR6LMnTCTfrTlw/zh-cn_image_0000002355637109.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=DF6C5C1631A824A7AE004E5FD5351B00593975C6E626A12A6164D1B6406BED12 "点击放大")|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/52/v3/08mGrKKdSw2liAHEAuCSpw/zh-cn_image_0000002321878262.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=6F05E410B3664D71149EB752FA525D5ED412B9CE74CF83293A7A402CA3C3425E "点击放大")|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/df/v3/FJHrkuBySd6F2jjz1ykpwQ/zh-cn_image_0000002321718426.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=42D42AF55E4C5664E199C17BF0EC6D2047C1E95BCA063685015FB569E33E4109 "点击放大")|
+|天气|应用市场|日历|
+
+当应用适配电脑端窗口时，建议优先选择侧边导航栏。导航栏可以承载更多的信息，提升信息呈现效率，更符合效率型设备的使用场景。
+
+### 三分栏布局
+
+适用于具备递进式导航的、层级结构较复杂的应用，常见于办公类应用及 IM 社交类应用。
+
+**构成**
+
+|-----|-----|----------------------------------------------------------------|------|
+|序号|元素名称|描述|显示区域|
+|**1**|抽屉按钮|* 用于收起侧边导航栏，业务根据需要选配|B 栏列表区|
+|**2**|标题栏按钮|* 内容区默认不呈现左侧标题栏，仅呈现右侧图标按钮； * 最多支持 3 个图标按钮，超出数量的图标收入最后 1 个[更多]图标里|B 栏列表区|
+|**3**|放大按钮|* 当非一级界面支持扩大至窗口整屏时，可配置此按钮|C 栏内容区|
+|**4**|工具栏|* 最多支持 6 个图标按钮，超出数量的图标收入最后 1 个[更多]图标里|C 栏内容区|
+
+* 常规三分栏窗口，包含 A 栏侧边导航栏，B 栏列表区及 C 栏内容区。
+* 窗口中的其他控件元素，从通栏下方开始，贴边往下排布。例如：B 栏的搜索入口，C 栏的标题栏等。
+
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/11/v3/jIqut8geQQ2VkZpIZCK4yg/zh-cn_image_0000002355643133.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=57048B54CBFF5D90057A867C079DD024042380C9B7895D78BB72623CDAE5F180 "点击放大")|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/c4/v3/tX5PI4pmT4WHno6tRWXpQA/zh-cn_image_0000002321724462.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=E8749C5B669B49D1164806ECBDEBDC49B8D5EB06CAD2A5B9B05045B7F346B115 "点击放大")|
+|窗口通栏元素说明|其他窗口控件元素示例|
+|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/66/v3/aKgiPIlKT1iMzHacvODojw/zh-cn_image_0000002355802981.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=91DF75BCAF51C74E0ABA7D45FA9F668ACD95BF3818E00E96FD6ED375E74353D3 "点击放大")|![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/f1/v3/e5jNv1w3RZaN3T1dF-0_zA/zh-cn_image_0000002321884314.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=E4BA7FD717301EE2B57BE6BA60098774659DC60703113981741B15CD77DDA66C "点击放大")|
+|邮件|备忘录|
+
+### 布局转换
+
+* 应用使用侧边导航栏时，可提供抽屉按钮，方便用户进行收起和展开，提供用户更灵活的任务操作区域。
+* 为了清晰指引窗口收起后的界面层级，可在收起的 B 栏呈现标题栏，其内容与 A 栏中所属列表的名称保持一致。
+* 应用也可直接拖拽分栏边缘，对布局进行切换，请参阅"[断点系统](https://developer.huawei.com/consumer/cn/doc/design-guides/design-layout-basics-0000001795579413#section525952492)"。
+
+## 使用多态控件
+
+电脑控件与手机控件为同一个控件，是对手机控件的继承和新增，针对键鼠与触控场景进行补充与改造，以满足多设备需求。例如，在电脑上，可考虑利用光标悬停态增加控件说明。具体控件使用，请参阅"[控件](https://developer.huawei.com/consumer/cn/doc/design-guides/general_overview-0000001929599380)"章节里对电脑控件的差异化介绍。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/7/v3/ovv-kVBuR9CgqpCNGGjV-w/zh-cn_image_0000002321724566.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=DC23B09ADA9EF6D62162B52EA3F7F4442F14B3550AA605E838F123B58BCDBDF4 "点击放大")
+
+## 多窗口协同
+
+电脑拥有更大的显示空间，更精准的交互操作。在设计过程中，可充分利用多窗口能力，增强应用并行任务能力。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/5b/v3/l6G1RGCgRWa99u8xWjX41w/zh-cn_image_0000002355803085.png?HW-CC-KV=V1&HW-CC-Date=20261204T022500Z&HW-CC-Expire=31536000000&HW-CC-Sign=8CCD910BB4E62F264F9786D0B8FAD1611507D066017E74AAD49749F667FD0CBF "点击放大")

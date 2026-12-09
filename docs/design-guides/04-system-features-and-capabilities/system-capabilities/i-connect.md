@@ -1,0 +1,90 @@
+---
+title: "靠近发现"
+object_id: "i-connect-0000002354482789"
+catalog: "doccenter-ux-design"
+category_path: ["系统特性&能力", "系统能力", "靠近发现"]
+source_url: "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/i-connect-0000002354482789"
+source_format: "official-md"
+version: "latest"
+synced_at: "2026-12-09T08:29:23Z"
+---
+
+# 靠近发现
+
+用户可通过设备靠近，进行设备间的连接或协助新设备快速启用。可发现设备范围包括华为终端设备，鸿蒙智联设备以及开源鸿蒙 (OH) 智能生态设备。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/44/v3/1k3cDXNnTpG6_wBzp8sbmA/zh-cn_image_0000002605293449.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=01A16696B7E800D88C730B4BB55EA52CDD37D2BA2C8683A786B02137E0E422EA "点击放大")
+
+## 基本分类与页面构成
+
+可发现设备可以简单归结为两类，一类由华为终端设备和智联生态设备组成，另一类则为开源鸿蒙 (OH) 智能生态设备。界面主要由图片区域、文本区域以及按钮区域组成。
+
+### 华为终端设备以及智联生态设备
+
+华为终端设备包括耳机、音箱、手表、手机、平板、PC、智慧屏、车机。智联生态设备覆盖接入智慧生活 App 的生态设备。界面构成：有屏设备使用真实 ID+版本壁纸，无屏设备图使用真实 ID 图，与设备对应。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/7d/v3/jL57nVoiTOq--G3tkfdFYA/zh-cn_image_0000002574775846.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=493371FEB8C4E9D087E55FBB781D2BD16677216ACA1761200D66D1276B4AEC18 "点击放大")
+
+### 开源鸿蒙生态设备
+
+开源鸿蒙 (OH) 生态设备根据功能区分为摄像头类、网关类、商显类以及音箱类设备。界面构成：使用插画示意设备类型，生态需传入设备名称以及设备类型。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/1d/v3/dmYCC2jlQNW0AAn1E6JVnQ/zh-cn_image_0000002574617718.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=4A6AC787B6BBBE3B0CAAAEB6D955C99CE904ED3E678E6FC4DFC5108525BBA587 "点击放大")
+
+## 交互规则
+
+连接半模态需要展现设备连接状态，即连接中、连接完成、异常等情况。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/88/v3/9OLJkh3PTQiXiwWXtAC73Q/zh-cn_image_0000002573012204.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=2C768AD8EE93348D1424ED624B57BACD733E9C07B1AE8B136B882D2F77D23CBB "点击放大")
+
+连接中时，底部按钮替换为进度展示，可选用模糊进度或百分比进度，此时辅助文本可用于提示用户操作或显示详细状态信息。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/62/v3/QKcoAAaPSEe3DKFphv5ygQ/zh-cn_image_0000002573012268.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=4117047CDEC7454015FAE0CF0C9061249ED14A06107E9E168B52530F83C885E3 "点击放大")
+
+连接流程中，通过右上角关闭按钮关闭半模态，通过点击底部按钮进入下一步。连接结束时，若不再有下一步，底部按钮也用于关闭半模态，推荐的按钮文本见下方。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/cc/v3/6OaOknkdTZy9JYxnjPfF_w/zh-cn_image_0000002603731897.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=ABC2F0AAEEFEFF980C156FD15AEEEF569359D413C80306A6CAD922A825AACB6C "点击放大")
+
+尽量保证同一流程的模态高度保持一致，避免视图跳动。若前后步骤间内容差异大，无法保持模态高度一致，注意通过动效衔接高度变化，避免跳变。
+
+## 视觉规则
+
+### 多端布局规范
+
+手机端：竖屏图片区域宽度默认 328 VP，高度根据产品比例调整。横屏图片区域进行等比缩放，高度自适应，整体比例与竖屏一致。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/e1/v3/GUqdyi5zQX2xjwdpolEP4Q/zh-cn_image_0000002320643912.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=A889C64C2B6F8A510AD08C3DD76C57A569DB41295C59E4CB1EED09A9D008E3FC "点击放大")
+
+折叠屏以及平板：半模态宽度固定 480 VP，高度自适应。图片区域宽度默认 328 VP，高度根据产品比例调整。横竖屏保持一致。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/1b/v3/zTDfPbOgSxmrXFMvxi6RPw/zh-cn_image_0000002320484056.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=B15F0FD1191621CA6FA7D7597E6F4BC1271C53A4770E5A2C17A6AE9088B0368A "点击放大")
+
+电脑：半模态宽度固定 480 VP，高度自适应。竖屏图片区域宽度默认 328 VP，高度根据产品比例调整。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/23/v3/K2h6b-NcS4qdjzfoiIQ5DA/zh-cn_image_0000002354602601.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=A507A10AACECB6660FACFC01B3E04C7E68E727408610D836CED17EE016BAB957 "点击放大")
+
+### 文本区域规范
+
+文本区域由标题、辅助文本 (可选展示)、附加元素 (可选展示) 构成，生态设备连接弹框辅助文本默认展示为 "基于开源鸿蒙"。
+
+·标题文本大小：Title_S (bold)
+
+·标题文本颜色：font_primary
+
+·辅助文本大小：Body_M (regular)
+
+·辅助文本颜色：font_secondary
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/f4/v3/9vksX7-HRrmze-WPqrGMWw/zh-cn_image_0000002354482813.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=875791B2DC511A76F3E6E679E1998695CAFD52E9899B733B20C4CAF955C400EF "点击放大")
+
+### 附加元素规则
+
+根据业务需要，可选择附加 隐私声明、勾选项、标签。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/e0/v3/h4vxm8_dTF-gFrs31Lbq7w/zh-cn_image_0000002603732101.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=01F8A7A10C1437E26630DB84E39F0AD0E382226E4FA02C32623B2A27D25B7A31 "点击放大")
+
+### 标题栏规范
+
+对于设置类页面，如网络设置等，需要标题的，尽量使用半模态顶部统一控件。对于 开始连接、连接中、连接完成 这些简单页面，半模态顶部标题栏内无文字。以下为示例。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/79/v3/RXkIoKBJRkGhBHPF9Jb_TA/zh-cn_image_0000002603692737.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=1A8AF084A4EC44AD7E1B83203502404BB6A5DEE7CAFEACC01AC9FB504FA2F03A "点击放大")

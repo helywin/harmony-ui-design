@@ -1,0 +1,62 @@
+---
+title: "桌面快捷方式"
+object_id: "shortcat-0000002550987962"
+catalog: "doccenter-ux-design"
+category_path: ["系统特性&能力", "系统特性", "桌面快捷方式"]
+source_url: "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/shortcat-0000002550987962"
+source_format: "official-md"
+version: "latest"
+synced_at: "2026-12-09T08:29:23Z"
+---
+
+# 桌面快捷方式
+
+## 概述
+
+为了提升用户体验，可以为应用中常用功能创建桌面快捷方式，实现快速启动和一键直达特定功能，例如相机的"快速拍照"、便签的"新建便签"和地图的"常用地点导航"。用户通过快捷方式可以快速进入特定功能页面，提高了操作效率，也满足了用户个性化的工作流程和操作偏好
+
+## 快捷方式桌面图标添加方式
+
+快捷方式桌面图标共有 2 种添加方式：
+
+### 方式一
+
+长按桌面菜单，选中【全网搜索】，拖动至桌面。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/52/v3/2eKHJ8yASzq1R1Kd-0K1mQ/zh-cn_image_0000002624626499.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=7AC0DB873780CE8448C6B9B7A501E8368F68A4898ECBD5A5352A30C73393BAB6 "点击放大")
+
+### 方式二
+
+从应用内添加至桌面。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/96/v3/W1WyhepIQECVII-qIDu2vw/zh-cn_image_0000002550991340.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=BB7D7CFBED90E08049FA4E381A2F45CE54949A15DD33AF41F9D7FA7A8967A0E5 "点击放大")
+
+## 快捷方式图标规范
+
+为保证快捷方式图标在桌面上显示的一致性，应用预置的图标资源应满足以下审核要素：
+
+### 图标资源样式
+
+为保证快捷方式图标的资源能满足多种诉求，现支持两种资源格式的配置，可上传 Svg 格式或者 Png 格式。
+
+1. Svg 格式的图片资源 ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/75/v3/XimZZUUqTMOMcOInrFA40A/zh-cn_image_0000002624628083.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=AD5EC19EB17CCB080F9CA6E8C57D74B9580D0A803342AE5738B856247E69165C "点击放大")
+
+2. Png 格式的图标资源
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/d6/v3/faLVHaddRc2nd21254X51Q/zh-cn_image_0000002624508261.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=AC9E7C77B56BE1217DC4A6974ECF79C7AACE71763E9691FB5742C6198E4AD292 "点击放大")
+
+### Svg 格式的图标资源
+
+建议优先提供 svg 资源；
+
+须提供透明背景、图标资源大小 24*24vp 的 svg 资源。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/52/v3/K8RmEVZQTXGMXuo5DVBxDQ/zh-cn_image_0000002581591407.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=301F0697A465179B8B28804D0681F27672C33009D141EBE601ADC536B9AE3EE7 "点击放大")
+
+### Png 格式的图片资源
+
+资源尺寸为 1024 * 1024 px；
+
+资源必须为正方形图像，无需圆角，添加到桌面由系统处理为最大圆角生成遮罩裁切。
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/4c/v3/S_H9dPIGRHyGa-Nh7PqzNg/zh-cn_image_0000002550991350.png?HW-CC-KV=V1&HW-CC-Date=20261204T100500Z&HW-CC-Expire=31536000000&HW-CC-Sign=9D15F5946F62FF484DB1928DAA2A5774786715F481D93D505D0D369C4390DDD2 "点击放大")

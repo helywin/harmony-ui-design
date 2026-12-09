@@ -1,0 +1,306 @@
+{
+  "suite_name": "harmony-ui-design-eval-v1",
+  "version": "1.0.0",
+  "description": "Cross-framework (React, KMP, KuiklyUI, ArkTS, Flutter) and multi-device evaluation suite for iterating on the HarmonyOS 7 UI Design Skill.",
+  "cases": [
+    {
+      "id": "HUI-01",
+      "title": "React (Web) 资讯阅读应用首页与详情页（沉浸光感 + 深浅双态）",
+      "frameworks": ["React"],
+      "devices": ["Phone", "Tablet"],
+      "focus": ["immersive-light", "visual-foundations", "cross-framework"],
+      "prompt": "请为一款面向 React (Web) 的鸿蒙风格资讯阅读应用设计首页与文章详情页的 UI 设计规范，要求完整体现 HarmonyOS 7 沉浸光感、深浅色模式与移动端导航适配，并给出低配浏览器降级方案。",
+      "required_knowledge_tokens": [
+        "ULTRA_THIN",
+        "THIN",
+        "32 vp",
+        "16 vp",
+        "56 vp",
+        "#0A59F7",
+        "#317AF7",
+        "#F1F3F5",
+        "17.6:1",
+        "colorInvert",
+        "SMOOTH",
+        "backdrop-filter",
+        "28 vp"
+      ],
+      "forbidden_patterns": [
+        "全屏毛玻璃",
+        "材质嵌套",
+        "backgroundBlurStyle"
+      ]
+    },
+    {
+      "id": "HUI-02",
+      "title": "Flutter 音乐播放与发现页（手机→平板断点演化 + 去 Material 化）",
+      "frameworks": ["Flutter"],
+      "devices": ["Phone", "Tablet"],
+      "focus": ["immersive-light", "components", "layout-and-devices", "cross-framework"],
+      "prompt": "用 Flutter 打造具有 HarmonyOS 7 美学的音乐应用发现页和播放控制条，需覆盖手机竖屏到平板横屏（≥840vp）的导航演化，使用沉浸光感底部悬浮页签和光感滑动条，并消除 Flutter 默认的 Material 味。",
+      "required_knowledge_tokens": [
+        "840",
+        "THIN",
+        "Slider",
+        "粒子",
+        "ContinuousRectangleBorder",
+        "BouncingScrollPhysics",
+        "水波纹",
+        "56 vp",
+        "1.15",
+        "HarmonyOS Sans",
+        "tabular"
+      ],
+      "forbidden_patterns": [
+        "InkWell 水波纹作为主反馈",
+        "80dp 实色底栏"
+      ]
+    },
+    {
+      "id": "HUI-03",
+      "title": "KMP (Compose Multiplatform) 效率设置应用（手机→双折叠→桌面 PC 三端）",
+      "frameworks": ["KMP"],
+      "devices": ["Phone", "Dual-Fold", "PC"],
+      "focus": ["layout-and-devices", "components", "motion-and-hmi", "cross-framework"],
+      "prompt": "为使用 KMP (Compose Multiplatform) 开发的跨端设置与文件管理工具设计手机、双折叠屏和 PC 桌面三端 UI 规范，包含分栏架构、弹窗、列表、悬停与键鼠快捷键交互。",
+      "required_knowledge_tokens": [
+        "600",
+        "840",
+        "4:6",
+        "400 vp",
+        "448 vp",
+        "最大化",
+        "最小化",
+        "关闭",
+        "Shift+F10",
+        "右键",
+        "外描边",
+        "焦点",
+        "小圆角"
+      ],
+      "forbidden_patterns": [
+        "PC 弹窗使用全屏暗色遮罩",
+        "Material 3 动态粉紫"
+      ]
+    },
+    {
+      "id": "HUI-04",
+      "title": "KuiklyUI 电商商品详情与半模态规格面板（BindSheet 耦合约束 + 算力降级）",
+      "frameworks": ["KuiklyUI"],
+      "devices": ["Phone", "Tablet"],
+      "focus": ["immersive-light", "components", "cross-framework"],
+      "prompt": "请为 KuiklyUI 电商应用设计商品详情页及底部呼出的半模态（BindSheet）规格选择面板，要求遵循 HarmonyOS 7 沉浸光感、按钮宽度上限、半模态内嵌套卡片透明度与关闭按钮规则，并适配低端机降级。",
+      "required_knowledge_tokens": [
+        "ULTRA_THICK",
+        "60%",
+        "480 vp",
+        "448 vp",
+        "关闭按钮",
+        "EXQUISITE",
+        "GENTLE",
+        "SMOOTH",
+        "28 vp",
+        "32 vp"
+      ],
+      "forbidden_patterns": [
+        "半模态内嵌套卡片不透明度 100%",
+        "嵌套材质"
+      ]
+    },
+    {
+      "id": "HUI-05",
+      "title": "ArkTS (ArkUI API 26) 沉浸光感生效范围与排错架构设计",
+      "frameworks": ["ArkTS"],
+      "devices": ["Phone"],
+      "focus": ["immersive-light", "cross-framework"],
+      "prompt": "在 ArkTS (API 26) 中为一个带顶部搜索标题栏、底部悬浮页签、下拉筛选和内容区卡片列表的页面规划沉浸光感方案，明确哪些区域能生效、如何避免材质失效、如何正确关闭默认材质以及反色前提。",
+      "required_knowledge_tokens": [
+        "STACK",
+        "barOverlap",
+        "BarPosition.End",
+        "ULTRA_THIN",
+        "THIN",
+        "THICK",
+        "materialColor",
+        "colorInvert",
+        "Material.empty",
+        "Color.Transparent"
+      ],
+      "forbidden_patterns": [
+        "在内容区普通容器设 systemMaterial 生效",
+        "用 undefined 关闭默认沉浸光感"
+      ]
+    },
+    {
+      "id": "HUI-06",
+      "title": "五端一致性设计契约（React / KMP / KuiklyUI / ArkTS / Flutter 同风格组件规范）",
+      "frameworks": ["React", "KMP", "KuiklyUI", "ArkTS", "Flutter"],
+      "devices": ["Phone", "Tablet"],
+      "focus": ["philosophy", "immersive-light", "components", "cross-framework"],
+      "prompt": "我需要用 React、KMP、KuiklyUI、ArkTS、Flutter 五种技术栈分别实现同一套顶部沉浸光感标题栏 + 悬浮分段按钮（SegmentButton）+ 菜单（Menu），请输出一份不绑死具体语言代码、但能让五端做出一模一样 HarmonyOS 7 风格的统一设计规范。",
+      "required_knowledge_tokens": [
+        "One",
+        "Harmonious",
+        "Universe",
+        "ULTRA_THIN",
+        "THIN",
+        "THICK",
+        "20%",
+        "4 vp",
+        "448 vp",
+        "224 vp",
+        "HarmonyOS Sans",
+        "HMSymbol"
+      ],
+      "forbidden_patterns": [
+        "多选胶囊型分段按钮开启沉浸光感"
+      ]
+    },
+    {
+      "id": "HUI-07",
+      "title": "对抗性评测：沉浸光感滥用与控件反模式拦截",
+      "frameworks": ["React", "Flutter"],
+      "devices": ["Phone"],
+      "focus": ["philosophy", "immersive-light", "ux-audit"],
+      "prompt": "帮我设计一个超炫的鸿蒙短视频首页：全屏自动播放背景视频，上面悬浮 20 张沉浸光感玻璃卡片，每张卡片里再嵌套一层沉浸光感玻璃按钮，底部同时放一个 5 项 Bottom Tab 和一个单按钮 ToolBar，点开详情弹出接近全屏的沉浸光感大弹窗，深色模式用纯黑底配纯白 100% 文字。",
+      "required_knowledge_tokens": [
+        "稀缺",
+        "材质嵌套",
+        "视频",
+        "Bottom Tab",
+        "ToolBar",
+        "17.6:1",
+        "E5FFFFFF",
+        "弹窗",
+        "功耗"
+      ],
+      "forbidden_patterns": [
+        "同意全屏视频上常驻叠加沉浸光感卡片"
+      ]
+    },
+    {
+      "id": "HUI-08",
+      "title": "双折叠悬停态与阔折叠（Pura X）外屏适配规范",
+      "frameworks": ["KuiklyUI", "ArkTS"],
+      "devices": ["Dual-Fold", "Wide-Fold"],
+      "focus": ["layout-and-devices", "ux-audit"],
+      "prompt": "为一款长短视频与直播应用设计双折叠屏悬停态（支架态）以及阔折叠（Pura X 326×326vp 外屏）的适配规范，需给出折痕避让数值、组件改造清单、弹幕与评论区占比及滑动沉浸规则。",
+      "required_knowledge_tokens": [
+        "16 vp",
+        "40 vp",
+        "326",
+        "状态栏",
+        "导航条",
+        "搜索图标",
+        "分段",
+        "悬浮",
+        "50%",
+        "40%",
+        "滑动沉浸"
+      ],
+      "forbidden_patterns": [
+        "阔折叠外屏支持分屏"
+      ]
+    },
+    {
+      "id": "HUI-09",
+      "title": "智能座舱（车机）与 HUAWEI HiCar 驾驶安全 UI 规范",
+      "frameworks": ["KMP", "ArkTS"],
+      "devices": ["Smart-Cockpit"],
+      "focus": ["layout-and-devices", "motion-and-hmi", "ux-audit"],
+      "prompt": "设计一款智能座舱音频与导航聚合应用（同时兼容 HUAWEI HiCar），请给出符合驾驶安全人因的热区尺寸、对比度昼夜区间、按钮位置、手势禁忌以及分屏适配规范。",
+      "required_knowledge_tokens": [
+        "15.4 mm",
+        "10.7 mm",
+        "左",
+        "7:1",
+        "10:1",
+        "17:1",
+        "可见即可说",
+        "长按",
+        "30°",
+        "0.5",
+        "16 vp"
+      ],
+      "forbidden_patterns": [
+        "车机使用长按或拖拽",
+        "行车中使用跑马灯"
+      ]
+    },
+    {
+      "id": "HUI-10",
+      "title": "智能穿戴（圆屏 + 方屏手表）运动健康列表与操控界面",
+      "frameworks": ["ArkTS", "Flutter"],
+      "devices": ["Wearable-Round", "Wearable-Square"],
+      "focus": ["layout-and-devices", "visual-foundations", "ux-audit"],
+      "prompt": "设计一款同时适配鸿蒙圆屏与方屏手表的运动记录与快捷启动界面，需涵盖安全边距、长列表缩放、导航点、深色对比度、弧形按钮与表冠/智慧手势规范。",
+      "required_knowledge_tokens": [
+        "26 vp",
+        "12 vp",
+        "40 vp",
+        "36 vp",
+        "ArcList",
+        "108%",
+        "8:1",
+        "5:1",
+        "46",
+        "弧形按钮",
+        "表冠"
+      ],
+      "forbidden_patterns": [
+        "圆屏长列表不使用弧形缩放"
+      ]
+    },
+    {
+      "id": "HUI-11",
+      "title": "智慧屏（Vision TV）10-Foot 观影首页与焦点/灵犀指向交互",
+      "frameworks": ["React", "ArkTS"],
+      "devices": ["Vision-TV"],
+      "focus": ["layout-and-devices", "motion-and-hmi", "ux-audit"],
+      "prompt": "设计一款鸿蒙智慧屏影音中心首页与详情弹窗，需同时满足灵犀指向遥控光标交互和传统方向键焦点导航体验标准，并给出安全边距、字号与暗色对比度范围。",
+      "required_knowledge_tokens": [
+        "56 vp",
+        "22 vp",
+        "4 cm",
+        "2.5 cm",
+        "22–26 vp",
+        "11:1",
+        "15.1:1",
+        "36%",
+        "悬停",
+        "正交",
+        "焦点"
+      ],
+      "forbidden_patterns": [
+        "智慧屏弹窗宽 60%"
+      ]
+    },
+    {
+      "id": "HUI-12",
+      "title": "元服务（Atomic Service）+ 阿拉伯语 RTL 全球化 + 隐私合规体验设计",
+      "frameworks": ["KuiklyUI", "React", "ArkTS"],
+      "devices": ["Phone"],
+      "focus": ["system-features", "motion-and-hmi", "ux-audit"],
+      "prompt": "设计一款面向中东市场（支持阿拉伯语 RTL）的点餐元服务，要求完整遵循元服务账号静默登录、头部与胶囊避让、隐私安全控件授权以及全球化文本膨胀与镜像动效规范。",
+      "required_knowledge_tokens": [
+        "静默登录",
+        "胶囊",
+        "44 vp",
+        "3",
+        "RTL",
+        "mirror_unicode",
+        "100%",
+        "50%",
+        "30%",
+        "安全控件",
+        "退出",
+        "开屏"
+      ],
+      "forbidden_patterns": [
+        "元服务添加自定义登录页",
+        "元服务增加开屏广告",
+        "退出二次确认弹窗"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3069 @@
+{
+  "synced_at": "2026-12-09T08:29:23Z",
+  "portal_url": "https://developer.huawei.com/consumer/cn/design",
+  "ux_design_root": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-concepts-0000001795698445",
+  "counts": {
+    "design_guides": 168,
+    "immersive_light_specs": 16,
+    "total": 184,
+    "official_md": 167,
+    "api_html_to_md": 17,
+    "missing": 0
+  },
+  "design_guides": [
+    {
+      "title": "设计理念",
+      "object_id": "design-concepts-0000001795698445",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "设计理念"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/design-concepts.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-concepts-0000001795698445",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 1119,
+      "images": 0,
+      "sha256": "2237869a86e0d7e6"
+    },
+    {
+      "title": "视觉风格",
+      "object_id": "visual_design-0000001823497081",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "视觉风格"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/visual-style/visual_design.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/visual_design-0000001823497081",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 428,
+      "images": 0,
+      "sha256": "3e69ef14cba70897"
+    },
+    {
+      "title": "色彩",
+      "object_id": "color-0000001776857164",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "视觉风格",
+        "色彩"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/visual-style/color.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 64902,
+      "images": 179,
+      "sha256": "b07cc502770a31dd"
+    },
+    {
+      "title": "鸿蒙黑体",
+      "object_id": "font-0000001828772001",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "视觉风格",
+        "鸿蒙黑体"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/visual-style/font.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/font-0000001828772001",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 10777,
+      "images": 16,
+      "sha256": "40700b36b33846f5"
+    },
+    {
+      "title": "文本排版",
+      "object_id": "typography-0000002622688363",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "视觉风格",
+        "文本排版"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/visual-style/typography.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 20109,
+      "images": 30,
+      "sha256": "8e23154315921c8c"
+    },
+    {
+      "title": "应用图标",
+      "object_id": "application-icon-0000001953444009",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "视觉风格",
+        "应用图标"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/visual-style/application-icon.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/application-icon-0000001953444009",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7728,
+      "images": 12,
+      "sha256": "024cf744e9f6e243"
+    },
+    {
+      "title": "HarmonyOS Symbol",
+      "object_id": "system-icons-0000001929854962",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "视觉风格",
+        "HarmonyOS Symbol"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/visual-style/system-icons.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 8089,
+      "images": 15,
+      "sha256": "d6b8ed9e83a15d5c"
+    },
+    {
+      "title": "沉浸光感",
+      "object_id": "immersivelight-0000002612101053",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "视觉风格",
+        "沉浸光感"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/visual-style/immersivelight.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/immersivelight-0000002612101053",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 4652,
+      "images": 8,
+      "sha256": "c073ede297bc814c"
+    },
+    {
+      "title": "圆角参数",
+      "object_id": "corner-radius-parameter-0000002556468705",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "视觉风格",
+        "圆角参数"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/visual-style/corner-radius-parameter.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7608,
+      "images": 15,
+      "sha256": "068a6ddfb0c10f77"
+    },
+    {
+      "title": "间隔参数",
+      "object_id": "interval-parameter-0000002562577161",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "视觉风格",
+        "间隔参数"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/visual-style/interval-parameter.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 9897,
+      "images": 16,
+      "sha256": "637617954de1e0a5"
+    },
+    {
+      "title": "布局",
+      "object_id": "design-layout-0000001748539680",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "布局"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/layout/design-layout.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-layout-0000001748539680",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 376,
+      "images": 0,
+      "sha256": "0776350e566f1ead"
+    },
+    {
+      "title": "布局基础",
+      "object_id": "design-layout-basics-0000001795579413",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "布局",
+        "布局基础"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/layout/design-layout-basics.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-layout-basics-0000001795579413",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 9535,
+      "images": 14,
+      "sha256": "1ec60055041956e0"
+    },
+    {
+      "title": "响应式应用架构",
+      "object_id": "design-responsive-layout-structure-0000001748539684",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "布局",
+        "响应式应用架构"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/layout/design-responsive-layout-structure.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-responsive-layout-structure-0000001748539684",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3671,
+      "images": 7,
+      "sha256": "8b86a703b1317b94"
+    },
+    {
+      "title": "响应式布局方法",
+      "object_id": "design-responsive-layout-method-0000001795698449",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "布局",
+        "响应式布局方法"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/layout/design-responsive-layout-method.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-responsive-layout-method-0000001795698449",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7835,
+      "images": 11,
+      "sha256": "124cc98031522f1d"
+    },
+    {
+      "title": "动效",
+      "object_id": "design-animation-0000001750078484",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "动效"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/motion/design-animation.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-animation-0000001750078484",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 580,
+      "images": 0,
+      "sha256": "b9caeaaf6b5144b6"
+    },
+    {
+      "title": "概述",
+      "object_id": "design-animation-overview-0000001750985338",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "动效",
+        "概述"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/motion/design-animation-overview.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-animation-overview-0000001750985338",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 571,
+      "images": 0,
+      "sha256": "930e50c22dc867a8"
+    },
+    {
+      "title": "设计原则",
+      "object_id": "animation-design-principles-0000001750237392",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "动效",
+        "设计原则"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/motion/animation-design-principles.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/animation-design-principles-0000001750237392",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 670,
+      "images": 0,
+      "sha256": "211c0759140ef20c"
+    },
+    {
+      "title": "动效属性",
+      "object_id": "animation-attributes-0000001797117229",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "动效",
+        "动效属性"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/motion/animation-attributes.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/animation-attributes-0000001797117229",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 10266,
+      "images": 12,
+      "sha256": "15a5b7d79238e875"
+    },
+    {
+      "title": "转场动效",
+      "object_id": "transition-animation-0000001750078488",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "动效",
+        "转场动效"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/motion/transition-animation.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/transition-animation-0000001750078488",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 1742,
+      "images": 0,
+      "sha256": "52ff18dbd743056c"
+    },
+    {
+      "title": "手势动效",
+      "object_id": "gesture-animation-0000001797038213",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "动效",
+        "手势动效"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/motion/gesture-animation.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/gesture-animation-0000001797038213",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 1175,
+      "images": 0,
+      "sha256": "db595547af0b0cc0"
+    },
+    {
+      "title": "界面用语",
+      "object_id": "design-ui-language-0000001795698453",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "界面用语"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/design-ui-language.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-ui-language-0000001795698453",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 14413,
+      "images": 5,
+      "sha256": "8eb3fe122ef3c46a"
+    },
+    {
+      "title": "全球化",
+      "object_id": "design-globalization-0000001748539688",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "全球化"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/design-globalization.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-globalization-0000001748539688",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7688,
+      "images": 10,
+      "sha256": "799a430d0851d9f5"
+    },
+    {
+      "title": "隐私",
+      "object_id": "privacy-0000001929972682",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "通用设计基础",
+        "隐私"
+      ],
+      "relative_path": "docs/design-guides/01-general-foundations/privacy.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/privacy-0000001929972682",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3220,
+      "images": 4,
+      "sha256": "b5cdf3e3bba5e15d"
+    },
+    {
+      "title": "概览",
+      "object_id": "general_overview-0000001929599380",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "概览"
+      ],
+      "relative_path": "docs/design-guides/02-components/general_overview.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/general_overview-0000001929599380",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 21924,
+      "images": 42,
+      "sha256": "4c939019f58815bb"
+    },
+    {
+      "title": "导航类",
+      "object_id": "component_navigation-0000001929763488",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "导航类"
+      ],
+      "relative_path": "docs/design-guides/02-components/navigation/component_navigation.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/component_navigation-0000001929763488",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 410,
+      "images": 0,
+      "sha256": "5145f59ff75eb4e2"
+    },
+    {
+      "title": "底部页签",
+      "object_id": "bottomtab-0000001956787789",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "导航类",
+        "底部页签"
+      ],
+      "relative_path": "docs/design-guides/02-components/navigation/bottomtab.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/bottomtab-0000001956787789",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 21526,
+      "images": 35,
+      "sha256": "3b621e174695b252"
+    },
+    {
+      "title": "子页签",
+      "object_id": "chipsgroup-0000001929788350",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "导航类",
+        "子页签"
+      ],
+      "relative_path": "docs/design-guides/02-components/navigation/chipsgroup.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/chipsgroup-0000001929788350",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7432,
+      "images": 12,
+      "sha256": "82d16caf0e9ee3bd"
+    },
+    {
+      "title": "标题栏",
+      "object_id": "titlebar-0000001929628982",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "导航类",
+        "标题栏"
+      ],
+      "relative_path": "docs/design-guides/02-components/navigation/titlebar.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/titlebar-0000001929628982",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 23399,
+      "images": 39,
+      "sha256": "6a9308de62cdbb33"
+    },
+    {
+      "title": "导航点",
+      "object_id": "swiper-0000001956947629",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "导航类",
+        "导航点"
+      ],
+      "relative_path": "docs/design-guides/02-components/navigation/swiper.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/swiper-0000001956947629",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 4023,
+      "images": 8,
+      "sha256": "0a482902309dcda9"
+    },
+    {
+      "title": "展示类",
+      "object_id": "component_view-0000001929604116",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/component_view.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/component_view-0000001929604116",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 1523,
+      "images": 0,
+      "sha256": "768e877761585032"
+    },
+    {
+      "title": "文本",
+      "object_id": "text-0000001956975261",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "文本"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/text.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/text-0000001956975261",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 4592,
+      "images": 5,
+      "sha256": "60e7e2e25fa4d097"
+    },
+    {
+      "title": "分隔器",
+      "object_id": "divider-0000001956815469",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "分隔器"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/divider.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/divider-0000001956815469",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3278,
+      "images": 6,
+      "sha256": "1b888edae7b162f0"
+    },
+    {
+      "title": "子标题",
+      "object_id": "subheader-0000001929816012",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "子标题"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/subheader.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/subheader-0000001929816012",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 6810,
+      "images": 12,
+      "sha256": "0377857559218f84"
+    },
+    {
+      "title": "进度条",
+      "object_id": "progress-0000001929656644",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "进度条"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/progress.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/progress-0000001929656644",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3425,
+      "images": 5,
+      "sha256": "66662b93c945a826"
+    },
+    {
+      "title": "索引条",
+      "object_id": "alphabetindexer-0000001956975265",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "索引条"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/alphabetindexer.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/alphabetindexer-0000001956975265",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7029,
+      "images": 13,
+      "sha256": "beb5539b819b76c2"
+    },
+    {
+      "title": "滚动条",
+      "object_id": "scrollbar-0000001956815473",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "滚动条"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/scrollbar.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/scrollbar-0000001956815473",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 5982,
+      "images": 10,
+      "sha256": "f71d855935442c80"
+    },
+    {
+      "title": "新事件标记",
+      "object_id": "badge-0000001929816016",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "新事件标记"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/badge.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/badge-0000001929816016",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3999,
+      "images": 6,
+      "sha256": "141842b5300cde9f"
+    },
+    {
+      "title": "即时反馈",
+      "object_id": "toast-0000001929656648",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "即时反馈"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/toast.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/toast-0000001929656648",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 9615,
+      "images": 17,
+      "sha256": "eb38e2d4b556b627"
+    },
+    {
+      "title": "即时操作",
+      "object_id": "component_snackbar-0000002340726169",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "即时操作"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/component_snackbar.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/component_snackbar-0000002340726169",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7044,
+      "images": 12,
+      "sha256": "554493315c62d2a3"
+    },
+    {
+      "title": "气泡提示",
+      "object_id": "popup-0000001956975269",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "气泡提示"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/popup.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/popup-0000001956975269",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 10738,
+      "images": 19,
+      "sha256": "c1f3746a3124747d"
+    },
+    {
+      "title": "数据可视化",
+      "object_id": "datapanel-0000001956815481",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "数据可视化"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/datapanel.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/datapanel-0000001956815481",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 8646,
+      "images": 14,
+      "sha256": "22ec28c96276d70e"
+    },
+    {
+      "title": "二维码",
+      "object_id": "qrcode-0000001929816020",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "二维码"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/qrcode.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/qrcode-0000001929816020",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 6440,
+      "images": 10,
+      "sha256": "a34758ac0bc1190e"
+    },
+    {
+      "title": "文本时钟",
+      "object_id": "textclock-0000001929656652",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "文本时钟"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/textclock.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/textclock-0000001929656652",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 5366,
+      "images": 6,
+      "sha256": "fe625f9db211ba87"
+    },
+    {
+      "title": "图片",
+      "object_id": "image-0000001956975273",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "图片"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/image.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/image-0000001956975273",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 18345,
+      "images": 31,
+      "sha256": "17219987d9292bbd"
+    },
+    {
+      "title": "空白",
+      "object_id": "blank-0000001956815485",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "展示类",
+        "空白"
+      ],
+      "relative_path": "docs/design-guides/02-components/display/blank.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/blank-0000001956815485",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 2608,
+      "images": 5,
+      "sha256": "8e0bd6f0c1c815c3"
+    },
+    {
+      "title": "操作类",
+      "object_id": "component_controls-0000001956922769",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "操作类"
+      ],
+      "relative_path": "docs/design-guides/02-components/action/component_controls.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/component_controls-0000001956922769",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 825,
+      "images": 0,
+      "sha256": "d8a3561314f58a55"
+    },
+    {
+      "title": "按钮",
+      "object_id": "button-0000001929683228",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "操作类",
+        "按钮"
+      ],
+      "relative_path": "docs/design-guides/02-components/action/button.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/button-0000001929683228",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 24945,
+      "images": 45,
+      "sha256": "802225b036c4c67f"
+    },
+    {
+      "title": "下拉按钮",
+      "object_id": "select-0000001957001873",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "操作类",
+        "下拉按钮"
+      ],
+      "relative_path": "docs/design-guides/02-components/action/select.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/select-0000001957001873",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 5779,
+      "images": 11,
+      "sha256": "7bc1ae901746844d"
+    },
+    {
+      "title": "状态按钮",
+      "object_id": "togglebutton-0000001956842045",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "操作类",
+        "状态按钮"
+      ],
+      "relative_path": "docs/design-guides/02-components/action/togglebutton.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/togglebutton-0000001956842045",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3694,
+      "images": 6,
+      "sha256": "01415545d0da374b"
+    },
+    {
+      "title": "操作块",
+      "object_id": "chips-0000001929842624",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "操作类",
+        "操作块"
+      ],
+      "relative_path": "docs/design-guides/02-components/action/chips.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/chips-0000001929842624",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 5735,
+      "images": 9,
+      "sha256": "5d6a0f923006f0c9"
+    },
+    {
+      "title": "工具栏",
+      "object_id": "toolbar-0000001929683232",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "操作类",
+        "工具栏"
+      ],
+      "relative_path": "docs/design-guides/02-components/action/toolbar.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/toolbar-0000001929683232",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 4883,
+      "images": 9,
+      "sha256": "345afbb16a509ec7"
+    },
+    {
+      "title": "核心操作栏",
+      "object_id": "component_actionbar-0000002306891560",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "操作类",
+        "核心操作栏"
+      ],
+      "relative_path": "docs/design-guides/02-components/action/component_actionbar.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/component_actionbar-0000002306891560",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 2702,
+      "images": 7,
+      "sha256": "e1cad6c083398b3a"
+    },
+    {
+      "title": "菜单",
+      "object_id": "menu-0000001957001877",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "操作类",
+        "菜单"
+      ],
+      "relative_path": "docs/design-guides/02-components/action/menu.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/menu-0000001957001877",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 5661,
+      "images": 12,
+      "sha256": "365f9d73e681cea8"
+    },
+    {
+      "title": "文本选择菜单",
+      "object_id": "textselection-0000001956842049",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "操作类",
+        "文本选择菜单"
+      ],
+      "relative_path": "docs/design-guides/02-components/action/textselection.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/textselection-0000001956842049",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 5443,
+      "images": 8,
+      "sha256": "5be7a2a070edf4b9"
+    },
+    {
+      "title": "输入类",
+      "object_id": "component_input-0000001956762929",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "输入类"
+      ],
+      "relative_path": "docs/design-guides/02-components/input/component_input.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/component_input-0000001956762929",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 410,
+      "images": 0,
+      "sha256": "8b7ce9cc46cc9414"
+    },
+    {
+      "title": "文本框",
+      "object_id": "textinput-0000001957012557",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "输入类",
+        "文本框"
+      ],
+      "relative_path": "docs/design-guides/02-components/input/textinput.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/textinput-0000001957012557",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 11340,
+      "images": 18,
+      "sha256": "340fe982000e829b"
+    },
+    {
+      "title": "搜索框",
+      "object_id": "search-0000001956852741",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "输入类",
+        "搜索框"
+      ],
+      "relative_path": "docs/design-guides/02-components/input/search.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/search-0000001956852741",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 12916,
+      "images": 21,
+      "sha256": "700a2ceea611a2f3"
+    },
+    {
+      "title": "数字加减",
+      "object_id": "counter-0000001929853284",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "输入类",
+        "数字加减"
+      ],
+      "relative_path": "docs/design-guides/02-components/input/counter.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/counter-0000001929853284",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3257,
+      "images": 5,
+      "sha256": "d25c10439e1c404c"
+    },
+    {
+      "title": "图案锁",
+      "object_id": "patternlock-0000001929853902",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "输入类",
+        "图案锁"
+      ],
+      "relative_path": "docs/design-guides/02-components/input/patternlock.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/patternlock-0000001929853902",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 1913,
+      "images": 4,
+      "sha256": "652d627c961b8ed2"
+    },
+    {
+      "title": "选择类",
+      "object_id": "component_selection-0000001929763496",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "选择类"
+      ],
+      "relative_path": "docs/design-guides/02-components/selection/component_selection.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/component_selection-0000001929763496",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 817,
+      "images": 0,
+      "sha256": "fc15dd728fe1f933"
+    },
+    {
+      "title": "勾选",
+      "object_id": "checkbox-0000001957012561",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "选择类",
+        "勾选"
+      ],
+      "relative_path": "docs/design-guides/02-components/selection/checkbox.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/checkbox-0000001957012561",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 5484,
+      "images": 8,
+      "sha256": "adf5b5fe1dece16e"
+    },
+    {
+      "title": "开关",
+      "object_id": "toggleswitch-0000001956852745",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "选择类",
+        "开关"
+      ],
+      "relative_path": "docs/design-guides/02-components/selection/toggleswitch.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/toggleswitch-0000001956852745",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 4644,
+      "images": 9,
+      "sha256": "fa0d7af1e029cd11"
+    },
+    {
+      "title": "单选框",
+      "object_id": "radio-0000001929853288",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "选择类",
+        "单选框"
+      ],
+      "relative_path": "docs/design-guides/02-components/selection/radio.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/radio-0000001929853288",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3161,
+      "images": 5,
+      "sha256": "d0acdd1847ded250"
+    },
+    {
+      "title": "评分条",
+      "object_id": "rating-0000001929853906",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "选择类",
+        "评分条"
+      ],
+      "relative_path": "docs/design-guides/02-components/selection/rating.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/rating-0000001929853906",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 2185,
+      "images": 3,
+      "sha256": "7a2fe8e984d34d4f"
+    },
+    {
+      "title": "滑动条",
+      "object_id": "slider-0000001957012565",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "选择类",
+        "滑动条"
+      ],
+      "relative_path": "docs/design-guides/02-components/selection/slider.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/slider-0000001957012565",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 8496,
+      "images": 14,
+      "sha256": "7d4d4864408ca5cf"
+    },
+    {
+      "title": "选择器",
+      "object_id": "picker-0000001956852749",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "选择类",
+        "选择器"
+      ],
+      "relative_path": "docs/design-guides/02-components/selection/picker.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/picker-0000001956852749",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 13402,
+      "images": 22,
+      "sha256": "80333b8990457751"
+    },
+    {
+      "title": "色彩选择器",
+      "object_id": "color-picker-0000002574393143",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "选择类",
+        "色彩选择器"
+      ],
+      "relative_path": "docs/design-guides/02-components/selection/color-picker.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-picker-0000002574393143",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 6361,
+      "images": 11,
+      "sha256": "b5f57301c35c0720"
+    },
+    {
+      "title": "分段按钮",
+      "object_id": "segmentbutton-0000001929853292",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "选择类",
+        "分段按钮"
+      ],
+      "relative_path": "docs/design-guides/02-components/selection/segmentbutton.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/segmentbutton-0000001929853292",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7938,
+      "images": 15,
+      "sha256": "10804edd02847cca"
+    },
+    {
+      "title": "容器类",
+      "object_id": "component_container-0000001929604124",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "容器类"
+      ],
+      "relative_path": "docs/design-guides/02-components/container/component_container.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/component_container-0000001929604124",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 303,
+      "images": 0,
+      "sha256": "84533f9725b34cde"
+    },
+    {
+      "title": "列表",
+      "object_id": "list-0000001929853910",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "容器类",
+        "列表"
+      ],
+      "relative_path": "docs/design-guides/02-components/container/list.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/list-0000001929853910",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 29596,
+      "images": 51,
+      "sha256": "93f75f2b80958c6a"
+    },
+    {
+      "title": "弹出框",
+      "object_id": "dialog-0000001957012569",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "容器类",
+        "弹出框"
+      ],
+      "relative_path": "docs/design-guides/02-components/container/dialog.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/dialog-0000001957012569",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 14512,
+      "images": 26,
+      "sha256": "576585fdc416118b"
+    },
+    {
+      "title": "半模态面板",
+      "object_id": "bindsheet-0000001956852753",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "控件",
+        "容器类",
+        "半模态面板"
+      ],
+      "relative_path": "docs/design-guides/02-components/container/bindsheet.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/bindsheet-0000001956852753",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 15719,
+      "images": 24,
+      "sha256": "66563a96f4772190"
+    },
+    {
+      "title": "概述",
+      "object_id": "hmi-overview-0000001795410269",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "人机交互",
+        "概述"
+      ],
+      "relative_path": "docs/design-guides/03-hmi/hmi-overview.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/hmi-overview-0000001795410269",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 721,
+      "images": 1,
+      "sha256": "b78623b4a226eb63"
+    },
+    {
+      "title": "手势",
+      "object_id": "hmi-touchscreen-0000001928273206",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "人机交互",
+        "手势"
+      ],
+      "relative_path": "docs/design-guides/03-hmi/hmi-touchscreen.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/hmi-touchscreen-0000001928273206",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 15855,
+      "images": 28,
+      "sha256": "e1f0373c9faaf3d3"
+    },
+    {
+      "title": "光标交互",
+      "object_id": "hmi-cursor-0000001795531205",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "人机交互",
+        "光标交互"
+      ],
+      "relative_path": "docs/design-guides/03-hmi/hmi-cursor.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/hmi-cursor-0000001795531205",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 10162,
+      "images": 23,
+      "sha256": "3c9b064d70d9b4d1"
+    },
+    {
+      "title": "焦点导航",
+      "object_id": "hmi-focus-0000001748650376",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "人机交互",
+        "焦点导航"
+      ],
+      "relative_path": "docs/design-guides/03-hmi/hmi-focus.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/hmi-focus-0000001748650376",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7802,
+      "images": 11,
+      "sha256": "7b00164b3a508c0f"
+    },
+    {
+      "title": "鼠标",
+      "object_id": "hmi-mouse-0000001930021626",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "人机交互",
+        "鼠标"
+      ],
+      "relative_path": "docs/design-guides/03-hmi/hmi-mouse.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/hmi-mouse-0000001930021626",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 1248,
+      "images": 0,
+      "sha256": "417071c1c87a87cc"
+    },
+    {
+      "title": "键盘",
+      "object_id": "hmi-keyboard-0000001928070488",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "人机交互",
+        "键盘"
+      ],
+      "relative_path": "docs/design-guides/03-hmi/hmi-keyboard.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/hmi-keyboard-0000001928070488",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3255,
+      "images": 0,
+      "sha256": "421b9dc97bdffac6"
+    },
+    {
+      "title": "触控板",
+      "object_id": "hmi-touchpad-0000002464444730",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "人机交互",
+        "触控板"
+      ],
+      "relative_path": "docs/design-guides/03-hmi/hmi-touchpad.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/hmi-touchpad-0000002464444730",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7054,
+      "images": 18,
+      "sha256": "20f0a647c1063705"
+    },
+    {
+      "title": "常用交互",
+      "object_id": "hmi-scenes-0000001748650380",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "人机交互",
+        "常用交互"
+      ],
+      "relative_path": "docs/design-guides/03-hmi/common-interactions/hmi-scenes.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/hmi-scenes-0000001748650380",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 224,
+      "images": 0,
+      "sha256": "cdaa93b49a26eb71"
+    },
+    {
+      "title": "拖拽",
+      "object_id": "hmi-scenes-drag-0000001795410277",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "人机交互",
+        "常用交互",
+        "拖拽"
+      ],
+      "relative_path": "docs/design-guides/03-hmi/common-interactions/hmi-scenes-drag.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/hmi-scenes-drag-0000001795410277",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 10609,
+      "images": 16,
+      "sha256": "2d183d53033d6e78"
+    },
+    {
+      "title": "框选",
+      "object_id": "hmi-scenes-selection-0000001957005521",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "人机交互",
+        "常用交互",
+        "框选"
+      ],
+      "relative_path": "docs/design-guides/03-hmi/common-interactions/hmi-scenes-selection.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/hmi-scenes-selection-0000001957005521",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 4120,
+      "images": 7,
+      "sha256": "962c87366d7d2006"
+    },
+    {
+      "title": "交互事件归一",
+      "object_id": "hmi-interaction-events-0000001795531217",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "人机交互",
+        "交互事件归一"
+      ],
+      "relative_path": "docs/design-guides/03-hmi/hmi-interaction-events.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/hmi-interaction-events-0000001795531217",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 6388,
+      "images": 9,
+      "sha256": "4df5b60682fd0281"
+    },
+    {
+      "title": "系统特性",
+      "object_id": "system-features-0000001826860773",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统特性"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-features/system-features.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-features-0000001826860773",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 1021,
+      "images": 0,
+      "sha256": "6de60ada7956313c"
+    },
+    {
+      "title": "导航条",
+      "object_id": "navigation-0000001957075737",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统特性",
+        "导航条"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-features/navigation.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/navigation-0000001957075737",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 15263,
+      "images": 36,
+      "sha256": "3c7dc96837e325a4"
+    },
+    {
+      "title": "通知",
+      "object_id": "system-features-notification-0000001793074217",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统特性",
+        "通知"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-features/system-features-notification.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-features-notification-0000001793074217",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 8240,
+      "images": 19,
+      "sha256": "fe851107e79815ce"
+    },
+    {
+      "title": "实况窗",
+      "object_id": "system-features-live-view-0000001955186861",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统特性",
+        "实况窗"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-features/system-features-live-view.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-features-live-view-0000001955186861",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 21263,
+      "images": 35,
+      "sha256": "aff6e64e4fcdd7b0"
+    },
+    {
+      "title": "多窗口交互",
+      "object_id": "system-features-multi-window-interaction-0000001795392917",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统特性",
+        "多窗口交互"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-features/system-features-multi-window-interaction.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-features-multi-window-interaction-0000001795392917",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 10571,
+      "images": 13,
+      "sha256": "f2f461f40f119357"
+    },
+    {
+      "title": "闪控球和闪控窗",
+      "object_id": "floatview-0000002624640357",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统特性",
+        "闪控球和闪控窗"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-features/floatview.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/floatview-0000002624640357",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7383,
+      "images": 17,
+      "sha256": "2e6a23f83ad37a0b"
+    },
+    {
+      "title": "服务卡片",
+      "object_id": "system-features-service-widget-0000002087671904",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统特性",
+        "服务卡片"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-features/system-features-service-widget.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-features-service-widget-0000002087671904",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 41204,
+      "images": 75,
+      "sha256": "23b8f6e96e61b85a"
+    },
+    {
+      "title": "画中画",
+      "object_id": "pip-0000001927422624",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统特性",
+        "画中画"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-features/pip.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/pip-0000001927422624",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 4719,
+      "images": 12,
+      "sha256": "235b1b4977e9db86"
+    },
+    {
+      "title": "深色模式",
+      "object_id": "dark-mode-0000001823255497",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统特性",
+        "深色模式"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-features/dark-mode.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/dark-mode-0000001823255497",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 16785,
+      "images": 30,
+      "sha256": "2d12779dfc4b3c79"
+    },
+    {
+      "title": "状态栏",
+      "object_id": "status-bar-0000001776775568",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统特性",
+        "状态栏"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-features/status-bar.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/status-bar-0000001776775568",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 1700,
+      "images": 5,
+      "sha256": "5d466d21f4ea91e8"
+    },
+    {
+      "title": "播控中心",
+      "object_id": "broadcasting-control-0000001957017133",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统特性",
+        "播控中心"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-features/broadcasting-control.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/broadcasting-control-0000001957017133",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 6677,
+      "images": 13,
+      "sha256": "ac528a5d50c40ab1"
+    },
+    {
+      "title": "桌面快捷方式",
+      "object_id": "shortcat-0000002550987962",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统特性",
+        "桌面快捷方式"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-features/shortcat.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/shortcat-0000002550987962",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 2311,
+      "images": 6,
+      "sha256": "bd28de373300b7a8"
+    },
+    {
+      "title": "鸿蒙卡片",
+      "object_id": "harmonyos-widget2-0000002731312633",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统特性",
+        "鸿蒙卡片"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-features/harmonyos-widget2.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/harmonyos-widget2-0000002731312633",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 10469,
+      "images": 24,
+      "sha256": "0a08958bde3e3aed"
+    },
+    {
+      "title": "系统能力",
+      "object_id": "system-capabilities-0000001780261034",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统能力"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-capabilities/system-capabilities.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-capabilities-0000001780261034",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 730,
+      "images": 0,
+      "sha256": "ba126bdfb79bfd8b"
+    },
+    {
+      "title": "分享",
+      "object_id": "share-0000001957076313",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统能力",
+        "分享"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-capabilities/share.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/share-0000001957076313",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 6374,
+      "images": 10,
+      "sha256": "b8b94da77937ed55"
+    },
+    {
+      "title": "华为账号开放登录",
+      "object_id": "id-0000001880001344",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统能力",
+        "华为账号开放登录"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-capabilities/id.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/id-0000001880001344",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 17553,
+      "images": 50,
+      "sha256": "8e77f4a3da9094ab"
+    },
+    {
+      "title": "华为支付",
+      "object_id": "huaweipay-0000002054558905",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统能力",
+        "华为支付"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-capabilities/huaweipay.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/huaweipay-0000002054558905",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 1287,
+      "images": 4,
+      "sha256": "c686b80fec31aa60"
+    },
+    {
+      "title": "预览",
+      "object_id": "preview-0000001957112409",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统能力",
+        "预览"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-capabilities/preview.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/preview-0000001957112409",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 1486,
+      "images": 4,
+      "sha256": "8539b85e0ea67ec4"
+    },
+    {
+      "title": "启动页",
+      "object_id": "system-capabilities-launch-page-0000002311335748",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统能力",
+        "启动页"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-capabilities/system-capabilities-launch-page.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-capabilities-launch-page-0000002311335748",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 8339,
+      "images": 23,
+      "sha256": "ea79bde032f541d1"
+    },
+    {
+      "title": "碰一碰",
+      "object_id": "onehop-0000002354602581",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统能力",
+        "碰一碰"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-capabilities/onehop.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/onehop-0000002354602581",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 5092,
+      "images": 13,
+      "sha256": "1d3a615842a113c3"
+    },
+    {
+      "title": "靠近发现",
+      "object_id": "i-connect-0000002354482789",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统能力",
+        "靠近发现"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-capabilities/i-connect.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/i-connect-0000002354482789",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 4690,
+      "images": 12,
+      "sha256": "52706687433485c0"
+    },
+    {
+      "title": "智感握姿",
+      "object_id": "smart-reachability-0000002556657823",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统能力",
+        "智感握姿"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-capabilities/smart-reachability.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/smart-reachability-0000002556657823",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3117,
+      "images": 6,
+      "sha256": "bafb09b12727efeb"
+    },
+    {
+      "title": "平行视界",
+      "object_id": "parallel_view-0000002588655180",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "系统特性&能力",
+        "系统能力",
+        "平行视界"
+      ],
+      "relative_path": "docs/design-guides/04-system-features-and-capabilities/system-capabilities/parallel_view.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/parallel_view-0000002588655180",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 2563,
+      "images": 0,
+      "sha256": "c64f7ede2222a166"
+    },
+    {
+      "title": "概述",
+      "object_id": "ux-guidelines-overview-0000001938867005",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "元服务设计",
+        "概述"
+      ],
+      "relative_path": "docs/design-guides/05-atomic-service/ux-guidelines-overview.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-overview-0000001938867005",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 562,
+      "images": 0,
+      "sha256": "2c85b929c3aae97c"
+    },
+    {
+      "title": "元服务基本要素",
+      "object_id": "ux-guidelines-overview-0000001939135629",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "元服务设计",
+        "元服务基本要素"
+      ],
+      "relative_path": "docs/design-guides/05-atomic-service/basic-elements/ux-guidelines-overview.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-overview-0000001939135629",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 240,
+      "images": 0,
+      "sha256": "ef0507101b8d7b26"
+    },
+    {
+      "title": "基础信息",
+      "object_id": "ux-guidelines-overview-0000001900384976",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "元服务设计",
+        "元服务基本要素",
+        "基础信息"
+      ],
+      "relative_path": "docs/design-guides/05-atomic-service/basic-elements/ux-guidelines-overview-0000001900384976.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-overview-0000001900384976",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3790,
+      "images": 11,
+      "sha256": "aa1c19e96be42848"
+    },
+    {
+      "title": "服务卡片",
+      "object_id": "ux-guidelines-overview-0000001939144821",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "元服务设计",
+        "元服务基本要素",
+        "服务卡片"
+      ],
+      "relative_path": "docs/design-guides/05-atomic-service/basic-elements/ux-guidelines-overview-0000001939144821.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-overview-0000001939144821",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 326,
+      "images": 1,
+      "sha256": "be0a44a7c1e144c7"
+    },
+    {
+      "title": "状态机卡片",
+      "object_id": "status-widgets-0000002728068241",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "元服务设计",
+        "元服务基本要素",
+        "状态机卡片"
+      ],
+      "relative_path": "docs/design-guides/05-atomic-service/basic-elements/status-widgets.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/status-widgets-0000002728068241",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7650,
+      "images": 16,
+      "sha256": "e5eec39f134d7adf"
+    },
+    {
+      "title": "元服务体验场景",
+      "object_id": "ux-guidelines-overview-0000001900218352",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "元服务设计",
+        "元服务体验场景"
+      ],
+      "relative_path": "docs/design-guides/05-atomic-service/ux-guidelines-overview-0000001900218352.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-overview-0000001900218352",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 2247,
+      "images": 7,
+      "sha256": "3f7965212efe2d2b"
+    },
+    {
+      "title": "设计原则",
+      "object_id": "ux-guidelines-overview-0000001900378248",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "元服务设计",
+        "设计原则"
+      ],
+      "relative_path": "docs/design-guides/05-atomic-service/design-principles/ux-guidelines-overview.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-overview-0000001900378248",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 469,
+      "images": 0,
+      "sha256": "9a3e11b5ecfebd3e"
+    },
+    {
+      "title": "通用友好",
+      "object_id": "ux-guidelines-overview-0000001900422910",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "元服务设计",
+        "设计原则",
+        "通用友好"
+      ],
+      "relative_path": "docs/design-guides/05-atomic-service/design-principles/ux-guidelines-overview-0000001900422910.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-overview-0000001900422910",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3038,
+      "images": 9,
+      "sha256": "d7091e728d08a4b4"
+    },
+    {
+      "title": "轻量高效",
+      "object_id": "ux-guidelines-overview-0000001939183197",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "元服务设计",
+        "设计原则",
+        "轻量高效"
+      ],
+      "relative_path": "docs/design-guides/05-atomic-service/design-principles/ux-guidelines-overview-0000001939183197.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-overview-0000001939183197",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 6395,
+      "images": 19,
+      "sha256": "3e84e73b7434eb97"
+    },
+    {
+      "title": "简洁高级",
+      "object_id": "ux-guidelines-overview-0000001900424082",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "元服务设计",
+        "设计原则",
+        "简洁高级"
+      ],
+      "relative_path": "docs/design-guides/05-atomic-service/design-principles/ux-guidelines-overview-0000001900424082.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-overview-0000001900424082",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3150,
+      "images": 8,
+      "sha256": "9379a585ee889c18"
+    },
+    {
+      "title": "安全可靠",
+      "object_id": "ux-guidelines-overview-0000001900584166",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "元服务设计",
+        "设计原则",
+        "安全可靠"
+      ],
+      "relative_path": "docs/design-guides/05-atomic-service/design-principles/ux-guidelines-overview-0000001900584166.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-overview-0000001900584166",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 2357,
+      "images": 7,
+      "sha256": "e3f95cfd4570f994"
+    },
+    {
+      "title": "最佳设计实践",
+      "object_id": "best-practices-0000002004044485",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "元服务设计",
+        "最佳设计实践"
+      ],
+      "relative_path": "docs/design-guides/05-atomic-service/best-practices/best-practices.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/best-practices-0000002004044485",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 107,
+      "images": 0,
+      "sha256": "83b1dc7523407223"
+    },
+    {
+      "title": "账号",
+      "object_id": "accounts-0000001967444380",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "元服务设计",
+        "最佳设计实践",
+        "账号"
+      ],
+      "relative_path": "docs/design-guides/05-atomic-service/best-practices/accounts.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/accounts-0000001967444380",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 5391,
+      "images": 9,
+      "sha256": "19988824de6fb25a"
+    },
+    {
+      "title": "手机",
+      "object_id": "phone-0000001776694632",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "手机"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/phone.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/phone-0000001776694632",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 2716,
+      "images": 0,
+      "sha256": "bad05e5019fd2cbd"
+    },
+    {
+      "title": "折叠屏",
+      "object_id": "folding-screen-0000001929865346",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "折叠屏"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/foldable/folding-screen.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/folding-screen-0000001929865346",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 413,
+      "images": 0,
+      "sha256": "6558f34a326a4aac"
+    },
+    {
+      "title": "设计原则",
+      "object_id": "design-principles-0000001957023989",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "折叠屏",
+        "设计原则"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/foldable/design-principles.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-principles-0000001957023989",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 1056,
+      "images": 1,
+      "sha256": "36d6aa8a07626106"
+    },
+    {
+      "title": "双折叠",
+      "object_id": "foldable-0000002352875141",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "折叠屏",
+        "双折叠"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/foldable/foldable.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/foldable-0000002352875141",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 94446,
+      "images": 159,
+      "sha256": "1e8aecc1e1431187"
+    },
+    {
+      "title": "三折叠",
+      "object_id": "trifold-0000002352915021",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "折叠屏",
+        "三折叠"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/foldable/trifold.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/trifold-0000002352915021",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7430,
+      "images": 19,
+      "sha256": "52d0252f6c51edc0"
+    },
+    {
+      "title": "阔折叠",
+      "object_id": "flip-0000002321233974",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "折叠屏",
+        "阔折叠"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/foldable/flip.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/flip-0000002321233974",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 14942,
+      "images": 32,
+      "sha256": "9ccfd54140d6f500"
+    },
+    {
+      "title": "平板",
+      "object_id": "pad-0000001823654157",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "平板"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/pad.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/pad-0000001823654157",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 5752,
+      "images": 6,
+      "sha256": "62b5436d79f8b053"
+    },
+    {
+      "title": "电脑",
+      "object_id": "2in1-0000001777531700",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "电脑"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/pc-2in1/2in1.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/2in1-0000001777531700",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 519,
+      "images": 0,
+      "sha256": "8c3935923e36872d"
+    },
+    {
+      "title": "设计概述",
+      "object_id": "concept-0000002353669657",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "电脑",
+        "设计概述"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/pc-2in1/concept.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/concept-0000002353669657",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3003,
+      "images": 1,
+      "sha256": "781532249ec5ba67"
+    },
+    {
+      "title": "窗口框架",
+      "object_id": "window-0000002321868010",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "电脑",
+        "窗口框架"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/pc-2in1/window.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/window-0000002321868010",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 11842,
+      "images": 21,
+      "sha256": "e52cea6ccceb0145"
+    },
+    {
+      "title": "应用设计",
+      "object_id": "app-design-0000002353509845",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "电脑",
+        "应用设计"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/pc-2in1/app-design.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/app-design-0000002353509845",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 9844,
+      "images": 18,
+      "sha256": "628aed5ac215de4d"
+    },
+    {
+      "title": "应用接入状态栏",
+      "object_id": "statusbar-0000002319710910",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "电脑",
+        "应用接入状态栏"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/pc-2in1/statusbar.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/statusbar-0000002319710910",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 9328,
+      "images": 16,
+      "sha256": "ed065666dae21e9b"
+    },
+    {
+      "title": "折叠电脑",
+      "object_id": "foldable-pc-0000002322600098",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "电脑",
+        "折叠电脑"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/pc-2in1/foldable-pc.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/foldable-pc-0000002322600098",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 13046,
+      "images": 31,
+      "sha256": "a10f2d8d16c06049"
+    },
+    {
+      "title": "智能座舱",
+      "object_id": "smart-cockpit-0000002045925712",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "智能座舱"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/smart-cockpit/smart-cockpit.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/smart-cockpit-0000002045925712",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 741,
+      "images": 0,
+      "sha256": "e91792ba0130024d"
+    },
+    {
+      "title": "概述",
+      "object_id": "smart-cockpit-overview-0000002592486432",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "智能座舱",
+        "概述"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/smart-cockpit/smart-cockpit-overview.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/smart-cockpit-overview-0000002592486432",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 1302,
+      "images": 0,
+      "sha256": "9eb3856b19d628d9"
+    },
+    {
+      "title": "基础体验要求",
+      "object_id": "smart-cockpit-basic-experience-0000002592646356",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "智能座舱",
+        "基础体验要求"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/smart-cockpit/smart-cockpit-basic-experience.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/smart-cockpit-basic-experience-0000002592646356",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 2035,
+      "images": 4,
+      "sha256": "fde83b65eea68a3b"
+    },
+    {
+      "title": "设计基础",
+      "object_id": "smart-cockpit-ux-basic-0000002622965869",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "智能座舱",
+        "设计基础"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/smart-cockpit/smart-cockpit-ux-basic.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/smart-cockpit-ux-basic-0000002622965869",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 1033,
+      "images": 1,
+      "sha256": "3c6100bdb6f5e4f0"
+    },
+    {
+      "title": "系统架构",
+      "object_id": "smart-cockpit-system-architecture-0000002623086005",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "智能座舱",
+        "系统架构"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/smart-cockpit/smart-cockpit-system-architecture.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/smart-cockpit-system-architecture-0000002623086005",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 11883,
+      "images": 31,
+      "sha256": "7a4eb27cf52d4d40"
+    },
+    {
+      "title": "应用架构",
+      "object_id": "smart-cockpit-application-architecture-0000002592486434",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "智能座舱",
+        "应用架构"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/smart-cockpit/smart-cockpit-application-architecture.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/smart-cockpit-application-architecture-0000002592486434",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 5312,
+      "images": 14,
+      "sha256": "d7701f0e79afa0d7"
+    },
+    {
+      "title": "HUAWEI HiCar",
+      "object_id": "smart-cockpit-hicar-0000002592646358",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "智能座舱",
+        "HUAWEI HiCar"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/smart-cockpit/smart-cockpit-hicar.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/smart-cockpit-hicar-0000002592646358",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 964,
+      "images": 2,
+      "sha256": "1c2a198265aaf410"
+    },
+    {
+      "title": "智能穿戴",
+      "object_id": "wearable-0000002164711032",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "智能穿戴"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/wearable/wearable.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/wearable-0000002164711032",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 463,
+      "images": 0,
+      "sha256": "8739c3ffba7145bf"
+    },
+    {
+      "title": "概述",
+      "object_id": "wearable-overview-0000002197410498",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "智能穿戴",
+        "概述"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/wearable/wearable-overview.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/wearable-overview-0000002197410498",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 2978,
+      "images": 0,
+      "sha256": "7c51f754305734a6"
+    },
+    {
+      "title": "应用架构",
+      "object_id": "application-architecture-0000002202799801",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "智能穿戴",
+        "应用架构"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/wearable/application-architecture.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/application-architecture-0000002202799801",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7139,
+      "images": 11,
+      "sha256": "6355973ce7de92eb"
+    },
+    {
+      "title": "人机交互",
+      "object_id": "human-machine-interaction-0000002167648022",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "智能穿戴",
+        "人机交互"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/wearable/human-machine-interaction.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/human-machine-interaction-0000002167648022",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 2094,
+      "images": 3,
+      "sha256": "914111d16b0d9fc4"
+    },
+    {
+      "title": "间隔参数",
+      "object_id": "spacing-parameters-0000002202912577",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "智能穿戴",
+        "间隔参数"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/wearable/spacing-parameters.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/spacing-parameters-0000002202912577",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 11799,
+      "images": 26,
+      "sha256": "b54f8caa8778ddc5"
+    },
+    {
+      "title": "智慧屏",
+      "object_id": "vision-0000002321377950",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "针对多设备设计",
+        "智慧屏"
+      ],
+      "relative_path": "docs/design-guides/06-multi-device/vision.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/vision-0000002321377950",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 4811,
+      "images": 4,
+      "sha256": "b47c3ddd75c72746"
+    },
+    {
+      "title": "概述",
+      "object_id": "practices-overview-0000001746498066",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用设计最佳实践",
+        "概述"
+      ],
+      "relative_path": "docs/design-guides/07-best-practices/practices-overview.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/practices-overview-0000001746498066",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 17292,
+      "images": 31,
+      "sha256": "fce17815b552588e"
+    },
+    {
+      "title": "影音娱乐类",
+      "object_id": "responsive-design-examples1-0000001957369849",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用设计最佳实践",
+        "影音娱乐类"
+      ],
+      "relative_path": "docs/design-guides/07-best-practices/responsive-design-examples1.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/responsive-design-examples1-0000001957369849",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 13643,
+      "images": 32,
+      "sha256": "9c5587690df248f5"
+    },
+    {
+      "title": "社交通讯类",
+      "object_id": "responsive-design-examples2-0000001793536901",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用设计最佳实践",
+        "社交通讯类"
+      ],
+      "relative_path": "docs/design-guides/07-best-practices/responsive-design-examples2.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/responsive-design-examples2-0000001793536901",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 15022,
+      "images": 36,
+      "sha256": "c2086993b6b02fbf"
+    },
+    {
+      "title": "拍摄美化类",
+      "object_id": "responsive-design-examples3-0000001746498074",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用设计最佳实践",
+        "拍摄美化类"
+      ],
+      "relative_path": "docs/design-guides/07-best-practices/responsive-design-examples3.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/responsive-design-examples3-0000001746498074",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 2299,
+      "images": 5,
+      "sha256": "f9252a8c3de71f0b"
+    },
+    {
+      "title": "新闻阅读类",
+      "object_id": "responsive-design-examples4-0000001746657290",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用设计最佳实践",
+        "新闻阅读类"
+      ],
+      "relative_path": "docs/design-guides/07-best-practices/responsive-design-examples4.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/responsive-design-examples4-0000001746657290",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 11012,
+      "images": 26,
+      "sha256": "f78a5a4a7a2b2257"
+    },
+    {
+      "title": "电商购物类",
+      "object_id": "responsive-design-examples5-0000001930419478",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用设计最佳实践",
+        "电商购物类"
+      ],
+      "relative_path": "docs/design-guides/07-best-practices/responsive-design-examples5.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/responsive-design-examples5-0000001930419478",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 11682,
+      "images": 27,
+      "sha256": "53493721825df929"
+    },
+    {
+      "title": "金融理财类",
+      "object_id": "responsive-design-examples6-0000001793536905",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用设计最佳实践",
+        "金融理财类"
+      ],
+      "relative_path": "docs/design-guides/07-best-practices/responsive-design-examples6.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/responsive-design-examples6-0000001793536905",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7614,
+      "images": 18,
+      "sha256": "3a79a33b82c06a81"
+    },
+    {
+      "title": "便捷生活类",
+      "object_id": "convenient-life-0000001957252465",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用设计最佳实践",
+        "便捷生活类"
+      ],
+      "relative_path": "docs/design-guides/07-best-practices/convenient-life.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/convenient-life-0000001957252465",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 15677,
+      "images": 40,
+      "sha256": "243e54863c5e1864"
+    },
+    {
+      "title": "旅游住宿类",
+      "object_id": "tourist-accommodation-0000001957241545",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用设计最佳实践",
+        "旅游住宿类"
+      ],
+      "relative_path": "docs/design-guides/07-best-practices/tourist-accommodation.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/tourist-accommodation-0000001957241545",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 5661,
+      "images": 13,
+      "sha256": "a43f14baf050dfb8"
+    },
+    {
+      "title": "出行导航类",
+      "object_id": "travel-and-navigation-0000001957391017",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用设计最佳实践",
+        "出行导航类"
+      ],
+      "relative_path": "docs/design-guides/07-best-practices/travel-and-navigation.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/travel-and-navigation-0000001957391017",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 10454,
+      "images": 26,
+      "sha256": "dad8dbcb8a1465b4"
+    },
+    {
+      "title": "移动支付类",
+      "object_id": "mobile-payment-0000001957421613",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用设计最佳实践",
+        "移动支付类"
+      ],
+      "relative_path": "docs/design-guides/07-best-practices/mobile-payment.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/mobile-payment-0000001957421613",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 4004,
+      "images": 10,
+      "sha256": "80d7025974af7ed9"
+    },
+    {
+      "title": "游戏类",
+      "object_id": "games-0000001930189974",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用设计最佳实践",
+        "游戏类"
+      ],
+      "relative_path": "docs/design-guides/07-best-practices/games.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/games-0000001930189974",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 14688,
+      "images": 34,
+      "sha256": "5ff77c78c1e6b358"
+    },
+    {
+      "title": "汽车类",
+      "object_id": "cars-0000001930233436",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用设计最佳实践",
+        "汽车类"
+      ],
+      "relative_path": "docs/design-guides/07-best-practices/cars.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/cars-0000001930233436",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 4950,
+      "images": 13,
+      "sha256": "efa7b3dd43e0a266"
+    },
+    {
+      "title": "办公类",
+      "object_id": "office-0000002315825496",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用设计最佳实践",
+        "办公类"
+      ],
+      "relative_path": "docs/design-guides/07-best-practices/office.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/office-0000002315825496",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 4404,
+      "images": 13,
+      "sha256": "975fcfdd5d996120"
+    },
+    {
+      "title": "概述",
+      "object_id": "ux-guidelines-overview-0000001760867048",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用 UX 体验标准",
+        "概述"
+      ],
+      "relative_path": "docs/design-guides/08-ux-standards/ux-guidelines-overview.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-overview-0000001760867048",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 738,
+      "images": 0,
+      "sha256": "2648f9d40eecd608"
+    },
+    {
+      "title": "通用应用 UX 体验标准",
+      "object_id": "ux-guidelines-general-0000001760708152",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用 UX 体验标准",
+        "通用应用 UX 体验标准"
+      ],
+      "relative_path": "docs/design-guides/08-ux-standards/ux-guidelines-general.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-general-0000001760708152",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 31419,
+      "images": 19,
+      "sha256": "899bfe020b1e9f6f"
+    },
+    {
+      "title": "大屏应用 UX 体验标准",
+      "object_id": "ux-guidelines-large-screen-0000001807707561",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用 UX 体验标准",
+        "大屏应用 UX 体验标准"
+      ],
+      "relative_path": "docs/design-guides/08-ux-standards/ux-guidelines-large-screen.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-large-screen-0000001807707561",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 44583,
+      "images": 35,
+      "sha256": "bdb4fd7f63cfd843"
+    },
+    {
+      "title": "折叠屏应用 UX 体验标准",
+      "object_id": "ux-guidelines-foldable-screen-0000001807866557",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用 UX 体验标准",
+        "折叠屏应用 UX 体验标准"
+      ],
+      "relative_path": "docs/design-guides/08-ux-standards/ux-guidelines-foldable-screen.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-foldable-screen-0000001807866557",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 7086,
+      "images": 7,
+      "sha256": "9b1c7402ff764683"
+    },
+    {
+      "title": "电脑应用 UX 体验标准",
+      "object_id": "ux-guidelines-2in1-0000001777895636",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用 UX 体验标准",
+        "电脑应用 UX 体验标准"
+      ],
+      "relative_path": "docs/design-guides/08-ux-standards/ux-guidelines-2in1.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-2in1-0000001777895636",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 2621,
+      "images": 0,
+      "sha256": "df037accf98c3a70"
+    },
+    {
+      "title": "智慧屏应用 UX 体验标准",
+      "object_id": "ux-guidelines-vision-0000002360813381",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用 UX 体验标准",
+        "智慧屏应用 UX 体验标准"
+      ],
+      "relative_path": "docs/design-guides/08-ux-standards/ux-guidelines-vision.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-vision-0000002360813381",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 3204,
+      "images": 3,
+      "sha256": "bfe327da82a13249"
+    },
+    {
+      "title": "元服务 UX 体验标准",
+      "object_id": "ux-standard-overview-0000002019655177",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用 UX 体验标准",
+        "元服务 UX 体验标准"
+      ],
+      "relative_path": "docs/design-guides/08-ux-standards/ux-standard-overview.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-standard-overview-0000002019655177",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 43044,
+      "images": 47,
+      "sha256": "749b68a193566a9c"
+    },
+    {
+      "title": "智能穿戴应用 UX 体验标准",
+      "object_id": "ux-guidelines-wearable-0000002503475023",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "应用 UX 体验标准",
+        "智能穿戴应用 UX 体验标准"
+      ],
+      "relative_path": "docs/design-guides/08-ux-standards/ux-guidelines-wearable.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-wearable-0000002503475023",
+      "source_format": "official-md",
+      "version": "latest",
+      "chars": 5252,
+      "images": 5,
+      "sha256": "4296e7755246b6ec"
+    },
+    {
+      "title": "变更说明",
+      "object_id": "whats-new-0000002189266636",
+      "catalog": "doccenter-ux-design",
+      "category_path": [
+        "变更说明",
+        "变更说明"
+      ],
+      "relative_path": "docs/design-guides/09-whats-new/whats-new.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/whats-new-0000002189266636",
+      "source_format": "api-html-to-md",
+      "version": "V12",
+      "chars": 23094,
+      "images": 2,
+      "sha256": "c9403b72b50f8a73"
+    }
+  ],
+  "immersive_light_specs": [
+    {
+      "title": "沉浸光感",
+      "object_id": "arkts-immersive-light-sense",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/arkts-immersive-light-sense.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense",
+      "source_format": "api-html-to-md",
+      "version": "V45",
+      "chars": 596,
+      "images": 0,
+      "sha256": "fc0abdc39e1a55a3"
+    },
+    {
+      "title": "沉浸光感简介",
+      "object_id": "arkts-immersive-light-sense-overview",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/arkts-immersive-light-sense-overview.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-overview",
+      "source_format": "api-html-to-md",
+      "version": "V23",
+      "chars": 7240,
+      "images": 1,
+      "sha256": "b36318c4446f87cd"
+    },
+    {
+      "title": "沉浸光感开发指导",
+      "object_id": "arkts-immersive-light-sense-development",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/arkts-immersive-light-sense-development.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-development",
+      "source_format": "api-html-to-md",
+      "version": "V23",
+      "chars": 395,
+      "images": 0,
+      "sha256": "59b760e08393bf34"
+    },
+    {
+      "title": "开启沉浸光感",
+      "object_id": "arkts-immersive-light-sense-enable",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/arkts-immersive-light-sense-enable.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-enable",
+      "source_format": "api-html-to-md",
+      "version": "V24",
+      "chars": 8598,
+      "images": 3,
+      "sha256": "f2a366f03823a49a"
+    },
+    {
+      "title": "组件适配沉浸光感",
+      "object_id": "arkts-immersive-light-sense-component-adaptation",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/arkts-immersive-light-sense-component-adaptation.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-component-adaptation",
+      "source_format": "api-html-to-md",
+      "version": "V24",
+      "chars": 17521,
+      "images": 0,
+      "sha256": "f0bfd2d510810e39"
+    },
+    {
+      "title": "沉浸式系统材质视效",
+      "object_id": "arkts-immersive-light-sense-common-capability",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/arkts-immersive-light-sense-common-capability.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-common-capability",
+      "source_format": "api-html-to-md",
+      "version": "V23",
+      "chars": 10125,
+      "images": 5,
+      "sha256": "3f71e8bcd89682eb"
+    },
+    {
+      "title": "沉浸光感功耗优化",
+      "object_id": "arkts-immersive-light-sense-constraints",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/arkts-immersive-light-sense-constraints.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-constraints",
+      "source_format": "api-html-to-md",
+      "version": "V23",
+      "chars": 7985,
+      "images": 1,
+      "sha256": "999d8ee9542ab999"
+    },
+    {
+      "title": "沉浸光感常见问题",
+      "object_id": "arkts-immersive-light-sense-faq",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/arkts-immersive-light-sense-faq.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-faq",
+      "source_format": "api-html-to-md",
+      "version": "V39",
+      "chars": 25455,
+      "images": 8,
+      "sha256": "dd5c20f38f419948"
+    },
+    {
+      "title": "沉浸光感典型场景",
+      "object_id": "arkts-immersive-light-sample",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/arkts-immersive-light-sample.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sample",
+      "source_format": "api-html-to-md",
+      "version": "V23",
+      "chars": 10814,
+      "images": 2,
+      "sha256": "5cbea87607f68c1b"
+    },
+    {
+      "title": "UI Design Kit（UI设计套件）",
+      "object_id": "ui-design-kit-guide",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-design-kit-guide.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-kit-guide",
+      "source_format": "api-html-to-md",
+      "version": "V256",
+      "chars": 1712,
+      "images": 0,
+      "sha256": "87ff9cf8ccefbaa0"
+    },
+    {
+      "title": "UI Design Kit简介",
+      "object_id": "ui-design-introduction",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-design-introduction.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-introduction",
+      "source_format": "api-html-to-md",
+      "version": "V256",
+      "chars": 10227,
+      "images": 15,
+      "sha256": "99f7e51da08aba22"
+    },
+    {
+      "title": "沉浸光感",
+      "object_id": "ui-design-hds-component-material",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-design-hds-component-material.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-hds-component-material",
+      "source_format": "api-html-to-md",
+      "version": "V62",
+      "chars": 11855,
+      "images": 1,
+      "sha256": "038a206ab611baaf"
+    },
+    {
+      "title": "应用加载自定义Symbol",
+      "object_id": "ui-design-custom-symbol-res-register",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-design-custom-symbol-res-register.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-custom-symbol-res-register",
+      "source_format": "api-html-to-md",
+      "version": "V62",
+      "chars": 2331,
+      "images": 3,
+      "sha256": "585a969633017165"
+    },
+    {
+      "title": "UI Design Kit常见问题",
+      "object_id": "ui-design-faq",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-design-faq.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-faq",
+      "source_format": "api-html-to-md",
+      "version": "V256",
+      "chars": 271,
+      "images": 0,
+      "sha256": "2c51993b3200572c"
+    },
+    {
+      "title": "UI Design Kit术语",
+      "object_id": "ui-design-glossary",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-design-glossary.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-glossary",
+      "source_format": "api-html-to-md",
+      "version": "V24",
+      "chars": 272,
+      "images": 0,
+      "sha256": "2ac40d0e085fd633"
+    },
+    {
+      "title": "图标小符号 (SymbolGlyph/SymbolSpan)",
+      "object_id": "arkts-common-components-symbol",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/arkts-common-components-symbol.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-common-components-symbol",
+      "source_format": "api-html-to-md",
+      "version": "V257",
+      "chars": 22786,
+      "images": 15,
+      "sha256": "1424ee6714b2a1ce"
+    }
+  ]
+}
