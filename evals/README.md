@@ -1,8 +1,18 @@
-# Skill 迭代评测与回归指南（Evals · 32 题全场景 Benchmark v2.9）
+# Skill 迭代评测与回归指南（Evals · 32 题全场景 Benchmark v2.11）
 
 本目录用于对 `.agents/skills/harmony-ui-design/` 进行**可量化、可回归、可按框架/分类/难度切片的持续迭代测试**。
 
 跑测时优先使用 [Benchmark 配图](./assets/README.md)，沿用文件名和字节以便跨轮比较。题目确需新场景时再补充素材。用于验收的截图仍由当轮构建采集。
+
+## React v2.11 评测记录
+
+冻结构建 `7590e863556ef5bc14286d5d67be7f98dc02228ec7f554d5cb92ff71ec13db0c` 覆盖 24 题、59 条必查项。全量自动跑测为 58 项通过、1 项缺证。独立复审补测返回、取消和短屏等路径，结果为 **56 项通过、2 项失败、1 项缺证**。
+
+- **HUI-30.1** 卡片详情和搜索在返回、关闭或进场中取消时直接卸载。搜索关闭后焦点丢失，搜索打开时 Tab 可进入被遮挡的控件。复验应覆盖常规及减少动态效果设置，记录进退场、中途取消和焦点去向。
+- **HUI-26.2** 在 320×430 vp 的 RTL 长标签下，选项能滚动和提交，最后两行仍超出视口。复验应检查浅深主题下滚动到两端后的文字可读性。
+- **HUI-15、HUI-16** 已验收的交互通过。动效补测发现菜单和助手退出时直接收起，相册大图进出是单帧切换。
+
+HUI-19.2 缺真实吸管取色的成功回执。24 题的真机和原生宿主能力均为 `UNVERIFIED_HOST`。
 
 ## 评测闭环工作流
 
@@ -25,7 +35,7 @@
          │
          ▼
 6. 文案覆盖与对比:   python scripts/run_eval.py --score evals/runs/outputs
-                     python scripts/run_eval.py --diff evals/baselines/v2.8-knowledge.json evals/baselines/v2.9-knowledge.json
+                     python scripts/run_eval.py --diff evals/baselines/v2.10-knowledge.json evals/baselines/v2.11-knowledge.json
 ```
 
 ## 常用切片筛选命令
