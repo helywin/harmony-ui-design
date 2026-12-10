@@ -3,22 +3,30 @@
 Iterative evaluation & regression harness for the HarmonyOS 7 UI Design Skill.
 
 Modes:
-1. --check-skill [--save-baseline <name>]
-   Checks whether SKILL.md + references/ + tokens/ contain every required knowledge
-   token & guardrail needed to solve all 12 cross-framework/multi-device eval cases.
-   Great for instant regression testing after editing the Skill.
+1. --list [filters]
+   Lists benchmark cases and prints coverage counts by framework, category, tier, and difficulty.
 
-2. --export-prompts <out_dir>
-   Exports standalone prompt files (HUI-01.md .. HUI-12.md) + scoring sheet to run
+2. --check-skill [filters] [--save-baseline <name>]
+   Checks whether SKILL.md + references/ + tokens/ contain every required knowledge
+   token & guardrail needed to solve the selected cross-framework/multi-device eval cases.
+
+3. --export-prompts <out_dir> [filters]
+   Exports standalone prompt files (HUI-01.md ..) + visual verification checklists to run
    against any LLM / agent with `.agents/skills/harmony-ui-design` enabled.
 
-3. --score <responses_dir> [--save-baseline <name>]
-   Scores agent responses (HUI-01.md .. HUI-12.md) deterministically against required
-   design tokens, quantitative guardrails, and forbidden anti-patterns, emitting a
-   machine-readable report for iteration tracking.
+4. --score <responses_dir> [filters] [--save-baseline <name>]
+   Scores agent responses deterministically against required design tokens, quantitative
+   guardrails, and forbidden anti-patterns, emitting a machine-readable report.
 
-4. --diff <baseline_a.json> <baseline_b.json>
+5. --diff <baseline_a.json> <baseline_b.json>
    Prints per-case score deltas between two skill iteration baselines.
+
+Filters (combinable):
+   --framework React,Flutter   Filter by target UI framework(s)
+   --category immersive-light  Filter by benchmark category
+   --tier core|extended        Filter by benchmark tier
+   --difficulty adversarial    Filter by difficulty (standard|advanced|adversarial)
+   --ids HUI-01,HUI-14         Filter by explicit case IDs
 
 Zero external dependencies (Python 3.10+ stdlib only).
 """
@@ -26,6 +34,7 @@ Zero external dependencies (Python 3.10+ stdlib only).
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import datetime as dt
 import json
 import re
@@ -43,6 +52,50 @@ BASELINES_DIR = EVALS_DIR / "baselines"
 
 def load_cases() -> dict[str, Any]:
     return json.loads(CASES_PATH.read_text(encoding="utf-8"))
+
+
+def parse_csv_set(values: list[str] | None) -> set[str]:
+    if not values:
+        return set()
+    out: set[str] = set()
+    for item in values:
+        for part in item.split(","):
+            s = part.strip()
+            if s:
+                out.add(s)
+    return out
+
+
+def filter_cases(
+    cases: list[dict[str, Any]],
+    frameworks: set[str] | None = None,
+    categories: set[str] | None = None,
+    tiers: set[str] | None = None,
+    difficulties: set[str] | None = None,
+    ids: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    fw_lower = {f.lower() for f in (frameworks or set())}
+    cat_lower = {c.lower() for c in (categories or set())}
+    tier_lower = {t.lower() for t in (tiers or set())}
+    diff_lower = {d.lower() for d in (difficulties or set())}
+    id_upper = {i.upper() for i in (ids or set())}
+
+    selected = []
+    for c in cases:
+        if id_upper and c.get("id", "").upper() not in id_upper:
+            continue
+        if fw_lower:
+            case_fws = {f.lower() for f in c.get("frameworks", [])}
+            if not (case_fws & fw_lower):
+                continue
+        if cat_lower and c.get("category", "").lower() not in cat_lower:
+            continue
+        if tier_lower and c.get("tier", "core").lower() not in tier_lower:
+            continue
+        if diff_lower and c.get("difficulty", "standard").lower() not in diff_lower:
+            continue
+        selected.append(c)
+    return selected
 
 
 def normalize_for_match(text: str) -> str:
@@ -81,6 +134,9 @@ def evaluate_corpus_against_case(corpus_text: str, case: dict[str, Any], check_f
     return {
         "id": case["id"],
         "title": case["title"],
+        "category": case.get("category", "general"),
+        "tier": case.get("tier", "core"),
+        "difficulty": case.get("difficulty", "standard"),
         "frameworks": case.get("frameworks", []),
         "devices": case.get("devices", []),
         "score": score,
@@ -104,10 +160,36 @@ def build_skill_corpus() -> str:
     return "\n\n".join(parts)
 
 
-def run_check_skill(save_name: str | None) -> int:
+def run_list_cases(cases: list[dict[str, Any]]) -> int:
+    print(f"=== HarmonyOS 7 UI Benchmark Catalog ({len(cases)} cases) ===")
+    fw_counts: Counter[str] = Counter()
+    cat_counts: Counter[str] = Counter()
+    tier_counts: Counter[str] = Counter()
+    diff_counts: Counter[str] = Counter()
+    for c in cases:
+        for fw in c.get("frameworks", []):
+            fw_counts[fw] += 1
+        cat_counts[c.get("category", "general")] += 1
+        tier_counts[c.get("tier", "core")] += 1
+        diff_counts[c.get("difficulty", "standard")] += 1
+        fws = ",".join(c.get("frameworks", []))
+        print(
+            f"  {c['id']} [{c.get('tier', 'core'):8s} | {c.get('difficulty', 'standard'):11s} | "
+            f"{c.get('category', 'general'):20s}] ({fws}) {c['title']}"
+        )
+    print("\nSummary Breakdown:")
+    print("  Frameworks :", dict(sorted(fw_counts.items())))
+    print("  Categories :", dict(sorted(cat_counts.items())))
+    print("  Tiers      :", dict(sorted(tier_counts.items())))
+    print("  Difficulty :", dict(sorted(diff_counts.items())))
+    return 0
+
+
+def run_check_skill(save_name: str | None, selected_cases: list[dict[str, Any]] | None = None) -> int:
     suite = load_cases()
+    cases = selected_cases if selected_cases is not None else suite["cases"]
     corpus = build_skill_corpus()
-    results = [evaluate_corpus_against_case(corpus, c, check_forbidden=False) for c in suite["cases"]]
+    results = [evaluate_corpus_against_case(corpus, c, check_forbidden=False) for c in cases]
     avg = round(sum(r["score"] for r in results) / len(results), 2) if results else 0.0
 
     print("=== Skill Knowledge Coverage Eval (SKILL.md + references/ + tokens/) ===")
@@ -124,13 +206,15 @@ def run_check_skill(save_name: str | None) -> int:
     return 0 if all(r["status"] == "PASS" for r in results) else 1
 
 
-def export_prompts(out_dir: Path) -> int:
+def export_prompts(out_dir: Path, selected_cases: list[dict[str, Any]] | None = None) -> int:
     suite = load_cases()
+    cases = selected_cases if selected_cases is not None else suite["cases"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    for c in suite["cases"]:
+    for c in cases:
         md = [
             f"# Eval Case {c['id']}: {c['title']}",
             "",
+            f"- **Category**: `{c.get('category', 'general')}` · **Tier**: `{c.get('tier', 'core')}` · **Difficulty**: `{c.get('difficulty', 'standard')}`",
             f"- **Target Frameworks**: {', '.join(c['frameworks'])}",
             f"- **Target Devices**: {', '.join(c['devices'])}",
             f"- **Focus**: {', '.join(c['focus'])}",
@@ -144,21 +228,39 @@ def export_prompts(out_dir: Path) -> int:
             *[f"- [ ] `{tok}`" for tok in c["required_knowledge_tokens"]],
             "",
         ]
+        visual_checks = c.get("visual_checks", [])
+        if visual_checks:
+            md.extend(
+                [
+                    "## Visual & Interactive Verification Checks (For Live UI Prototypes)",
+                    "",
+                    "Reuse matching checked-in images from `evals/assets/images/`. See `evals/assets/README.md` for their intended uses and provenance.",
+                    "",
+                    "For each applicable check, record the entry point, input and state, expected and observed results, and a screenshot or trace. Use the L2/L3 verdicts in `evals/rubric.md`.",
+                    "",
+                    *[f"- [ ] {chk}" for chk in visual_checks],
+                    "",
+                ]
+            )
         (out_dir / f"{c['id']}.md").write_text("\n".join(md), encoding="utf-8")
-    print(f"Exported {len(suite['cases'])} eval prompt files to {out_dir}")
+    print(f"Exported {len(cases)} eval prompt files to {out_dir}")
     return 0
 
 
-def run_score_responses(resp_dir: Path, save_name: str | None) -> int:
+def run_score_responses(resp_dir: Path, save_name: str | None, selected_cases: list[dict[str, Any]] | None = None) -> int:
     suite = load_cases()
+    cases = selected_cases if selected_cases is not None else suite["cases"]
     results = []
-    for c in suite["cases"]:
+    for c in cases:
         f = resp_dir / f"{c['id']}.md"
         if not f.exists():
             results.append(
                 {
                     "id": c["id"],
                     "title": c["title"],
+                    "category": c.get("category", "general"),
+                    "tier": c.get("tier", "core"),
+                    "difficulty": c.get("difficulty", "standard"),
                     "frameworks": c.get("frameworks", []),
                     "devices": c.get("devices", []),
                     "score": 0.0,
@@ -225,20 +327,42 @@ def run_diff(path_a: Path, path_b: Path) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Iterative evaluation harness for harmony-ui-design skill.")
-    parser.add_argument("--check-skill", action="store_true", help="Verify Skill corpus covers all eval cases")
+    parser.add_argument("--list", action="store_true", help="List benchmark cases and coverage breakdown")
+    parser.add_argument("--check-skill", action="store_true", help="Verify Skill corpus covers selected eval cases")
     parser.add_argument("--export-prompts", type=Path, help="Export standalone prompt files to directory")
     parser.add_argument("--score", type=Path, help="Score agent output Markdown files in directory")
     parser.add_argument("--save-baseline", type=str, help="Save report into evals/baselines/<name>.json")
     parser.add_argument("--diff", nargs=2, type=Path, metavar=("BASELINE_A", "BASELINE_B"), help="Compare two baselines")
+    parser.add_argument("--framework", action="append", help="Filter by framework(s), comma-separated or repeatable")
+    parser.add_argument("--category", action="append", help="Filter by benchmark category")
+    parser.add_argument("--tier", action="append", help="Filter by tier (core|extended)")
+    parser.add_argument("--difficulty", action="append", help="Filter by difficulty (standard|advanced|adversarial)")
+    parser.add_argument("--ids", action="append", help="Filter by explicit case IDs (e.g. HUI-01,HUI-14)")
     args = parser.parse_args()
 
     if args.diff:
         return run_diff(args.diff[0], args.diff[1])
+
+    suite = load_cases()
+    selected = filter_cases(
+        suite["cases"],
+        frameworks=parse_csv_set(args.framework),
+        categories=parse_csv_set(args.category),
+        tiers=parse_csv_set(args.tier),
+        difficulties=parse_csv_set(args.difficulty),
+        ids=parse_csv_set(args.ids),
+    )
+    if not selected:
+        print("ERROR: No benchmark cases matched the specified filters.", file=sys.stderr)
+        return 1
+
+    if args.list:
+        return run_list_cases(selected)
     if args.export_prompts:
-        return export_prompts(args.export_prompts)
+        return export_prompts(args.export_prompts, selected)
     if args.score:
-        return run_score_responses(args.score, args.save_baseline)
-    return run_check_skill(args.save_baseline)
+        return run_score_responses(args.score, args.save_baseline, selected)
+    return run_check_skill(args.save_baseline, selected)
 
 
 if __name__ == "__main__":

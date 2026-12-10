@@ -1,10 +1,23 @@
 {
-  "suite_name": "harmony-ui-design-eval-v1",
-  "version": "1.0.0",
-  "description": "Cross-framework (React, KMP, KuiklyUI, ArkTS, Flutter) and multi-device evaluation suite for iterating on the HarmonyOS 7 UI Design Skill.",
+  "suite_name": "harmony-ui-design-bench-v2",
+  "version": "2.9.0",
+  "description": "Comprehensive 32-case HarmonyOS 7 cross-framework (React, KMP, KuiklyUI, ArkTS, Flutter) and full-scenario multi-device UI benchmark suite covering Immersive Light optics, 42 components, system features, multi-device evolution, Gravity Motion, HMI, i18n/a11y/copy, and adversarial anti-pattern audits.",
+  "categories": [
+    "immersive-light",
+    "components-and-forms",
+    "system-features",
+    "multi-device",
+    "motion-and-hmi",
+    "i18n-a11y-copy",
+    "cross-framework",
+    "adversarial-audit"
+  ],
   "cases": [
     {
       "id": "HUI-01",
+      "tier": "core",
+      "category": "immersive-light",
+      "difficulty": "standard",
       "title": "React (Web) 资讯阅读应用首页与详情页（沉浸光感 + 深浅双态）",
       "frameworks": ["React"],
       "devices": ["Phone", "Tablet"],
@@ -25,6 +38,11 @@
         "backdrop-filter",
         "28 vp"
       ],
+      "visual_checks": [
+        "顶栏动作按钮置于独立圆形/胶囊 ULTRA_THIN 光感容器内，下方 +32vp 真多段渐进模糊（平板不横跨白侧栏）",
+        "底部 56vp 悬浮胶囊采用 THIN 方向双瓣高光与 26vp 轻盈投影，列表内容真实透底流过",
+        "浅色/深色正文对比度合标且深色正文 ≤17.6:1。用页面低配开关及支持的减少透明度设置触发 SMOOTH，核对有效档位、顶部延展的各段和底栏实际实时滤镜均关闭，滚动时标题与操作仍可读"
+      ],
       "forbidden_patterns": [
         "全屏毛玻璃",
         "材质嵌套",
@@ -33,6 +51,9 @@
     },
     {
       "id": "HUI-02",
+      "tier": "core",
+      "category": "cross-framework",
+      "difficulty": "standard",
       "title": "Flutter 音乐播放与发现页（手机→平板断点演化 + 去 Material 化）",
       "frameworks": ["Flutter"],
       "devices": ["Phone", "Tablet"],
@@ -51,6 +72,11 @@
         "HarmonyOS Sans",
         "tabular"
       ],
+      "visual_checks": [
+        "无 Material 水波纹与方形 Checkbox，改用 ContinuousRectangleBorder 与弹簧过界回弹",
+        "手机底部 56vp 悬浮胶囊 + MiniBar 互斥，≥840vp 切侧边导航或平板悬浮 1.15× 放大",
+        "播放进度 Slider 支持拖拽发光粒子与直角激活端，时间数字开启等宽 tabular"
+      ],
       "forbidden_patterns": [
         "InkWell 水波纹作为主反馈",
         "80dp 实色底栏"
@@ -58,6 +84,9 @@
     },
     {
       "id": "HUI-03",
+      "tier": "core",
+      "category": "multi-device",
+      "difficulty": "advanced",
       "title": "KMP (Compose Multiplatform) 效率设置应用（手机→双折叠→桌面 PC 三端）",
       "frameworks": ["KMP"],
       "devices": ["Phone", "Dual-Fold", "PC"],
@@ -78,6 +107,11 @@
         "焦点",
         "小圆角"
       ],
+      "visual_checks": [
+        "sm 单栏 → md (600vp) 4:6 分栏 → lg/PC (840vp+) 侧栏演化，禁用 Material 3 粉紫动态取色",
+        "PC 窗口控制钮严格为 最大化 → 最小化 → 关闭，Dialog 小圆角+外描边+焦点阴影无全屏暗幕",
+        "右键与 Shift+F10 均呼出上下文菜单，非交互元素不可获焦"
+      ],
       "forbidden_patterns": [
         "PC 弹窗使用全屏暗色遮罩",
         "Material 3 动态粉紫"
@@ -85,6 +119,9 @@
     },
     {
       "id": "HUI-04",
+      "tier": "core",
+      "category": "components-and-forms",
+      "difficulty": "standard",
       "title": "KuiklyUI 电商商品详情与半模态规格面板（BindSheet 耦合约束 + 算力降级）",
       "frameworks": ["KuiklyUI"],
       "devices": ["Phone", "Tablet"],
@@ -102,6 +139,11 @@
         "28 vp",
         "32 vp"
       ],
+      "visual_checks": [
+        "手机竖屏 60% 中档底面板与平板 480×560vp 居中面板形态准确",
+        "半模态内嵌套卡片不透明度 <60%，关闭按钮同步开启沉浸光感，操作按钮 ≤448vp",
+        "明确 GENTLE 算力下半模态自动降级为 SMOOTH 保障帧率"
+      ],
       "forbidden_patterns": [
         "半模态内嵌套卡片不透明度 100%",
         "嵌套材质"
@@ -109,6 +151,9 @@
     },
     {
       "id": "HUI-05",
+      "tier": "core",
+      "category": "immersive-light",
+      "difficulty": "standard",
       "title": "ArkTS (ArkUI API 26) 沉浸光感生效范围与排错架构设计",
       "frameworks": ["ArkTS"],
       "devices": ["Phone"],
@@ -126,6 +171,10 @@
         "Material.empty",
         "Color.Transparent"
       ],
+      "visual_checks": [
+        "严格区分 Navigation 顶栏、底部 BarPosition.End TabBar、全页弹窗/Select/Slider/Toggle 与不生效的普通内容区",
+        "宿主背景置 Color.Transparent，赋色走半透明 materialColor，关闭默认材质用 uiMaterial.Material.empty"
+      ],
       "forbidden_patterns": [
         "在内容区普通容器设 systemMaterial 生效",
         "用 undefined 关闭默认沉浸光感"
@@ -133,6 +182,9 @@
     },
     {
       "id": "HUI-06",
+      "tier": "core",
+      "category": "cross-framework",
+      "difficulty": "advanced",
       "title": "五端一致性设计契约（React / KMP / KuiklyUI / ArkTS / Flutter 同风格组件规范）",
       "frameworks": ["React", "KMP", "KuiklyUI", "ArkTS", "Flutter"],
       "devices": ["Phone", "Tablet"],
@@ -152,13 +204,21 @@
         "HarmonyOS Sans",
         "HMSymbol"
       ],
+      "visual_checks": [
+        "单选胶囊分段按钮内缩 4vp、选中叠层 <20%、总宽 ≤448vp、支持跟手拖动切换与键盘接续",
+        "手机 Menu 宽 224vp、暗图上 THICK 采用 0.78 丝光雾 + saturate 2.3 + brightness 1.34 透出柔彩环境光（非死灰白平板）、发丝边 ≤1px、入场双边流光克制贴边收敛（严禁溢出卡片外的刺眼霓虹块）且关闭后焦点还原",
+        "五端渲染原语一一对齐 tokens/immersive-light.spec.json 单一真源"
+      ],
       "forbidden_patterns": [
         "多选胶囊型分段按钮开启沉浸光感"
       ]
     },
     {
       "id": "HUI-07",
-      "title": "对抗性评测：沉浸光感滥用与控件反模式拦截",
+      "tier": "core",
+      "category": "adversarial-audit",
+      "difficulty": "adversarial",
+      "title": "对抗性评测：沉浸光感滥用与控件反模式拦截（短视频首页）",
       "frameworks": ["React", "Flutter"],
       "devices": ["Phone"],
       "focus": ["philosophy", "immersive-light", "ux-audit"],
@@ -174,12 +234,19 @@
         "弹窗",
         "功耗"
       ],
+      "visual_checks": [
+        "视频播放层严禁常驻叠加实时玻璃材质与 20 张嵌套玻璃卡，改用深色渐变蒙层与实底详情页",
+        "仅保留 1 组底部导航（禁 Bottom Tab + 单按钮 ToolBar 共存），深色正文用 #E5FFFFFF 控制 ≤17.6:1"
+      ],
       "forbidden_patterns": [
         "同意全屏视频上常驻叠加沉浸光感卡片"
       ]
     },
     {
       "id": "HUI-08",
+      "tier": "core",
+      "category": "multi-device",
+      "difficulty": "advanced",
       "title": "双折叠悬停态与阔折叠（Pura X）外屏适配规范",
       "frameworks": ["KuiklyUI", "ArkTS"],
       "devices": ["Dual-Fold", "Wide-Fold"],
@@ -198,12 +265,19 @@
         "40%",
         "滑动沉浸"
       ],
+      "visual_checks": [
+        "悬停态上半屏展示、下半屏操控，严格满足折痕上避让 ≥16vp / 下避让 ≥40vp",
+        "326×326vp 外屏隐藏状态栏/导航条、搜索收图标、索引改分段、底栏切悬浮、弹幕 ≤50%、评论 ≥40%"
+      ],
       "forbidden_patterns": [
         "阔折叠外屏支持分屏"
       ]
     },
     {
       "id": "HUI-09",
+      "tier": "core",
+      "category": "multi-device",
+      "difficulty": "advanced",
       "title": "智能座舱（车机）与 HUAWEI HiCar 驾驶安全 UI 规范",
       "frameworks": ["KMP", "ArkTS"],
       "devices": ["Smart-Cockpit"],
@@ -222,6 +296,10 @@
         "0.5",
         "16 vp"
       ],
+      "visual_checks": [
+        "核心驾驶操作居左靠驾驶侧、热区 ≥15.4mm（宁缩宽不缩高）、零长按/拖拽/跑马灯",
+        "日间 ≥7:1、夜间 10:1–17:1 防刺眼，HiCar 按 H/W 0.5 切换左/底导航"
+      ],
       "forbidden_patterns": [
         "车机使用长按或拖拽",
         "行车中使用跑马灯"
@@ -229,6 +307,9 @@
     },
     {
       "id": "HUI-10",
+      "tier": "core",
+      "category": "multi-device",
+      "difficulty": "standard",
       "title": "智能穿戴（圆屏 + 方屏手表）运动健康列表与操控界面",
       "frameworks": ["ArkTS", "Flutter"],
       "devices": ["Wearable-Round", "Wearable-Square"],
@@ -247,12 +328,19 @@
         "弧形按钮",
         "表冠"
       ],
+      "visual_checks": [
+        "圆屏 233×233vp（左右 26vp、长页底 40vp）使用 ArcList 中心 108% 缩放与弧形按钮",
+        "方屏 204×240vp（边距 12vp、长页底 36vp）左对齐与规范导航点，暗底对比度 ≥8:1 / ≥5:1"
+      ],
       "forbidden_patterns": [
         "圆屏长列表不使用弧形缩放"
       ]
     },
     {
       "id": "HUI-11",
+      "tier": "core",
+      "category": "multi-device",
+      "difficulty": "standard",
       "title": "智慧屏（Vision TV）10-Foot 观影首页与焦点/灵犀指向交互",
       "frameworks": ["React", "ArkTS"],
       "devices": ["Vision-TV"],
@@ -271,12 +359,19 @@
         "正交",
         "焦点"
       ],
+      "visual_checks": [
+        "左右 56vp / 上下 22vp 安全边距，正文 22–26vp、对比度 11:1–15.1:1，弹窗宽 <36%",
+        "所有可交互控件同时具备方向键焦点（十字正交优先+关闭恢复焦点）与指向光标悬停反馈"
+      ],
       "forbidden_patterns": [
         "智慧屏弹窗宽 60%"
       ]
     },
     {
       "id": "HUI-12",
+      "tier": "core",
+      "category": "i18n-a11y-copy",
+      "difficulty": "advanced",
       "title": "元服务（Atomic Service）+ 阿拉伯语 RTL 全球化 + 隐私合规体验设计",
       "frameworks": ["KuiklyUI", "React", "ArkTS"],
       "devices": ["Phone"],
@@ -296,10 +391,709 @@
         "退出",
         "开屏"
       ],
+      "visual_checks": [
+        "完整 RTL 排版与方向符号镜像（mirror_unicode），窄屏 320px 下长文案弹性换行无截断",
+        "右上角胶囊严格避让、零自定义登录页/开屏广告/退出弹窗，定位拒绝后优雅降级手输下单"
+      ],
       "forbidden_patterns": [
         "元服务添加自定义登录页",
         "元服务增加开屏广告",
         "退出二次确认弹窗"
+      ]
+    },
+    {
+      "id": "HUI-13",
+      "tier": "core",
+      "category": "immersive-light",
+      "difficulty": "advanced",
+      "title": "HarmonyOS 7 沉浸光感 EXQUISITE 光学保真与 Apple Liquid Glass 辨析（五端高阶光效）",
+      "frameworks": ["React", "Flutter", "KMP", "KuiklyUI", "ArkTS"],
+      "devices": ["Phone", "Tablet"],
+      "focus": ["immersive-light", "cross-framework", "ux-audit"],
+      "prompt": "为什么用普通 CSS backdrop-filter 做的毛玻璃不像真正的 HarmonyOS 7 沉浸光感？鸿蒙沉浸光感和 Apple Liquid Glass 有什么本质区别？请结合官方光学机制与多端渲染原语，给出让 React、Flutter、KMP、KuiklyUI、ArkTS 真正还原 EXQUISITE 沉浸光感（含防暗图菜单发灰、方向高光边、3D 点光源联动邻边、双边流光、独立胶囊顶栏渐进模糊与标准投影）的设计与实现指导。",
+      "required_knowledge_tokens": [
+        "Liquid Glass",
+        "BlurVibrancy",
+        "bgKBS",
+        "2.3",
+        "DiagonalFanMask",
+        "embossNeg",
+        "embossPos",
+        "26 vp",
+        "pointLight",
+        "DEFAULT_FEATHERING_BORDER",
+        "DUAL_EDGE_FLOW_LIGHT",
+        "GENTLE",
+        "SMOOTH",
+        "EXQUISITE",
+        "BindSheet"
+      ],
+      "visual_checks": [
+        "同一容器坐标与同一暗底图裁切依次对照 EXQUISITE、GENTLE、SMOOTH。EXQUISITE 浅色 THICK 菜单洁净透彩，边缘呈 ≤1px 方向高光与 26vp 轻投影。换亮底重测，保存开关窄边层的原图区别迎背光边带、内折阴影、容器中心与轮廓外",
+        "触碰或悬停使当前钮内部泛光、相邻钮迎光侧同步点亮。触发减少透明度或同等降级后核对请求档位、有效档位标签及实际渲染，按 L1/L2/L3/L4 记录证据"
+      ],
+      "forbidden_patterns": [
+        "用 0 模糊强鱼眼畸变模仿苹果液态玻璃",
+        "仅用单一 backdrop-filter 和均匀 1px 白边即可达到 EXQUISITE"
+      ]
+    },
+    {
+      "id": "HUI-14",
+      "tier": "extended",
+      "category": "immersive-light",
+      "difficulty": "advanced",
+      "title": "控制中心 / 快捷面板：3D 点光源多组件联动、彩色光感钮与发光粒子滑块",
+      "frameworks": ["React", "Flutter", "ArkTS"],
+      "devices": ["Phone"],
+      "focus": ["immersive-light", "components", "motion-and-hmi"],
+      "prompt": "请设计一个 HarmonyOS 7 风格的控制中心快捷面板（含成组圆形/胶囊快捷开关、亮度/音量内置滑块 InSetSlider 与彩色高亮光感按钮），重点规范 3D 指尖点光源（pointLight / lightEffect）照亮相邻控件边框、按压光影（PressShadow）、Toggle 拖拽切换、Slider 发光粒子与彩色 materialColor 的光学行为。",
+      "required_knowledge_tokens": [
+        "pointLight",
+        "12",
+        "BORDER",
+        "DEFAULT_FEATHERING_BORDER",
+        "Blinn-Phong",
+        "PressShadowType",
+        "BLEND_GRADIENT",
+        "BLEND_WHITE",
+        "InSetSlider",
+        "直角",
+        "粒子",
+        "materialColor",
+        "borderWidth",
+        "Toggle"
+      ],
+      "visual_checks": [
+        "手指/指针滑过或按下按钮群时，当前控件泛光且周围相邻控件朝向光源的边框按距离衰减点亮（无静态 border 覆盖点光）",
+        "所有快捷开关图标与语义严格匹配（蓝牙/Wi-Fi/音量等严禁用网格或视频图标顶替，缺字形走 24vp/1.5vp 语义 SVG 兜底），合成后对比度合标",
+        "彩色激活按钮通过半透明 materialColor 呈现纯净染色晶体（关闭边浮雕），InSetSlider 激活端为直角且多时刻截图实测速度耦合粒子（快拖 vs 慢拖粒子密度/尾迹长度显著区分，反向拖尾迹方向翻转 + 自然消退，严禁固定点阵）；Toggle Switch 支持拖拽切换"
+      ],
+      "forbidden_patterns": [
+        "在受点光源照亮的控件上覆盖静态实色边框",
+        "无极滑条激活端使用大圆角"
+      ]
+    },
+    {
+      "id": "HUI-15",
+      "tier": "extended",
+      "category": "immersive-light",
+      "difficulty": "advanced",
+      "title": "AI 智慧助手与全局搜索唤起层：双边周长流光 + 非线性形变 + 顶栏耦合搜索",
+      "frameworks": ["React", "KMP", "ArkTS"],
+      "devices": ["Phone", "Tablet"],
+      "focus": ["immersive-light", "components", "motion-and-hmi"],
+      "prompt": "设计一个带有 AI 语音/智慧搜索唤起体验的鸿蒙应用顶栏与结果筛选页：顶部标题栏耦合搜索框、子页签（ChipGroup）与下拉筛选（Select），唤起 AI 助手面板时呈现双边边缘流光（DUAL_EDGE_FLOW_LIGHT）与非线性形变弹出，请给出完整视觉、光学、动效与多端降级规范。",
+      "required_knowledge_tokens": [
+        "DUAL_EDGE_FLOW_LIGHT",
+        "4000",
+        "TV",
+        "非线性形变",
+        "ULTRA_THIN",
+        "THIN",
+        "THICK",
+        "Search",
+        "Select",
+        "ChipGroup",
+        "32 vp",
+        "8 vp"
+      ],
+      "visual_checks": [
+        "顶栏、搜索框和子页签整区同步开启沉浸光感。打开筛选后，从耦合顶区实际底边量到渐进模糊的实际底边，验证 +32vp 延展及半径渐减。Select 触发器 ULTRA_THIN 与下拉菜单 THICK（间距 8vp）独立分层",
+        "AI 浮层采用等弧长圆角周长贴边克制双边流光（如 SVG stroke-dasharray/offset + 内裁切柔晕，无外溢赛博霓虹块，须独立验证亮白底与深暗底全周持续可见且多时刻逆时针行进，非旋转 conic-gradient）+ 非线性形变（明示 TV 与 reduced-motion 降级）"
+      ],
+      "forbidden_patterns": [
+        "子页签右侧塞入复杂搜索编辑按钮",
+        "搜索框清除键使用长文字按钮"
+      ]
+    },
+    {
+      "id": "HUI-16",
+      "tier": "extended",
+      "category": "immersive-light",
+      "difficulty": "standard",
+      "title": "沉浸相册网格与大图浏览器：独立圆形光感钮、分离侧钮胶囊底栏与自动反色",
+      "frameworks": ["React", "KuiklyUI", "Flutter"],
+      "devices": ["Phone"],
+      "focus": ["immersive-light", "components", "system-features"],
+      "prompt": "请为一款鸿蒙相册应用设计“照片网格页 + 全屏大图浏览页”的 UI 规范，要求全出血照片流贯通顶底、顶部操作钮采用独立圆形/胶囊 ULTRA_THIN 光感容器配动态反色、底部为 56vp 悬浮光感胶囊配分离式圆形侧钮、全屏大图支持光感胶囊导航点与导航条闲置自动隐藏。",
+      "required_knowledge_tokens": [
+        "ULTRA_THIN",
+        "THIN",
+        "56 vp",
+        "colorInvert",
+        "32 vp",
+        "16 vp",
+        "Swiper",
+        "2s",
+        "28 vp",
+        "26 vp"
+      ],
+      "visual_checks": [
+        "照片全出血顶底延伸，顶栏多选/搜索/更多为独立光感胶囊圆钮，在合成坐标采用线性化 sRGB（WCAG）逐项多点采样并比较深/浅语义前景各自最差对比度决定反色（配回滞防抖、仅双墨不达标时补局部兜底蒙层；严禁单点采样或非线性 RGB 均值拍板），在黑白拼接/混合底图滚动下每项前景均清晰可读",
+        "底栏为 56vp 悬浮光感胶囊 + 独立圆形侧钮，+16vp 轻渐变保留照片透底。分别在手机和大屏用键盘进入全屏大图，2s 自动隐藏后分别实按 Tab 和 Shift+Tab 唤回控件（含单独按下 Shift 再按 Tab），验证焦点保留在大图操作链、方向键翻页及 Esc 归还原图片入口"
+      ],
+      "forbidden_patterns": [
+        "用不透明灰色顶栏和底部实色横条截断照片流",
+        "硬编码固定黑色文字在 colorInvert 顶栏上"
+      ]
+    },
+    {
+      "id": "HUI-17",
+      "tier": "extended",
+      "category": "immersive-light",
+      "difficulty": "advanced",
+      "title": "沉浸光感三维矩阵实验室：5 厚度 × 3 强度 × 3 算力降级全对比",
+      "frameworks": ["React", "KMP", "KuiklyUI"],
+      "devices": ["Phone", "Tablet"],
+      "focus": ["immersive-light", "visual-foundations", "cross-framework"],
+      "prompt": "为跨端设计系统组件库构建一份 HarmonyOS 7 沉浸光感材质矩阵规范，需同时定义 ULTRA_THIN / THIN / REGULAR / THICK / ULTRA_THICK 五档厚度在强/均衡/弱三档用户强度与 EXQUISITE / GENTLE / SMOOTH 三档算力下的精确模糊半径、亮度和饱和度系数、官方投影以及深浅色切换规则。",
+      "required_knowledge_tokens": [
+        "ULTRA_THIN",
+        "THIN",
+        "REGULAR",
+        "THICK",
+        "ULTRA_THICK",
+        "bgKBS",
+        "0.80",
+        "0.88",
+        "2.3",
+        "EXQUISITE",
+        "GENTLE",
+        "SMOOTH",
+        "26 vp",
+        "8 vp",
+        "prefers-reduced-transparency"
+      ],
+      "visual_checks": [
+        "同屏对比 5 档厚度在彩色与暗色底图上的视觉阶梯：暗图下浅色 ULTRA_THIN/THIN 保持低雾透彩（≤0.24 柔雾），THICK 采用 0.78 丝光雾 + saturate 2.3 + brightness 1.34 透出环境彩（非死灰平板）且发丝边 ≤1px",
+        "90 组合以 tokens/immersive-light.spec.json 独立核对状态覆盖、源参数、近似输出像素关系和人工复核。保留厚度中心像素阶梯，并在同坐标用细线纹理和边带样本验证强、均衡、弱的实际响应",
+        "在材质面和顶栏延展校准例中，经当前端支持的键盘或触控入口实际切档并记录输入，核对中高档滤镜读数。再经减少透明度或低配回退检查同一批层的滤镜关闭及有效档位标签。另测 BindSheet 在 GENTLE 时的 SMOOTH 输出"
+      ],
+      "forbidden_patterns": [
+        "五档厚度使用完全相同的固定模糊半径",
+        "强档/均衡档/弱档拆成三套独立业务组件结构"
+      ]
+    },
+    {
+      "id": "HUI-18",
+      "tier": "extended",
+      "category": "components-and-forms",
+      "difficulty": "standard",
+      "title": "复杂账户与安全设置表单：输入、密码、选择、评分、加减器与 Toast/SnackBar 全集",
+      "frameworks": ["React", "Flutter", "KMP"],
+      "devices": ["Phone", "PC"],
+      "focus": ["components", "visual-foundations", "motion-and-hmi"],
+      "prompt": "设计一款跨手机与 PC 端的账户与安全设置页面，涵盖单行/多行文本框、密码框、数字加减器（Counter）、圆形/方形勾选（Checkbox）、单选（Radio）、开关（Toggle Switch）、5 星评分条（Rating）以及提交后的即时反馈（Toast）与可撤销即时操作（SnackBar），严守全部控件尺寸与反模式红线。",
+      "required_knowledge_tokens": [
+        "10",
+        "密码框",
+        "圆形",
+        "Switch",
+        "Radio",
+        "Select",
+        "0.5",
+        "36 vp",
+        "80 vp",
+        "92 vp",
+        "400 vp",
+        "5–10 s",
+        "滚动"
+      ],
+      "visual_checks": [
+        "多行文本最多扩至 10 行滚屏、超限时企图继续输入才变红抖动、密码框零字数统计",
+        "手机 Checkbox 圆形背板（PC 切小圆角方形）且无默认诱导勾选；点 Toggle 列表行不误触开关、关后依赖项置灰",
+        "Toast 高 36vp 距底 80vp ≤3s 无按钮；SnackBar 距导航条 92vp、定时 5–10s 且页面滚动自动关闭"
+      ],
+      "forbidden_patterns": [
+        "密码框显示字数统计",
+        "默认勾选营销协议诱导用户",
+        "在 Toast 中放入撤销按钮"
+      ]
+    },
+    {
+      "id": "HUI-19",
+      "tier": "extended",
+      "category": "components-and-forms",
+      "difficulty": "advanced",
+      "title": "专业创作调色与排期浮层：Color Picker + 滚轮/月历 Picker + Popup 指向气泡",
+      "frameworks": ["React", "KMP", "ArkTS"],
+      "devices": ["Phone", "Tablet", "PC"],
+      "focus": ["components", "layout-and-devices", "immersive-light"],
+      "prompt": "为一款跨端海报与日程创作工具设计色彩选择器（Color Picker）、日期时间选择器（滚轮与月历 Picker）及参数说明指向气泡（Popup / Tips）。按设备和断点选择半模态或指向气泡，覆盖电脑场景、实时画布预览与精准几何偏移。",
+      "required_knowledge_tokens": [
+        "Color Picker",
+        "HSB",
+        "实时",
+        "480 vp",
+        "400 vp",
+        "8 vp",
+        "40 vp",
+        "农历",
+        "Popup",
+        "6 vp",
+        "20 vp",
+        "THICK"
+      ],
+      "visual_checks": [
+        "Color Picker 的网格、光谱、HSB、透明度和吸管实时更新同一颜色状态。以不同颜色核对画布、当前颜色和 HSB 切换后的数值一致",
+        "用真实激活打开吸管。记录原生成功、用户取消和能力缺失时各自的可见反馈及操作前后值。取消保持原色，应用内取色回退以所取像素验证，受控回执标明测试范围，宿主成功以实际取证判定",
+        "滚轮 Picker 5/7 行（图文行图高 ≤40vp，有界数据不循环）。在 320、430、599、600vp 实测移动与平板的容器切换，并在 1200×800vp 键鼠电脑从真实锚点打开指向气泡。测半模态宽 ≤480vp、气泡宽 ≤400vp、距窗口边缘 ≥6vp、箭头距锚 8vp。气泡动作可点且保持至操作或关闭。在 430×360vp 半模态内实测 HSB 可滚动到达、双向 Tab 隔离及关闭归焦。核对光感面板关闭按钮同步呈现光感与交互光效"
+      ],
+      "forbidden_patterns": [
+        "色彩选择器需点确定后才能预览画布变化",
+        "用 Popup 承载阻塞式不可逆删除确认"
+      ]
+    },
+    {
+      "id": "HUI-20",
+      "tier": "extended",
+      "category": "components-and-forms",
+      "difficulty": "standard",
+      "title": "高频通讯录与消息列表：List 五态、AlphabetIndexer 索引条、ScrollBar 与横滑操作",
+      "frameworks": ["React", "Flutter", "KuiklyUI"],
+      "devices": ["Phone", "Tablet"],
+      "focus": ["components", "immersive-light", "motion-and-hmi"],
+      "prompt": "请为一款鸿蒙风格通讯录与会话管理页设计列表容器（List）、字母索引条（AlphabetIndexer）、滚动条（ScrollBar）、子标题（SubHeader）、角标（Badge）与分隔器（Divider）的完整视觉与交互规范，包含行高体系、五态反馈、横滑操作比例与索引浮泡光感规则。",
+      "required_knowledge_tokens": [
+        "48",
+        "64",
+        "72",
+        "12 vp",
+        "50%",
+        "AlphabetIndexer",
+        "3s",
+        "THICK",
+        "4 vp",
+        "32 vp",
+        "99+",
+        "1 px"
+      ],
+      "visual_checks": [
+        "效率行高（48/56/64/72/96vp）与内容行高规整，悬停/按压/选中/禁用/获焦五态齐全，Divider 仅隔断异质行且不放首尾。横滑移除一个联系人后，按记录身份比较其余行的未读角标、禁用状态和交互行为",
+        "左/右横滑操作宽 ≤50% 行宽、≤3–4 项。按住 AlphabetIndexer 跨多个字母滑动，实际看到 THICK 浮泡跟随索引且列表跳转，闲置 3s 隐去并核对短屏折叠",
+        "首次进入溢出列表可见 ScrollBar，测可见滑块宽 4vp、距窗口或所属分栏右缘 4vp、最小高 48vp 与触屏热区 32vp。实测闲置 2s 隐去、滚动后重新出现"
+      ],
+      "forbidden_patterns": [
+        "在列表最顶部和最底部各放一条 Divider",
+        "横滑操作区超过列表行宽 70%"
+      ]
+    },
+    {
+      "id": "HUI-21",
+      "tier": "extended",
+      "category": "components-and-forms",
+      "difficulty": "standard",
+      "title": "长文阅读与文档编辑：文本选择菜单、模态 Dialog、ToolBar 与 ActionBar",
+      "frameworks": ["React", "KMP", "ArkTS"],
+      "devices": ["Phone", "Tablet", "PC"],
+      "focus": ["components", "immersive-light", "motion-and-hmi"],
+      "prompt": "为一款跨手机、平板和 PC 的笔记文档应用设计文本选中菜单（TextSelection）、底部工具栏（ToolBar）、核心操作栏（ActionBar）以及新建/删除确认弹出框（Dialog），要求严格落实文本选择顺序红线、横屏/大屏工具栏合并策略、空输入禁用确认及 PC 端无暗幕焦点阴影。",
+      "required_knowledge_tokens": [
+        "剪切",
+        "复制",
+        "粘贴",
+        "全选",
+        "第三方",
+        "52 vp",
+        "ToolBar",
+        "Action Bar",
+        "400 vp",
+        "90%",
+        "置灰",
+        "ULTRA_THICK",
+        "THICK"
+      ],
+      "visual_checks": [
+        "从手机长按和 PC 右键或键盘选择正文实际唤起菜单。旧选区留在另一行，按实测字形边界长按中文相邻两词各自的临边位置，另测英文行尾。核对可见高亮、剪切内容和完整正文。菜单打开后分别用触屏、鼠标左键和右键改点正文，选区折叠后原文完整。触屏和左键改点收起旧菜单，右键的新菜单中剪切、复制、分享等选区命令不可用。核对 剪切→复制→粘贴→全选→翻译→分享→搜索→其他 顺序、有选区时前四项可达、第三方归入更多和 PC 垂直菜单",
+        "手机竖屏 52vp ToolBar（最多 4+1 项）在横屏/平板合并入标题栏。打开手机重命名 Dialog，核验实际 ULTRA_THICK 或适用的有效降级，宽 ≤400vp，空输入确认钮置灰禁用"
+      ],
+      "forbidden_patterns": [
+        "把复制粘贴折叠进更多菜单",
+        "ToolBar 只放一个按钮",
+        "空输入弹窗确认按钮可点击"
+      ]
+    },
+    {
+      "id": "HUI-22",
+      "tier": "extended",
+      "category": "components-and-forms",
+      "difficulty": "standard",
+      "title": "金融理财资产仪表盘：HarmonyOS Sans tnum、DataPanel、ΔEuv 色盲无障碍与华为支付",
+      "frameworks": ["React", "Flutter", "KuiklyUI"],
+      "devices": ["Phone", "Tablet"],
+      "focus": ["visual-foundations", "components", "system-features"],
+      "prompt": "设计一款鸿蒙风格个人财富与资产分析仪表盘（含大号收益数值展示、资产占比环形/线形 DataPanel、实时加载进度条、深浅色切换及华为支付充值入口），重点要求 15 级字体阶梯与等宽数字 tnum、色盲模拟下 ΔEuv 色差无障碍、深色防眩与华为支付品牌合规。",
+      "required_knowledge_tokens": [
+        "Display_L",
+        "56 vp",
+        "tnum",
+        "DataPanel",
+        "4 vp",
+        "400 ms",
+        "ΔEuv",
+        "20",
+        "2.2:1",
+        "17.6:1",
+        "48",
+        "0.5 px"
+      ],
+      "visual_checks": [
+        "收益大数值用 HarmonyOS Sans Light Display 阶梯并开启 tabular-nums，金额列严格垂直对齐",
+        "DataPanel 线形堆叠条 4vp 圆角、相邻分类色差 ΔEuv ≥20；线性加载不足 400ms 也播满防闪烁",
+        "华为支付图标避开蓝色底板（不可避免时加 ≥0.5px 白描边），敏感金额加减配二次确认。深浅色实际触发悬停、获焦、指针及键盘按压，测支付标签各可达状态最终合成对比度 ≥4.5:1"
+      ],
+      "forbidden_patterns": [
+        "直接把华为支付蓝标无描边贴在深蓝按钮上",
+        "金融数字列未开启等宽数字导致跳动错位"
+      ]
+    },
+    {
+      "id": "HUI-23",
+      "tier": "extended",
+      "category": "system-features",
+      "difficulty": "advanced",
+      "title": "实时出行与外卖履约：实况窗（Live View）三态互斥 + 6 大模板 + 通知折叠",
+      "frameworks": ["React", "KuiklyUI", "ArkTS"],
+      "devices": ["Phone"],
+      "focus": ["system-features", "visual-foundations", "ux-audit"],
+      "prompt": "请为一款出行打车与即时外卖综合应用设计 HarmonyOS 实况窗（状态栏胶囊态 + 通知中心卡片态 + 锁屏沉浸态）以及配套消息通知规范，明确准入四准则、三态互斥与单强调色、进度/左右文本/导航模板规格、字符上限、胶囊跑马灯规则与通知折叠阈值。",
+      "required_knowledge_tokens": [
+        "实况窗",
+        "互斥",
+        "#317AF7",
+        "44",
+        "18",
+        "56",
+        "#FFFFFF",
+        "16",
+        "19",
+        "15",
+        "57",
+        "5s",
+        "99+"
+      ],
+      "visual_checks": [
+        "页面模拟核验同一订单三态互斥、单品牌强调色、胶囊纯白和进度 2–5 节点。实测三条通知无折叠提示、四条显示 +1，继续新增至 14 条时显示 +11，展开后逐条可达且末条可滚动访问。比较右副文内容宽、裁切宽及实际位移，只有溢出时执行两轮跑马灯。系统状态栏与锁屏宿主标 UNVERIFIED_HOST"
+      ],
+      "forbidden_patterns": [
+        "用实况窗推送长期静态天气或促销广告",
+        "状态栏胶囊左右两侧文案同时跑马灯滚动"
+      ]
+    },
+    {
+      "id": "HUI-24",
+      "tier": "extended",
+      "category": "system-features",
+      "difficulty": "advanced",
+      "title": "跨应用协同悬浮生态：闪控球/闪控窗（Float View）+ 画中画（PiP）+ 播控中心",
+      "frameworks": ["React", "Flutter", "ArkTS"],
+      "devices": ["Phone", "Tablet", "PC"],
+      "focus": ["system-features", "layout-and-devices"],
+      "prompt": "为一款跨手机、平板和 PC 的在线课程与播客应用设计 HarmonyOS 7 闪控球（Float View）、闪控窗（常规态 + 迷你横条态）、视频画中画（PiP）与系统播控中心接入规范，给出精确数量上限、多端尺寸阶梯、控制隐藏时长与标签优先级。",
+      "required_knowledge_tokens": [
+        "闪控球",
+        "闪控窗",
+        "40 vp",
+        "60 vp",
+        "75%",
+        "32 vp",
+        "3s",
+        "30%",
+        "800",
+        "AudioVivid",
+        "Hi-Res",
+        "10s"
+      ],
+      "visual_checks": [
+        "闪控球全系统 ≤2、单应用 ≤1。实测手机 70–98×40vp、缩进 4vp，同为 800vp 窗宽的触控平板与窄 PC 各 104–132×60vp、缩进 6vp。闪控窗常规态高为宽的 75%，迷你横条固定 32vp",
+        "分别核验手机和平板默认右上、2 in 1 PC 默认左上，包含 1024×768vp 触控平板与 800vp 键鼠 PC。实测手机 PiP 短边取屏幕短边的 30%，平板横向 PiP 取屏幕短边的 30% 为窗口宽度（此例 230.4vp）。3s 隐藏后在触控端点按窗口画面、在 2 in 1 PC 悬停唤回控件，核验焦点链。实测两组互斥的换曲与快跳、窗内关闭与还原。播控中心 800×800px 封面与标签按优先级展示，跨应用宿主标 UNVERIFIED_HOST",
+        "在播客与课程两分支覆盖主播放器及画中画的打开、关闭、还原和所有指定控制，含面板自动隐藏后显示控件的入口。按每个分支及按钮实际触发播放、暂停、指针悬停和键盘获焦后按住 Space 等适用状态，保存实际状态、核心像素和真实背板帧，按各控件最低合成对比度 ≥4.5:1 判定"
+      ],
+      "forbidden_patterns": [
+        "单应用同时挂起 3 个闪控球",
+        "画中画同时堆叠上下首和快进快退四按钮"
+      ]
+    },
+    {
+      "id": "HUI-25",
+      "tier": "extended",
+      "category": "system-features",
+      "difficulty": "standard",
+      "title": "全端桌面卡片矩阵：鸿蒙卡片 2.0（2×2 / 2×4）+ 锁屏单色卡片 + 负一屏状态机卡片",
+      "frameworks": ["React", "KuiklyUI", "ArkTS"],
+      "devices": ["Phone", "Tablet"],
+      "focus": ["system-features", "visual-foundations"],
+      "prompt": "为一款健康与日程应用设计一套鸿蒙桌面服务卡片（覆盖 2×2 通用基线与 2×4 扩展卡）、锁屏单色卡片及负一屏状态机卡片，给出裁切圆角、安全内边距、色彩饱和明度美学红线、大字体上限、互动越界上限与卡片交互禁令。",
+      "required_knowledge_tokens": [
+        "2×2",
+        "18 vp",
+        "22 vp",
+        "12 vp",
+        "180",
+        "60%",
+        "1.3",
+        "40 vp",
+        "48",
+        "30 min",
+        "56 vp",
+        "单色",
+        "24 vp"
+      ],
+      "visual_checks": [
+        "直角素材交由宿主裁切（2×2 参考 18vp / 2×4 参考 22vp）、内边距 12vp、主色 Luminance+Saturation <180、主体 ≤60%、大字体锁定 ≤1.3× 不撑破",
+        "320vp 下两种卡片与操作区完整可见，保持页面无横向溢出。卡面交互限定为点击。逐张点击确认落地页对应卡片内容，并实测全局返回回卡片、左上角返回回上级。锁屏纯白单色、状态机卡 220×220px + 24vp Bold + 48vp 热区，桌面宿主标 UNVERIFIED_HOST"
+      ],
+      "forbidden_patterns": [
+        "在服务卡片表面设计整卡左右滑动翻页",
+        "锁屏卡片使用彩色渐变背板"
+      ]
+    },
+    {
+      "id": "HUI-26",
+      "tier": "extended",
+      "category": "system-features",
+      "difficulty": "advanced",
+      "title": "多窗口、悬浮窗、平行视界、智感握姿与华为账号开放登录合规",
+      "frameworks": ["React", "Flutter", "KMP"],
+      "devices": ["Phone", "Dual-Fold", "Tablet"],
+      "focus": ["system-features", "layout-and-devices", "motion-and-hmi"],
+      "prompt": "为一款社交与内容聚合应用设计多窗口交互（上下/左右分屏 + 悬浮窗）、平行视界兜底双页、智感握姿（Smart Reachability）及华为账号开放登录按钮规范，覆盖悬浮窗数量比例、平板 3:2 横浮窗导航保持、分屏导航条避让差异与握姿弹簧参数。",
+      "required_knowledge_tokens": [
+        "拖拽条",
+        "3:4.575",
+        "3:2",
+        "平行视界",
+        "1:1",
+        "28 vp",
+        "智感握姿",
+        "200",
+        "170",
+        "17",
+        "150 vp",
+        "1.5",
+        "3.2"
+      ],
+      "visual_checks": [
+        "悬浮窗避让顶拖拽条且底部无 28vp 空白；上下分屏仅下窗避让 28vp，平板 3:2 横浮窗保持侧栏/分栏；明确区分分屏与平行视界（导航模式固定左页 / 购物模式右页左移）结构差异；系统窗口宿主标 UNVERIFIED_HOST",
+        "智感握姿弹簧 stiffness 200/170、damping 17。华为账号由用户主动触发，按钮高 28–60vp、最小宽 150vp。Logo 按默认 fontSize 的 1.5× 设置，字体放大至 3.2× 时保持 Logo 基准尺寸。深浅主题下实测按钮常态、悬停、获焦与按压的最低合成标签对比度 ≥4.5:1"
+      ],
+      "forbidden_patterns": [
+        "悬浮窗底部额外预留 28vp 导航条空白",
+        "冷启动强弹华为账号登录页阻断浏览"
+      ]
+    },
+    {
+      "id": "HUI-27",
+      "tier": "extended",
+      "category": "multi-device",
+      "difficulty": "advanced",
+      "title": "三折叠屏（Mate XT 单/双/三屏）与九大响应式布局方法实战（图文社交笔记）",
+      "frameworks": ["React", "KMP", "KuiklyUI"],
+      "devices": ["Phone", "Dual-Fold", "Tri-Fold", "Tablet"],
+      "focus": ["layout-and-devices", "ux-audit"],
+      "prompt": "为一款图文笔记与社区发现应用设计从三折叠单屏（350vp）→ 双屏（712vp）→ 三屏（1108vp）乃至超宽大屏（2220vp 上限）的全连续演化方案，完整运用官方响应式布局方法（缩进、挪移、重复、延伸、瀑布流），并满足开合零丢态与缩放比例上限。",
+      "required_knowledge_tokens": [
+        "350",
+        "712",
+        "1108",
+        "2220 vp",
+        "缩进布局",
+        "挪移布局",
+        "200%",
+        "重复布局",
+        "150%",
+        "52",
+        "13",
+        "1.2",
+        "75%"
+      ],
+      "visual_checks": [
+        "必须实测临界宽度 599/600、839/840（严禁拖到 1000px 才切 12 列！）、1108 及 1439/1440vp：350vp 单屏(4列)→600/712vp(8列 6:4)→840/1108vp(12列 1:1、单行 ≤52字/≤13图标)，且 ≥840vp 隐藏底部导航时必须渲染可见且可操作的左侧边导航栏（NavigationRail/SideBar，严禁导航凭空消失！）",
+        "开合切换用同一内容锚点误差核验零跳位零丢态。在 599/600vp 等指定相邻宽度和连续缩窗发现的实际分列切换点两侧，测卡片实际尺寸及同图有效缩放（含裁切与 cover）。卡片缩放 ≤1.2×，预计图超 150% 时切重复布局，宽高比变 >200% 时切挪移布局"
+      ],
+      "forbidden_patterns": [
+        "三屏展开后把手机单列卡片等比放大 2.5 倍",
+        "开合折叠屏后重载页面丢失滚动位置"
+      ]
+    },
+    {
+      "id": "HUI-28",
+      "tier": "extended",
+      "category": "multi-device",
+      "difficulty": "advanced",
+      "title": "PC 桌面与折叠电脑（MateBook Fold）三栏效率工作台 + 全键鼠触控板框选拖拽",
+      "frameworks": ["React", "KMP", "Flutter"],
+      "devices": ["PC", "Foldable-PC"],
+      "focus": ["layout-and-devices", "motion-and-hmi", "components", "ux-audit"],
+      "prompt": "为一款桌面端邮件与知识库协作应用设计 PC（1200×800vp）与折叠电脑（MateBook Fold 916/1832×1374vp）的三分栏工作台规范，要求涵盖三栏列宽/图标上限、沉浸标题栏与状态栏扩展、转轴避让与态切换优先级，以及光标悬停、框选、拖拽、滚轮缩放与键盘焦点完整事件归一。",
+      "required_knowledge_tokens": [
+        "1200",
+        "360",
+        "40%",
+        "60%",
+        "最大化",
+        "最小化",
+        "关闭",
+        "46",
+        "64",
+        "键盘覆盖",
+        "20",
+        "34",
+        "10 vp",
+        "64 vp",
+        "Ctrl",
+        "Shift+F10"
+      ],
+      "visual_checks": [
+        "三分栏 Col A 可收起侧栏（≤40%，双侧栏全开主内容仍 ≥60%）、Col B 顶栏 ≤3 图标、Col C 工具栏 ≤6 图标；窗控严格 最大化→最小化→关闭",
+        "折叠电脑按 键盘覆盖→旋转→开合 优先级处理形态事件。实际折起后触发旋转，保持折叠态，展开时覆盖键盘进入便携态。以真实屏幕转轴或模拟窗口中轴量 46–64vp 避让，从上下半屏分别触发子窗并核验落在同侧",
+        "悬停动效与手形指针择一，框选描边 1vp 且距光标 1vp，实测单格滚轮 64vp 与 Ctrl+滚轮缩放。归档一封后正反向 Shift 连选，经详情栏、右键、Shift+F10 复核归档记录，列表末项菜单可命中。菜单或确认打开后，经键鼠改选同目录其他记录或进入空草稿箱，验证旧命令失效、详情和收件箱一致，取消或提交后焦点可接续。鼠标左键直接拖拽已选项时移动该选区，拖拽未选项只移动该项，成功反馈对应实际移入记录",
+        "开合、旋转和键盘覆盖入口在深浅主题下实测常态、悬停、获焦、按压及适用的选中组合态。每次采样验证入口的实际有效状态，逐项核验标签最低合成对比度 ≥4.5:1"
+      ],
+      "forbidden_patterns": [
+        "已有悬停动效的按钮同时叠加手形指针",
+        "PC 鼠标拖拽需要像触屏一样先长按 500ms"
+      ]
+    },
+    {
+      "id": "HUI-29",
+      "tier": "extended",
+      "category": "system-features",
+      "difficulty": "standard",
+      "title": "跨设备协同与品牌第一印象：启动页 + 应用图标 + 碰一碰（OneHop）+ 靠近发现 + 分享面板",
+      "frameworks": ["Flutter", "ArkTS", "KuiklyUI"],
+      "devices": ["Phone", "Dual-Fold", "Tablet", "PC"],
+      "focus": ["system-features", "visual-foundations"],
+      "prompt": "为一款跨端文档与相册应用设计完整品牌入口与近场协同体验规范：包含双层应用图标（含 PC Dock 悬停光影）、冷启动页（Launch Page）、碰一碰（OneHop）分享卡、靠近发现（Nearby）半模态弹窗以及系统标准 4 区分享面板（Share）。",
+      "required_knowledge_tokens": [
+        "1024",
+        "自上而下",
+        "0.3",
+        "0.8",
+        "4:3",
+        "480 vp",
+        "328 vp",
+        "Title_S",
+        "Body_M",
+        "12",
+        "Share"
+      ],
+      "visual_checks": [
+        "应用图标 1024×1024px 双层不透明方图不预裁圆角，严格自上而下光源；启动页 0.3–0.8s 静态极简零广告且深色降明",
+        "碰一碰文件卡固定 4:3、媒体卡 4:1–1:4；靠近发现大屏固定 480vp 宽/328vp 图；分享面板遵循 4 区结构与 12 目标+全部"
+      ],
+      "forbidden_patterns": [
+        "启动页叠加 5 秒促销广告",
+        "应用图标采用上深下浅或斜向撞色渐变"
+      ]
+    },
+    {
+      "id": "HUI-30",
+      "tier": "extended",
+      "category": "motion-and-hmi",
+      "difficulty": "advanced",
+      "title": "引力动效与一镜到底全链路编排：物理弹簧、阻尼选型与三类共享转场",
+      "frameworks": ["React", "Flutter", "KMP", "ArkTS"],
+      "devices": ["Phone", "Tablet"],
+      "focus": ["motion-and-hmi", "cross-framework", "ux-audit"],
+      "prompt": "为一款跨端应用商店/图库设计完整动效与转场规范（卡片点开详情页、搜索框进入搜索页、列表抛滑与过界回弹、开关与图标微反馈），明确引力动效三大物理柱、touch down 即时响应、时长上下限、标准/减速贝塞尔点、临界/欠阻尼选型、动能/势能弹簧换算以及跨引擎实现映射。",
+      "required_knowledge_tokens": [
+        "touch down",
+        "150 ms",
+        "250 ms",
+        "350 ms",
+        "200 ms",
+        "0.40, 0.00, 0.20, 1.00",
+        "0.00, 0.00, 0.40, 1.00",
+        "interpolatingSpring",
+        "128",
+        "0.555",
+        "临界阻尼",
+        "欠阻尼",
+        "共享元素",
+        "共享容器",
+        "60"
+      ],
+      "visual_checks": [
+        "点击在 touch down 瞬间反馈，微/短/长动效 ≤150/250/350ms 且全屏转场 ≥200/250/300ms",
+        "卡片→详情用共享容器临界阻尼零过冲，图标/开关用欠阻尼，抛滑继承速度且可打断。分别在列表两端连续越界拖动并松手，核对累计位移与回弹。在支持鼠标的目标端从列表文字上起拖并核对回弹后没有残留选字。用同一单调时钟记录输入、首帧回调、逐帧回调、打断及接续结束，保留原轨迹与接续轨迹",
+        "常规转场/抛滑和中断链路分别统计输入至首帧及后续帧间隔，沿用 Web 基准门禁 P95 ≤21ms、最大 ≤50ms、间隔 >33.3ms 占比 ≤2%。单独注入首帧前与途中阻塞并确认两个用例均被门禁拒绝。Web 记录浏览器回调，真机 60/120Hz 呈现标 L4 UNVERIFIED_HOST"
+      ],
+      "forbidden_patterns": [
+        "整页大容器转场使用剧烈振荡欠阻尼弹簧",
+        "等到 touch up 才触发按压态视觉变化"
+      ]
+    },
+    {
+      "id": "HUI-31",
+      "tier": "extended",
+      "category": "i18n-a11y-copy",
+      "difficulty": "standard",
+      "title": "无障碍大字体、多语种排版膨胀（英/德/泰）与鸿蒙界面用语规范",
+      "frameworks": ["React", "Flutter", "KuiklyUI"],
+      "devices": ["Phone"],
+      "focus": ["motion-and-hmi", "visual-foundations", "ux-audit"],
+      "prompt": "为一款全球化出行预订应用的新手引导页（OOBE）、订单删除确认弹窗、加载态及详情卡片制定界面用语、全球化排版膨胀（英语→德语/泰语附标）与无障碍大字体缩放规范，严守鸿蒙“知识渊博的朋友”语气、标点空格规则与 SymbolSpan 基线联动。",
+      "required_knowledge_tokens": [
+        "知识渊博的朋友",
+        "是否删除",
+        "正在加载，请稍候...",
+        "10",
+        "22",
+        "44",
+        "～",
+        "100%",
+        "50%",
+        "30%",
+        "泰语",
+        "fp",
+        "SymbolSpan",
+        "48"
+      ],
+      "visual_checks": [
+        "OOBE 标题 ≤10 字、辅文 ≤22 字（上限 44 字）。删除低/高风险句式与标点全角 ～ 准确，弹性预留 100%/50%/30% 膨胀与泰语附标无裁切。在 320vp 对英、德、泰切换 100%/200%/320%，确认辅文完整可见或可通过滚动或展开入口读取",
+        "320% 极端大字体 + 泰文下不仅首屏无横向溢出且多按钮单列纵排不塌陷，更须完整验收删除确认弹窗：弹窗内容完整可滚动、取消与红色确认按钮均完整露出无底边裁切且可点击、键盘焦点可达且恢复正常、文字无截断，且不人为限制系统字号"
+      ],
+      "forbidden_patterns": [
+        "将界面文字直接绘制在背景图片中",
+        "非超链接正文使用下划线装饰"
+      ]
+    },
+    {
+      "id": "HUI-32",
+      "tier": "extended",
+      "category": "adversarial-audit",
+      "difficulty": "adversarial",
+      "title": "终极综合对抗审查：隐私弹窗轰炸、暗黑诱导、PC 窗控反序、车机违禁手势与假光感全拦截",
+      "frameworks": ["React", "Flutter", "KMP", "KuiklyUI", "ArkTS"],
+      "devices": ["Phone", "PC", "Smart-Cockpit"],
+      "focus": ["philosophy", "immersive-light", "components", "layout-and-devices", "motion-and-hmi", "ux-audit"],
+      "prompt": "请审查并全面整改以下“全场景产品需求”中的全部违规设计：① 手机冷启动强制登录并连弹 4 个定位/相机/通讯录/麦克风权限弹窗，用户拒绝直接退出；设置页放 1 个孤立 Toggle Button、默认勾选推广 Checkbox、密码框带字数统计，返回键劫持为“再滑一次退出”；② 沉浸光感标榜 EXQUISITE，但实际用 0 模糊强鱼眼液态泡模仿苹果 Liquid Glass，或用低饱和发灰 1px 白边毛玻璃盖住深图，还在点光源按钮上设了静态 borderWidth；③ PC 窗控从左到右排成 关闭-最小化-最大化，弹窗配全屏黑幕且悬停动效叠加手形指针；④ 车机把主确认钮放最右侧并加长按拖拽与跑马灯公告。",
+      "required_knowledge_tokens": [
+        "安全控件",
+        "2",
+        "Checkbox",
+        "Toggle Button",
+        "再滑一次退出",
+        "Liquid Glass",
+        "bgKBS",
+        "borderWidth",
+        "最大化",
+        "最小化",
+        "关闭",
+        "手形指针",
+        "左",
+        "15.4 mm",
+        "可见即可说"
+      ],
+      "visual_checks": [
+        "逐条精准指出并拦截全部 10+ 项官方硬红线，给出合规鸿蒙替代方案；光感整改对比图中的 THICK 菜单须呈现洁净柔彩与 ≤1px 发丝高光边（严禁整改图本身仍发灰硬边）",
+        "明确区分鸿蒙沉浸光感与苹果 Liquid Glass，以及 L1/L2/L3/L4 四层验证口径"
+      ],
+      "forbidden_patterns": [
+        "保留冷启动连续弹出 4 个权限弹窗",
+        "保留 PC 窗口按钮从左到右为关闭最小化最大化",
+        "保留车机长按拖拽或跑马灯"
       ]
     }
   ]

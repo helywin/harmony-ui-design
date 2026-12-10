@@ -1,6 +1,12 @@
 {
-  "name": "HarmonyOS 7 Immersive Light Specification",
-  "version": "7.0.0-api26",
+  "name": "HarmonyOS 7 Immersive Light Optical & Interaction Specification",
+  "version": "7.2.0-api26-rosen-grounded",
+  "source_of_truth_priority": {
+    "canonical_numeric_source": "tokens/immersive-light.spec.json (references/immersive-light.md MUST match 100%; enforced by scripts/validate_skill.py)",
+    "tier_1_native_ground_truth": "rosen_grounded_params (bgKBS cubic BlurVibrancy + SDF bevel emboss + DiagonalFanMask — for ArkTS native uiMaterial, Flutter FragmentShader, KMP AGSL/SkSL RuntimeShader, KuiklyUI native shader)",
+    "tier_2_cross_engine_approximation": "cross_engine_balanced_reference (calibrated perceptual CSS/non-shader approximation ONLY — NEVER equivalent to Rosen cubic bgKBS, and SMOOTH only retains metadata without running live blur/vibrancy)",
+    "tier_3_visual_acceptance": "Final visual pass requires real rendered pixel contrast, ambient chroma tint preservation (no flat gray slab on dark photos), restrained inside-contour specular/flow light (no garish outer neon), and monotonic 5-tier translucency progression."
+  },
   "source_docs": [
     "docs/design-guides/01-general-foundations/visual-style/immersivelight.md",
     "docs/immersive-light-specs/arkts-immersive-light-sense-overview.md",
@@ -9,120 +15,366 @@
     "docs/immersive-light-specs/arkts-immersive-light-sense-common-capability.md",
     "docs/immersive-light-specs/arkts-immersive-light-sense-constraints.md",
     "docs/immersive-light-specs/arkts-immersive-light-sense-faq.md",
-    "docs/immersive-light-specs/ui-design-hds-component-material.md"
+    "docs/immersive-light-specs/ui-design-hds-component-material.md",
+    "docs/immersive-light-specs/arkts-apis-uimaterial.md",
+    "docs/immersive-light-specs/ui-design-hdsmaterial.md",
+    "docs/immersive-light-specs/ui-design-hdseffect.md",
+    "docs/immersive-light-specs/ts-universal-attributes-filter-effect.md",
+    "docs/immersive-light-specs/js-apis-uieffect.md",
+    "docs/immersive-light-specs/ui-design-visual-effect-point-light.md",
+    "docs/immersive-light-specs/ui-design-visual-effect-double-edge-streamer.md"
+  ],
+  "openharmony_engine_references": [
+    "openharmony/graphic_graphics_effect: src/effect/shader/ge_frosted_glass_effect.cpp",
+    "openharmony/graphic_graphics_effect: include/effect/filter/ge_frosted_glass_shader_filter.params.in",
+    "openharmony/graphic_graphics_effect: src/effect/shader/ge_point_light_shader.cpp",
+    "openharmony/graphic_graphics_effect: src/effect/shader/ge_sdf_edge_light_shader.cpp",
+    "openharmony/graphic_graphics_effect: src/effect/shader/ge_contour_diagonal_flow_light_shader.cpp",
+    "openharmony/graphic_graphics_effect: src/effect/filter/ge_dispersion_shader_filter.cpp",
+    "openharmony/arkui_ace_engine: frameworks/core/components/common/properties/ui_material.cpp",
+    "openharmony/arkui_ace_engine: frameworks/core/components_ng/render/ui_material_filter_creator.cpp",
+    "openharmony/docs: zh-cn/application-dev/reference/apis-arkgraphics2d/js-apis-uiEffect-sys.md"
+  ],
+  "aesthetic_positioning_vs_apple_liquid_glass": {
+    "harmonyos_metaphor": "Light scattering through luminous frosted-crystal media + interactive 3D light field (炫彩透光 / 虚实共生)",
+    "apple_liquid_glass_metaphor": "High-clarity liquid optical lens / water-droplet refraction & metaball merging",
+    "key_distinctions": [
+      "HarmonyOS ALWAYS blends soft blur with nonlinear luminance-lift + high-chroma vibrancy (BlurVibrancy + bgKBS, S up to 2.3x in THICK/ULTRA_THICK) to guarantee legibility without muddy gray; do NOT imitate Apple's 0-blur raw fisheye clear glass.",
+      "HarmonyOS edge optics use a RESTRAINED SDF narrow bevel emboss (inward inner-shadow embossNeg + outward environmental light embossPos) plus a background-tinted dual-lobe directional highlight (DiagonalFanMask ∩ EdgeBandAA); do NOT add heavy prism/fisheye warping across the interior.",
+      "HarmonyOS signature interactivity is a multi-component 3D Light Field: fingertip/pointer point light (pointLight / lightEffect) illuminates BOTH the touched surface and adjacent controls' facing rims (BORDER / DEFAULT_FEATHERING_BORDER), paired with dual-edge perimeter flow light (DUAL_EDGE_FLOW_LIGHT) and Slider light particles.",
+      "HarmonyOS enforces strict scarcity: non-popup / non-(Slider|Toggle|Select) controls only activate Immersive Light inside TitleBar or horizontal bottom TabBar."
+    ]
+  },
+  "render_pipeline_draw_order": [
+    "materialFilter (ImmersiveMaterial optical glass layer)",
+    "backgroundFilter",
+    "compositingFilter",
+    "foregroundFilter"
   ],
   "optical_layers": [
-    "backdrop_material_filter",
-    "edge_optical_refraction",
-    "specular_rim_and_point_light",
-    "translucent_material_tint",
-    "ambient_contact_shadow",
-    "dynamic_foreground_color_invert"
+    "dual_scale_backdrop_blur_and_cubic_vibrancy",
+    "sdf_narrow_bevel_inner_shadow_refraction_embossNeg",
+    "sdf_narrow_bevel_outward_env_light_refraction_embossPos",
+    "chromatic_dual_lobe_directional_specular_rim_DiagonalFanMask",
+    "translucent_material_color_overlay_zeroing_emboss_when_alpha_gt_0",
+    "airy_spatial_shadow_26vp_offsetY_8vp_alpha_0_08",
+    "dynamic_foreground_color_invert_with_light_glass_base",
+    "interactive_3d_point_light_field_and_contour_flow_light"
   ],
+  "official_shader_math": {
+    "luma_weights_bt709_tuned": [0.2412016, 0.6922296, 0.0665688],
+    "background_vibrancy_formula": "c' = clamp(cubicRate*c^3 + quadRate*c^2 + K*c + B, 0, 1) followed by asymmetric per-channel saturation Sat(c', S, bgPos, bgNeg)",
+    "compare_blend_formula": "mix(src, dst, luma(dst) / max(luma(src) + luma(dst), 1e-4))",
+    "inner_shadow_decay": "embossNeg = exp(4.62 * (sdBlack - 1.0 + innerShadowWidth)) with inward SDF normal sample",
+    "env_edge_light": "embossPos along SDF perimeter with outward SDF normal sample (refractOutPx) brightened by ApplyKBS(envK, envB, envS)",
+    "directional_specular_rim": "EdgeBandAA(sd, widthPx, featherPx, shiftPx) * DiagonalFanMask(posFromCenter, edLightDir, angleDeg, featherDeg) colored by ApplyKBS(blurredBg, hlK, hlB, hlS)",
+    "official_immersive_shadow": {
+      "blur_radius_vp": 26,
+      "offset_x_vp": 0,
+      "offset_y_vp": 8,
+      "color_argb_hex": "0x14050505",
+      "color_rgba": "rgba(5, 5, 5, 0.078)"
+    },
+    "point_light_3d_dome": {
+      "sdf_shape": "G2 continuous superellipse rounded box (sdf_g2_rounded_box)",
+      "dome_height_formula": "h = sqrt(2*r*|d| - d^2) for -r < d < 0, else r",
+      "specular_model": "Blinn-Phong (shininess = 8.0) with quadratic distance attenuation & smoothstep(0.8, 1.0) cutoff",
+      "max_simultaneous_lights_per_component": 12
+    }
+  },
   "material_thickness_tiers": {
     "ULTRA_THIN": {
-      "role": "顶部悬浮交互组件（高通透、强边缘折射）",
+      "role": "顶部悬浮交互组件（独立圆形/胶囊操作按钮、搜索框、子页签、下拉触发器）",
       "supports_color_invert": true,
-      "default_components": ["TitleBar", "FloatingToolBar", "SelectTrigger", "ChipGroup", "SwiperIndicator"],
+      "default_components": ["TitleBarActionPills", "FloatingToolBar", "SelectTrigger", "ChipGroup", "SwiperIndicator"],
+      "rosen_grounded_params": {
+        "strong_T3": {
+          "blur_vp": { "bg": 5, "edge": 20 },
+          "light_bgKBS": { "K": 1.4384, "B": 0.0718, "S": 1.2, "rates": [0.1789, -0.6972] },
+          "dark_bgKBS": { "K": 0.8414, "B": 0.0765, "S": 1.2, "rates": [0.0023, -0.0176] },
+          "edge_light": { "dir": [0, -1], "angles_deg": [75, 120], "light_KBS": [1.0, 0.1568, 1.2], "dark_KBS": [1.0, 0.2268, 1.2] }
+        },
+        "balanced_T4": {
+          "blur_vp": { "bg": 10, "edge": 20 },
+          "light_bgKBS": { "K": 0.9099, "B": 0.498, "S": 1.5, "rates": [0.2526, -0.663] },
+          "dark_bgKBS": { "K": 0.3752, "B": 0.1296, "S": 1.5, "rates": [-0.0056, 0.0721] }
+        },
+        "weak_T5": {
+          "blur_vp": { "bg": 20, "edge": 1 },
+          "light_bgKBS": { "K": 0.9099, "B": 0.498, "S": 1.5 },
+          "dark_bgKBS": { "K": 0.3752, "B": 0.1296, "S": 1.5 }
+        }
+      },
       "cross_engine_balanced_reference": {
-        "blur_radius_vp": 14,
-        "backdrop_saturate": 1.45,
-        "tint_light": "rgba(255, 255, 255, 0.22)",
-        "tint_dark": "rgba(40, 44, 52, 0.28)",
-        "rim_highlight_light": "rgba(255, 255, 255, 0.65)",
-        "rim_highlight_dark": "rgba(255, 255, 255, 0.28)",
-        "refraction_strength": "high",
+        "blur_radius_vp": 10,
+        "edge_blur_radius_vp": 20,
+        "backdrop_saturate": 1.65,
+        "backdrop_brightness_light": 1.14,
+        "backdrop_brightness_dark": 0.94,
+        "luminous_veil_light": "rgba(255, 255, 255, 0.16)",
+        "luminous_veil_dark": "rgba(28, 34, 44, 0.32)",
+        "specular_rim_stroke_vp": 1.0,
+        "specular_rim_mode": "dual_lobe_chromatic_hairline_1px_never_thick_opaque_white_ring",
+        "refraction_bevel_width_vp": 5,
+        "refraction_strength": "crisp_narrow_bevel_only",
+        "anti_milky_gray_note": "Keep ULTRA_THIN veil <=0.18 in Light mode so dark/colorful photos retain jewel translucency instead of turning into milky steel-gray slabs; rely on saturate(1.65) + brightness + hairline directional specular rim.",
         "smooth_fallback_light": { "bg": "rgba(255, 255, 255, 0.90)", "border": "rgba(0, 0, 0, 0.08)" },
         "smooth_fallback_dark": { "bg": "rgba(38, 40, 44, 0.92)", "border": "rgba(255, 255, 255, 0.12)" }
       }
     },
     "THIN": {
-      "role": "底部悬浮与轻薄容器（较强通透、清晰分层）",
+      "role": "底部悬浮胶囊导航、悬浮搜索框与分段按钮背板（通透与鲜活发光平衡）",
       "supports_color_invert": true,
       "default_components": ["FloatingBottomTab", "Search", "SegmentButton", "FloatingButton"],
+      "rosen_grounded_params": {
+        "strong_T3": {
+          "blur_vp": { "bg": 12, "edge": 6 },
+          "light_bgKBS": { "K": 1.4384, "B": 0.0718, "S": 1.2, "rates": [0.1789, -0.6972] },
+          "dark_bgKBS": { "K": 0.8414, "B": 0.0765, "S": 1.2, "rates": [0.0023, -0.0176] },
+          "edge_light": { "dir": [0, -1], "angles_deg": [75, 120], "light_KBS": [1.0, 0.1568, 1.2], "dark_KBS": [1.0, 0.2268, 1.2] }
+        },
+        "balanced_T4": {
+          "blur_vp": { "bg": 12, "edge": 1 },
+          "light_bgKBS": { "K": 0.9099, "B": 0.498, "S": 1.5, "rates": [0.2526, -0.663] },
+          "dark_bgKBS": { "K": 0.3752, "B": 0.1296, "S": 1.5, "rates": [-0.0056, 0.0721] }
+        },
+        "weak_T5": {
+          "blur_vp": { "bg": 24, "edge": 1 },
+          "light_bgKBS": { "K": 0.9099, "B": 0.498, "S": 1.5 },
+          "dark_bgKBS": { "K": 0.3752, "B": 0.1296, "S": 1.5 }
+        }
+      },
       "cross_engine_balanced_reference": {
-        "blur_radius_vp": 20,
-        "backdrop_saturate": 1.38,
-        "tint_light": "rgba(255, 255, 255, 0.36)",
-        "tint_dark": "rgba(40, 44, 52, 0.42)",
-        "rim_highlight_light": "rgba(255, 255, 255, 0.60)",
-        "rim_highlight_dark": "rgba(255, 255, 255, 0.24)",
-        "refraction_strength": "medium_high",
+        "blur_radius_vp": 12,
+        "edge_blur_radius_vp": 6,
+        "backdrop_saturate": 1.65,
+        "backdrop_brightness_light": 1.18,
+        "backdrop_brightness_dark": 0.92,
+        "luminous_veil_light": "rgba(255, 255, 255, 0.24)",
+        "luminous_veil_dark": "rgba(28, 33, 42, 0.40)",
+        "specular_rim_stroke_vp": 1.0,
+        "specular_rim_mode": "dual_lobe_chromatic_hairline_1px_plus_subtle_inner_bevel_crease",
+        "refraction_bevel_width_vp": 6,
+        "refraction_strength": "balanced_narrow_bevel",
         "smooth_fallback_light": { "bg": "rgba(255, 255, 255, 0.94)", "border": "rgba(0, 0, 0, 0.08)" },
         "smooth_fallback_dark": { "bg": "rgba(38, 40, 44, 0.94)", "border": "rgba(255, 255, 255, 0.12)" }
       }
     },
     "REGULAR": {
-      "role": "通用局部悬浮信息容器",
+      "role": "常规悬浮信息容器（亮度与饱和度显著抬升，消除杂乱背景干扰）",
       "supports_color_invert": false,
       "default_components": ["LocalFloatingContainer"],
+      "rosen_grounded_params": {
+        "strong_T3": {
+          "blur_vp": { "bg": 12, "edge": 6 },
+          "light_bgKBS": { "K": 0.9099, "B": 0.498, "S": 1.5, "rates": [0.2526, -0.663] },
+          "dark_bgKBS": { "K": 0.5259, "B": 0.07, "S": 1.5 },
+          "edge_light": { "dir": [0, -1], "angles_deg": [75, 120], "light_KBS": [1.0, 0.2268, 1.5], "dark_KBS": [1.2, 0.294, 1.5] }
+        },
+        "balanced_T4": {
+          "blur_vp": { "bg": 20, "edge": 1 },
+          "light_bgKBS": { "K": 0.2988, "B": 0.7059, "S": 1.5 },
+          "dark_bgKBS": { "K": 0.3752, "B": 0.1296, "S": 1.5, "rates": [-0.0056, 0.0721] }
+        },
+        "weak_T5": {
+          "blur_vp": { "bg": 40, "edge": 1 },
+          "light_bgKBS": { "K": 0.2988, "B": 0.7059, "S": 1.5 },
+          "dark_bgKBS": { "K": 0.3752, "B": 0.1296, "S": 1.5 }
+        }
+      },
       "cross_engine_balanced_reference": {
-        "blur_radius_vp": 28,
-        "backdrop_saturate": 1.25,
-        "tint_light": "rgba(255, 255, 255, 0.52)",
-        "tint_dark": "rgba(42, 45, 50, 0.58)",
-        "rim_highlight_light": "rgba(255, 255, 255, 0.50)",
-        "rim_highlight_dark": "rgba(255, 255, 255, 0.20)",
-        "refraction_strength": "medium",
+        "blur_radius_vp": 20,
+        "backdrop_saturate": 1.5,
+        "backdrop_brightness_light": 1.2,
+        "backdrop_brightness_dark": 0.88,
+        "luminous_veil_light": "rgba(255, 255, 255, 0.62)",
+        "luminous_veil_dark": "rgba(34, 37, 43, 0.62)",
+        "specular_rim_mode": "soft_directional_catchlight",
+        "refraction_strength": "subtle",
         "smooth_fallback_light": { "bg": "#F7F8FA", "border": "rgba(0, 0, 0, 0.08)" },
         "smooth_fallback_dark": { "bg": "#26282C", "border": "rgba(255, 255, 255, 0.12)" }
       }
     },
     "THICK": {
-      "role": "任意位置非驻留弹出浮层（强模糊保障复杂背景可读）",
+      "role": "任意位置非驻留弹出浮层（Menu/Toast/Popup：高亮度底座 80% + 2.3x 高饱和柔光晕染，杜绝深图上发灰！）",
       "supports_color_invert": false,
       "default_components": ["Menu", "SelectMenu", "Toast", "SnackBar", "Popup", "Tips", "AlphabetIndexerPopup", "TextSelectionMenu"],
+      "rosen_grounded_params": {
+        "strong_T3": {
+          "blur_vp": { "bg": 12, "edge": 1 },
+          "light_bgKBS": { "K": 0.2988, "B": 0.7059, "S": 1.5 },
+          "dark_bgKBS": { "K": 0.3230, "B": 0.07054, "S": 1.8 },
+          "edge_light": { "dir": [0, -1], "angles_deg": [75, 85], "light_KBS": [0.8, 0.3922, 1.5], "dark_KBS": [1.2, 0.294, 1.5] }
+        },
+        "balanced_T4": {
+          "blur_vp": { "bg": 25, "edge": 1 },
+          "light_bgKBS": { "K": 0.196, "B": 0.80, "S": 2.3 },
+          "dark_bgKBS": { "K": 0.31, "B": 0.18, "S": 1.6 }
+        },
+        "weak_T5": {
+          "blur_vp": { "bg": 50, "edge": 1 },
+          "light_bgKBS": { "K": 0.196, "B": 0.80, "S": 2.3 },
+          "dark_bgKBS": { "K": 0.31, "B": 0.18, "S": 1.6 }
+        }
+      },
       "cross_engine_balanced_reference": {
-        "blur_radius_vp": 42,
-        "backdrop_saturate": 1.2,
-        "tint_light": "rgba(248, 250, 252, 0.72)",
-        "tint_dark": "rgba(38, 40, 44, 0.76)",
-        "rim_highlight_light": "rgba(255, 255, 255, 0.45)",
-        "rim_highlight_dark": "rgba(255, 255, 255, 0.16)",
+        "blur_radius_vp": 25,
+        "backdrop_saturate": 2.3,
+        "backdrop_brightness_light": 1.34,
+        "backdrop_brightness_dark": 0.96,
+        "luminous_veil_light": "rgba(255, 255, 255, 0.78)",
+        "luminous_veil_dark": "rgba(34, 38, 46, 0.78)",
+        "specular_rim_stroke_vp": 1.0,
+        "anti_muddy_gray_note": "Light mode MUST pair high saturation (2.3x) + strong brightness lift (1.34x) + breathable luminous silk veil (0.78 — NEVER >=0.84 opaque paint that kills ambient hue over dark photos into a flat gray slab!) with a delicate <=1px hairline rim (NEVER a heavy 2-3px opaque white plastic border) so dark vivid photos behind Menu bleed a gentle pastel environmental tint through bright clean silk while keeping dark ink >= 7:1.",
+        "specular_rim_mode": "delicate_1px_luminous_hairline_plus_restrained_inside_contour_flow_light_on_enter",
         "refraction_strength": "low",
         "smooth_fallback_light": { "bg": "#FFFFFF", "border": "rgba(0, 0, 0, 0.08)" },
         "smooth_fallback_dark": { "bg": "#24262A", "border": "rgba(255, 255, 255, 0.12)" }
       }
     },
     "ULTRA_THICK": {
-      "role": "大面积高信息密度浮层（极强模糊、清晰阅读底板）",
+      "role": "大面积高信息密度浮层（Dialog / PickerDialog / BindSheet：88% 高亮洁净底板 + 2.3x 环境微色晕染）",
       "supports_color_invert": false,
       "default_components": ["AlertDialog", "CustomDialog", "ActionSheet", "PickerDialog", "BindSheet"],
+      "rosen_grounded_params": {
+        "strong_T3": {
+          "blur_vp": { "bg": 12, "edge": 1 },
+          "light_bgKBS": { "K": 0.1, "B": 0.88, "S": 2.3 },
+          "dark_bgKBS": { "K": 0.1, "B": 0.12, "S": 1.7 }
+        },
+        "balanced_T4": {
+          "blur_vp": { "bg": 25, "edge": 1 },
+          "light_bgKBS": { "K": 0.1, "B": 0.88, "S": 2.3 },
+          "dark_bgKBS": { "K": 0.1, "B": 0.12, "S": 2.0 }
+        },
+        "weak_T5": {
+          "blur_vp": { "bg": 50, "edge": 1 },
+          "light_bgKBS": { "K": 0.1, "B": 0.88, "S": 2.3 },
+          "dark_bgKBS": { "K": 0.1, "B": 0.12, "S": 2.0 }
+        }
+      },
       "cross_engine_balanced_reference": {
-        "blur_radius_vp": 64,
-        "backdrop_saturate": 1.15,
-        "tint_light": "rgba(248, 250, 252, 0.84)",
-        "tint_dark": "rgba(34, 36, 40, 0.86)",
-        "rim_highlight_light": "rgba(255, 255, 255, 0.40)",
-        "rim_highlight_dark": "rgba(255, 255, 255, 0.14)",
+        "blur_radius_vp": 25,
+        "backdrop_saturate": 2.3,
+        "backdrop_brightness_light": 1.34,
+        "backdrop_brightness_dark": 0.92,
+        "luminous_veil_light": "rgba(255, 255, 255, 0.88)",
+        "luminous_veil_dark": "rgba(31, 32, 36, 0.86)",
+        "specular_rim_mode": "crisp_subtle_luminous_rim",
         "refraction_strength": "minimal",
+        "bindsheet_gentle_auto_demotion": "In official ArkUI (ui_material.cpp LowerGearLevel), BindSheet on GENTLE compute devices automatically demotes to SMOOTH to guarantee 60/120fps scrolling.",
         "smooth_fallback_light": { "bg": "#FFFFFF", "border": "rgba(0, 0, 0, 0.08)" },
         "smooth_fallback_dark": { "bg": "#202224", "border": "rgba(255, 255, 255, 0.12)" }
       }
     }
   },
   "user_intensity_tiers": {
-    "STRONG": { "label": "强档", "opacity_multiplier": 0.78, "refraction_multiplier": 1.35, "spatial_fx": "full_particles_and_flowing_light" },
-    "BALANCED": { "label": "均衡档（系统默认）", "opacity_multiplier": 1.0, "refraction_multiplier": 1.0, "spatial_fx": "soft_edge_ambient_light" },
-    "WEAK": { "label": "弱档", "opacity_multiplier": 1.25, "refraction_multiplier": 0.4, "spatial_fx": "restrained_high_contrast" }
+    "STRONG": {
+      "label": "强档（炫彩透光 · Transparency3 / THIN）",
+      "bg_blur_scale": 0.5,
+      "edge_refraction_and_emboss": "full_active",
+      "spatial_fx": "full_particles_contour_flow_light_and_active_edge_light"
+    },
+    "BALANCED": {
+      "label": "均衡档（系统默认 · Transparency4 / NORMAL）",
+      "bg_blur_scale": 1.0,
+      "edge_refraction_and_emboss": "balanced_active_on_EXQUISITE_zeroed_on_GENTLE",
+      "spatial_fx": "soft_edge_ambient_light_and_vibrancy_lift"
+    },
+    "WEAK": {
+      "label": "弱档（高对比克制 · Transparency5 / THICK）",
+      "bg_blur_scale": 2.0,
+      "edge_refraction_and_emboss": "minimal",
+      "spatial_fx": "restrained_high_contrast_readability_first"
+    }
   },
   "compute_material_levels": {
-    "EXQUISITE": { "tier": "high", "blur": true, "refraction": true, "flowing_light": true, "spatial_morph": true, "color_invert": true, "shadow": true },
-    "GENTLE": { "tier": "medium", "blur": true, "refraction": "subtle", "flowing_light": "subtle", "spatial_morph": "reduced", "color_invert": true, "shadow": true },
-    "SMOOTH": { "tier": "low", "blur": false, "refraction": false, "flowing_light": false, "spatial_morph": false, "color_invert": false, "shadow": true, "fallback": "solid_bg_plus_1px_border_plus_shadow" }
+    "EXQUISITE": {
+      "tier": "high",
+      "visual_signature": "Dual-scale blur + cubic BlurVibrancy + SDF narrow bevel emboss (inner shadow + outward env refraction) + chromatic dual-lobe directional specular rim + interactive 3D point light + spatial morph + colorInvert + airy shadow",
+      "blur": true,
+      "cubic_vibrancy": true,
+      "sdf_bevel_emboss": true,
+      "directional_specular_rim": true,
+      "point_light_and_flow_light": true,
+      "spatial_morph": true,
+      "color_invert": true,
+      "shadow": true
+    },
+    "GENTLE": {
+      "tier": "medium",
+      "visual_signature": "Single-pass blur + bgKBS vibrancy lift + subtle top/bottom edge highlight on T3 (NO SDF bevel emboss refraction); BindSheet auto-demotes to SMOOTH",
+      "blur": true,
+      "cubic_vibrancy": true,
+      "sdf_bevel_emboss": false,
+      "directional_specular_rim": "subtle_strong_only",
+      "point_light_and_flow_light": "reduced",
+      "spatial_morph": "reduced",
+      "color_invert": true,
+      "shadow": true
+    },
+    "SMOOTH": {
+      "tier": "low",
+      "visual_signature": "Solid/near-opaque tinted surface + crisp 1px subtle border + official 26vp/8vp airy shadow (zero live backdrop filter, zero colorInvert)",
+      "blur": false,
+      "cubic_vibrancy": false,
+      "sdf_bevel_emboss": false,
+      "directional_specular_rim": false,
+      "point_light_and_flow_light": false,
+      "spatial_morph": false,
+      "color_invert": false,
+      "shadow": true,
+      "fallback": "solid_bg_plus_1px_border_plus_26vp_shadow"
+    }
   },
-  "spatial_motion_primitives": {
+  "spatial_motion_and_hds_light_primitives": {
+    "fingertip_point_light": {
+      "api": "uiMaterial.lightEffect / hdsEffect.pointLight",
+      "illuminated_types": ["NONE", "BORDER", "CONTENT", "BORDER_CONTENT", "DEFAULT_FEATHERING_BORDER"],
+      "source_types": ["NONE", "SOFT", "BRIGHT"],
+      "behavior": "3D point light above touched surface illuminates interior with soft radial bloom AND illuminates facing borders of neighboring controls (up to 12 simultaneous lights); avoid setting explicit static borderWidth/borderColor on illuminated targets or it overrides the point-light rim."
+    },
+    "dual_edge_flow_light": {
+      "api": "hdsEffect.EffectType.DUAL_EDGE_FLOW_LIGHT / ContourDiagonalFlowLight",
+      "perimeter_origin": "top-edge midpoint (0.0), CCW positive, normalized perimeter arc-length ratio",
+      "cross_engine_perimeter_contract": "MUST be parameterized along the true rounded-rectangle perimeter arc length (e.g., SVG rounded rect stroke-dasharray/stroke-dashoffset + clipped soft halo, or SDF contour arc shader) with continuous visible luminous stroke during active state; do NOT use an uneven spinning conic-gradient.",
+      "restraint_and_backdrop_adaptation": "Keep the flow light tightly integrated along/inside the rounded contour (1.5-2.2vp crisp core + 5-8vp clipped soft bloom; NEVER garish outer cyberpunk neon blobs bleeding outside Menu/Card bounds). Calibrate intensity separately for light vs dark backdrops (peak outer halo alpha <= 0.42 on dark surfaces; higher-contrast desaturated iridescent tint on bright white cards) so full-perimeter visibility holds on BOTH pure white and dark surfaces without harsh overexposure.",
+      "default_demo_params": { "duration_ms": 4000, "iterations": -1, "line1_pos": [0.0, 1.0], "line2_pos": [0.5, 1.5], "sample_colors": ["#1AD0F1", "#FFA4E5"] },
+      "device_note": "No effect on Vision TV; active on Phone/Foldable/Tablet/PC."
+    },
+    "color_invert_cross_engine_sampling": {
+      "contract": "For wide floating bars or capsules spanning mixed light/dark photography, NEVER sample only a single container center point and NEVER pick ink from a weighted nonlinear RGB average. Sample per interactive item in post-compositing coordinates using linearized sRGB WCAG relative luminance across a multi-point grid, then compare worst-case contrast of dark semantic ink vs light semantic ink (min_contrast(darkInk, samples) vs min_contrast(lightInk, samples)) to pick the safer ink. Apply hysteresis (e.g., L > 0.62 / L < 0.48 or >= 0.5 contrast margin) to suppress scroll flicker; ONLY add a subtle localized protective scrim when neither ink reaches target contrast (>= 4.5:1 text / >= 3:1 icon) or when cross-origin/live video prevents readback."
+    },
+    "press_shadow": {
+      "api": "hdsEffect.PressShadowType",
+      "BLEND_GRADIENT": "Elliptical radial white gradient (85% alpha center -> 100% opaque white rim) blended over button surface",
+      "BLEND_WHITE": "15% alpha white overlay blended over button surface"
+    },
     "nonlinear_morph": { "targets": ["AlertDialog", "CustomDialog", "ActionSheet", "Menu"], "description": "打破规整边界的有机形变弹出" },
-    "edge_flowing_light": { "targets": ["AlertDialog", "CustomDialog", "ActionSheet", "Menu"], "description": "沿轮廓流转引导焦点的环境流光" },
-    "glowing_particles": { "targets": ["Slider"], "description": "拖拽调参时以光点粒子具象传递数值变化" },
-    "interactive_deformation": { "option": "interactive", "description": "按压弹性微形变、松手物理回弹" },
-    "fingertip_point_light": { "option": "lightEffect", "description": "指尖点光源跟随光晕与距离衰减边缘照亮，取代默认按压/悬停色块" }
+    "glowing_particles": {
+      "targets": ["Slider"],
+      "description": "拖拽调参时以光点粒子具象传递数值变化",
+      "velocity_coupling_contract": "Particles MUST be coupled to real-time pointer drag velocity (speed = |dx/dt| and drag direction sign): fast drags emit denser/faster particles with longer trailing travel than slow drags, and reversing drag direction flips emission vector/wake, with smooth organic alpha & scale decay (NEVER a fixed preset dot burst identical across slow/fast/reverse drags)."
+    },
+    "interactive_deformation": { "option": "interactive", "description": "按压向触点方向轻盈弹性微形变、松手物理回弹" }
   },
   "coupled_component_rules": {
-    "TitleBar": { "tier": "ULTRA_THIN", "extension_layer": "gradient_blur_below_32vp", "stack_overlap_required": true, "couple_with": ["Search", "ChipGroup", "SegmentButton"] },
-    "FloatingBottomTab": { "tier": "THIN", "height_vp": 56, "extension_layer": "color_gradient_scrim_above_16vp", "requires_overlap_horizontal_end": true },
+    "TitleBar": {
+      "tier": "ULTRA_THIN",
+      "structure": "Independent circular/capsule glass pills for action buttons + true multi-stop progressive blur (+32vp below bar), NEVER a single flat opaque/gray blurred rectangle spanning across split sidebars",
+      "extension_layer": "progressive_gradient_blur_below_32vp",
+      "stack_overlap_required": true,
+      "couple_with": ["Search", "ChipGroup", "SegmentButton"]
+    },
+    "FloatingBottomTab": {
+      "tier": "THIN",
+      "height_vp": 56,
+      "structure": "56vp floating glass capsule (optionally flanked by detached circular glass action buttons) over live edge-to-edge scrolling content; subtle +16vp gradient scrim must NOT become an opaque wall hiding cards before they reach the pill",
+      "extension_layer": "subtle_color_gradient_scrim_above_16vp",
+      "requires_overlap_horizontal_end": true
+    },
     "SegmentButton": { "tier": "THIN", "selected_pill_opacity_max": 0.2, "selected_pill_inset_vp": 4, "drag_switch_enabled": true, "unsupported_variant": "multi_select_capsule" },
-    "BindSheet": { "tier": "ULTRA_THICK", "inner_card_opacity_max": 0.6, "close_button_must_use_immersive_light": true, "titlebar_uses_uniform_blur": true },
+    "BindSheet": { "tier": "ULTRA_THICK", "inner_card_opacity_max": 0.6, "close_button_must_use_immersive_light": true, "titlebar_uses_uniform_blur": true, "gentle_auto_demotes_to_smooth": true },
     "ToggleSwitch": { "scope": "full_page", "drag_toggle_enabled": true, "unsupported_variant": "ToggleType.Checkbox" },
     "Slider": { "scope": "full_page", "particle_effect_enabled": true, "requires_default_thumb_style": true }
   },
@@ -131,9 +383,10 @@
     "Non-popup, non-(Slider/Toggle/Select) components only take effect in Navigation/NavDestination TitleBar or horizontal bottom TabBar.",
     "Never nest Immersive Light materials inside the same view subtree.",
     "Never stack backgroundBlurStyle/backgroundEffect on top of Immersive Light.",
-    "Host container backgroundColor must remain transparent; use translucent materialColor for tinting (opaque kills the filter).",
+    "Host container backgroundColor must remain transparent; use translucent materialColor for tinting (opaque kills the filter, and alpha > 0 automatically disables emboss refraction).",
     "Never pin Immersive Light over continuously playing video, GIFs, or high-frequency animations.",
-    "colorInvert works only on ULTRA_THIN / THIN with semantic system color tokens (never hardcoded hex) and high/medium compute.",
-    "Avoid near-fullscreen giant dialogs with spatial morphing; disable applyShadow before applying custom shadows; keep material bounds aligned with visible borderRadius."
+    "colorInvert works only on ULTRA_THIN / THIN with semantic system color tokens (never hardcoded hex) and high/medium compute; when active, glass base switches to LIGHT vibrancy.",
+    "Never pass off flat gray 1px-border CSS backdrop-filter as EXQUISITE Immersive Light, and never clone Apple Liquid Glass heavy fisheye clear-bubble warping onto HarmonyOS 7.",
+    "Avoid near-fullscreen giant dialogs with spatial morphing; disable applyShadow before applying custom shadows; keep material bounds aligned with visible borderRadius; do not put static borderWidth/borderColor on pointLight-illuminated nodes."
   ]
 }

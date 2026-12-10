@@ -6,7 +6,7 @@ category_path: ["HarmonyOS 7 技术规范", "沉浸光感与UI Design Kit"]
 source_url: "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-hds-component-material"
 source_format: "api-html-to-md"
 version: "V62"
-synced_at: "2026-12-09T08:29:23Z"
+synced_at: "2026-12-09T10:04:39Z"
 ---
 
 # 沉浸光感
@@ -349,4 +349,4 @@ const MENU_CONFIG: MenuItem[] = [
 
  **沉浸光感材质效果展示**
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/79/v3/223biNooS9K-16obtQkVJg/zh-cn_image_0000002801307386.png?HW-CC-KV=V1&HW-CC-Date=20261209T083000Z&HW-CC-Expire=31536000000&HW-CC-Sign=695D4E012DFDBC3E8D8C89D4EE64E1DCDA5F82BA5B07F579A36E5034C1D4C508)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/79/v3/223biNooS9K-16obtQkVJg/zh-cn_image_0000002801307386.png?HW-CC-KV=V1&HW-CC-Date=20261209T100444Z&HW-CC-Expire=31536000000&HW-CC-Sign=536C384F79B549B257B0908FAA6EDD85F24E0B0D89C93D16B91178E5C41D50CC)

@@ -6,7 +6,7 @@ category_path: ["HarmonyOS 7 技术规范", "沉浸光感与UI Design Kit"]
 source_url: "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-common-capability"
 source_format: "api-html-to-md"
 version: "V23"
-synced_at: "2026-12-09T08:29:23Z"
+synced_at: "2026-12-09T10:04:39Z"
 ---
 
 # 沉浸式系统材质视效
@@ -89,13 +89,13 @@ struct PageMaterialReverse {
 }
 ```
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/29/v3/8CxVf1rTQAOSoOh0N4KEjA/zh-cn_image_0000002829746697.gif?HW-CC-KV=V1&HW-CC-Date=20261209T082958Z&HW-CC-Expire=31536000000&HW-CC-Sign=96E71289E62A1137C81A304625F30A2654C881490646D8B6FDB3AF99E6CD00CB)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/29/v3/8CxVf1rTQAOSoOh0N4KEjA/zh-cn_image_0000002829746697.gif?HW-CC-KV=V1&HW-CC-Date=20261209T100442Z&HW-CC-Expire=31536000000&HW-CC-Sign=C24C83AEC5E0E9C141C36F543405D090DE2F91E68B5DFCC4958A0C1E1115A596)
 
 #### 为沉浸式系统材质赋色
 
 通过[ImmersiveOptions](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-uimaterial#immersiveoptions)中的[materialColor](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-uimaterial#immersiveoptions)参数，可为材质滤镜再混合一层纯色效果，用于色调表达或降低折射的可见程度。该颜色需要带有一定的透明度，传入纯不透明颜色（如Color.Red或'#FFFF0000'）会遮挡材质滤镜效果。
 
-  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/72/v3/UimDI9BATnSNOe0Yrk7xWA/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T082958Z&HW-CC-Expire=31536000000&HW-CC-Sign=1F6ADD3A97BEF426007DE7C78F4A2D4D7C9564B9BDB821F59BE03E78A8760583)
+  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/72/v3/UimDI9BATnSNOe0Yrk7xWA/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T100442Z&HW-CC-Expire=31536000000&HW-CC-Sign=350338A19CAD4882015095F95698F8C9C94E93866F483D72DF750FE8D0EF09E2)
 
 materialColor参数对所有档位的算力设备均生效。在高算力和中算力设备上，该参数为材质滤镜再混合一层纯色效果；在低算力设备上，该参数作为背景色[backgroundColor](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-background#backgroundcolor)属性值。
 
@@ -148,7 +148,7 @@ struct MaterialColorExample {
 }
 ```
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/46/v3/JhIHCqZrTFiktskN0Neknw/zh-cn_image_0000002801306844.jpg?HW-CC-KV=V1&HW-CC-Date=20261209T082958Z&HW-CC-Expire=31536000000&HW-CC-Sign=EA04F7A295165FA83B8AA5891A8B6442D75F2678D1976A0F36703A163D2EB326)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/46/v3/JhIHCqZrTFiktskN0Neknw/zh-cn_image_0000002801306844.jpg?HW-CC-KV=V1&HW-CC-Date=20261209T100442Z&HW-CC-Expire=31536000000&HW-CC-Sign=2BA3027C28F455341D8EAF74980B48FC658803FB01232B7CC8FD7AD9F4A13441)
 
 #### 设置沉浸式系统材质交互效果
 
@@ -206,7 +206,7 @@ struct MaterialInteractiveLightExample {
 }
 ```
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/22/v3/s0xji2eRRweLVRr1gqTbYw/zh-cn_image_0000002801146900.gif?HW-CC-KV=V1&HW-CC-Date=20261209T082958Z&HW-CC-Expire=31536000000&HW-CC-Sign=B98ABF7EB66D9E6D5CD95CAC6DC772C57856073FEC5343B44BE62D671094422D)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/22/v3/s0xji2eRRweLVRr1gqTbYw/zh-cn_image_0000002801146900.gif?HW-CC-KV=V1&HW-CC-Date=20261209T100442Z&HW-CC-Expire=31536000000&HW-CC-Sign=0CAC614DA0591EE841E24B79186F2B6B201DC141EFC9CB192F3D823BA3AEE983)
 
 #### 设置沉浸式系统材质阴影效果
 
@@ -262,4 +262,4 @@ struct CustomShadowExample {
 }
 ```
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/58/v3/f0xHIUnkQ2-DlJ1L48wYsQ/zh-cn_image_0000002829706755.jpg?HW-CC-KV=V1&HW-CC-Date=20261209T082958Z&HW-CC-Expire=31536000000&HW-CC-Sign=D65FF5BF7633C0C533C75D251A1B57060C7161081D36FD5C5D333738D2BF67F5)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/58/v3/f0xHIUnkQ2-DlJ1L48wYsQ/zh-cn_image_0000002829706755.jpg?HW-CC-KV=V1&HW-CC-Date=20261209T100442Z&HW-CC-Expire=31536000000&HW-CC-Sign=428CAC89DF616E31F89D3A3C11C182707452BA7241F921711C71A6F61BF01FFB)

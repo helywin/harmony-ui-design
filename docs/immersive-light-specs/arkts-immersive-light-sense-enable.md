@@ -6,7 +6,7 @@ category_path: ["HarmonyOS 7 技术规范", "沉浸光感与UI Design Kit"]
 source_url: "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-enable"
 source_format: "api-html-to-md"
 version: "V24"
-synced_at: "2026-12-09T08:29:23Z"
+synced_at: "2026-12-09T10:04:39Z"
 ---
 
 # 开启沉浸光感
@@ -15,7 +15,7 @@ synced_at: "2026-12-09T08:29:23Z"
 
 沉浸光感提供应用级开启、组件级开启和默认开启（针对特定组件生效）三种方式，可按需选择。沉浸光感开启后（包含默认开启及主动配置开启），需要大量GPU资源，具体的适配指导请参考[沉浸光感功耗优化](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-constraints)，其余开启后的常见问题请参考[沉浸光感常见问题](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-faq)。
 
-  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/4f/v3/VrYbPGsbTBS72DOfgHaLzw/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T082958Z&HW-CC-Expire=31536000000&HW-CC-Sign=52E18235D89E8C4CCA7A632B7A6C245603B289513FC3093C849FC344D4B97764)
+  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/4f/v3/VrYbPGsbTBS72DOfgHaLzw/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T100442Z&HW-CC-Expire=31536000000&HW-CC-Sign=4BECC2F9EEA2A0B99D2D5AA2284F16E65A2F548B21E6CA435E3D0136CDFEEF8A)
 
 - 开启沉浸光感，要确保应用的[targetSdkVersion](https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/app-compatibility-influence-factor)不低于26.0.0。如果应用需要开启沉浸光感，同时还需要兼容在低于26.0.0的老版本的运行，请参考[ArkTS API兼容性保护](https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/arkts-api-compatibility-warning-elim)。
 - 沉浸光感开启后：
@@ -58,7 +58,7 @@ synced_at: "2026-12-09T08:29:23Z"
 
 开发者可以通过[uiMaterial.getMaterialInfo()](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-uimaterial#uimaterialgetmaterialinfo)获取当前应用的沉浸式系统材质配置状态[MaterialState](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-uimaterial#materialstate)，MaterialState中的[DEFAULT](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-uimaterial#materialstate)、[ENABLE](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-uimaterial#materialstate)和[DISABLE](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-uimaterial#materialstate)，分别对应module.json5配置文件中default、enable和disable三个value值。
 
-  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/8f/v3/Dlmvp7vRQKqucS5UokzK7w/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T082958Z&HW-CC-Expire=31536000000&HW-CC-Sign=7E781559527C67EC1E28D4E4481E4C83A2CD7C28DA139C04AF962BEDB8BD7A15)
+  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/8f/v3/Dlmvp7vRQKqucS5UokzK7w/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T100442Z&HW-CC-Expire=31536000000&HW-CC-Sign=0E28FCA53447BCA3319287CA150F33C0BEF615A772E822867652268599745869)
 
 - 组件级开启的优先级高于应用级开启，开发者通过组件的沉浸式系统材质接口可以直接覆盖应用级开关开启的组件效果，反之则不会覆盖。
 
@@ -76,6 +76,6 @@ synced_at: "2026-12-09T08:29:23Z"
 
 此外，部分组件的沉浸式系统材质由多个独立接口控制。以Select为例，其下拉按钮的沉浸式系统材质通过[systemMaterial](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-image-effect#systemmaterial)设置，下拉菜单的沉浸式系统材质通过独立的[menuSystemMaterial](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-select#menusystemmaterial)接口设置，两者相互独立、可分别开启或关闭。
 
-  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/cb/v3/jMOP9ERnRWqLnTRghqtbZg/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T082958Z&HW-CC-Expire=31536000000&HW-CC-Sign=54D9C3532309767F13434DF1520ED931632700E3A967B99C2AD3F8FD9BD90EA3)
+  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/cb/v3/jMOP9ERnRWqLnTRghqtbZg/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T100442Z&HW-CC-Expire=31536000000&HW-CC-Sign=5111C82A303BB0107D34264C2B68584846A26CDB6577D3319B5B32B906726BB9)
 
 [uiMaterial.Material.empty](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-uimaterial#empty)与将systemMaterial属性设置为undefined含义不同：undefined表示恢复为组件默认的沉浸光感效果；uiMaterial.Material.empty是关闭沉浸光感效果。因此，要关闭一个默认开启沉浸光感的组件，应使用uiMaterial.Material.empty。

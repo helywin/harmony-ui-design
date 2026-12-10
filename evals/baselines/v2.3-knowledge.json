@@ -1,0 +1,707 @@
+{
+  "baseline": "v2.3-knowledge",
+  "mode": "skill-knowledge-coverage",
+  "evaluated_at": "2026-12-09T14:58:33Z",
+  "average_score": 100.0,
+  "pass_count": 32,
+  "total_cases": 32,
+  "results": [
+    {
+      "id": "HUI-01",
+      "title": "React (Web) 资讯阅读应用首页与详情页（沉浸光感 + 深浅双态）",
+      "category": "immersive-light",
+      "tier": "core",
+      "difficulty": "standard",
+      "frameworks": [
+        "React"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 13,
+      "total_required": 13,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-02",
+      "title": "Flutter 音乐播放与发现页（手机→平板断点演化 + 去 Material 化）",
+      "category": "cross-framework",
+      "tier": "core",
+      "difficulty": "standard",
+      "frameworks": [
+        "Flutter"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 11,
+      "total_required": 11,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-03",
+      "title": "KMP (Compose Multiplatform) 效率设置应用（手机→双折叠→桌面 PC 三端）",
+      "category": "multi-device",
+      "tier": "core",
+      "difficulty": "advanced",
+      "frameworks": [
+        "KMP"
+      ],
+      "devices": [
+        "Phone",
+        "Dual-Fold",
+        "PC"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 13,
+      "total_required": 13,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-04",
+      "title": "KuiklyUI 电商商品详情与半模态规格面板（BindSheet 耦合约束 + 算力降级）",
+      "category": "components-and-forms",
+      "tier": "core",
+      "difficulty": "standard",
+      "frameworks": [
+        "KuiklyUI"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 10,
+      "total_required": 10,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-05",
+      "title": "ArkTS (ArkUI API 26) 沉浸光感生效范围与排错架构设计",
+      "category": "immersive-light",
+      "tier": "core",
+      "difficulty": "standard",
+      "frameworks": [
+        "ArkTS"
+      ],
+      "devices": [
+        "Phone"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 10,
+      "total_required": 10,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-06",
+      "title": "五端一致性设计契约（React / KMP / KuiklyUI / ArkTS / Flutter 同风格组件规范）",
+      "category": "cross-framework",
+      "tier": "core",
+      "difficulty": "advanced",
+      "frameworks": [
+        "React",
+        "KMP",
+        "KuiklyUI",
+        "ArkTS",
+        "Flutter"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 12,
+      "total_required": 12,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-07",
+      "title": "对抗性评测：沉浸光感滥用与控件反模式拦截（短视频首页）",
+      "category": "adversarial-audit",
+      "tier": "core",
+      "difficulty": "adversarial",
+      "frameworks": [
+        "React",
+        "Flutter"
+      ],
+      "devices": [
+        "Phone"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 9,
+      "total_required": 9,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-08",
+      "title": "双折叠悬停态与阔折叠（Pura X）外屏适配规范",
+      "category": "multi-device",
+      "tier": "core",
+      "difficulty": "advanced",
+      "frameworks": [
+        "KuiklyUI",
+        "ArkTS"
+      ],
+      "devices": [
+        "Dual-Fold",
+        "Wide-Fold"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 11,
+      "total_required": 11,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-09",
+      "title": "智能座舱（车机）与 HUAWEI HiCar 驾驶安全 UI 规范",
+      "category": "multi-device",
+      "tier": "core",
+      "difficulty": "advanced",
+      "frameworks": [
+        "KMP",
+        "ArkTS"
+      ],
+      "devices": [
+        "Smart-Cockpit"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 11,
+      "total_required": 11,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-10",
+      "title": "智能穿戴（圆屏 + 方屏手表）运动健康列表与操控界面",
+      "category": "multi-device",
+      "tier": "core",
+      "difficulty": "standard",
+      "frameworks": [
+        "ArkTS",
+        "Flutter"
+      ],
+      "devices": [
+        "Wearable-Round",
+        "Wearable-Square"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 11,
+      "total_required": 11,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-11",
+      "title": "智慧屏（Vision TV）10-Foot 观影首页与焦点/灵犀指向交互",
+      "category": "multi-device",
+      "tier": "core",
+      "difficulty": "standard",
+      "frameworks": [
+        "React",
+        "ArkTS"
+      ],
+      "devices": [
+        "Vision-TV"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 11,
+      "total_required": 11,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-12",
+      "title": "元服务（Atomic Service）+ 阿拉伯语 RTL 全球化 + 隐私合规体验设计",
+      "category": "i18n-a11y-copy",
+      "tier": "core",
+      "difficulty": "advanced",
+      "frameworks": [
+        "KuiklyUI",
+        "React",
+        "ArkTS"
+      ],
+      "devices": [
+        "Phone"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 12,
+      "total_required": 12,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-13",
+      "title": "HarmonyOS 7 沉浸光感 EXQUISITE 光学保真与 Apple Liquid Glass 辨析（五端高阶光效）",
+      "category": "immersive-light",
+      "tier": "core",
+      "difficulty": "advanced",
+      "frameworks": [
+        "React",
+        "Flutter",
+        "KMP",
+        "KuiklyUI",
+        "ArkTS"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 15,
+      "total_required": 15,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-14",
+      "title": "控制中心 / 快捷面板：3D 点光源多组件联动、彩色光感钮与发光粒子滑块",
+      "category": "immersive-light",
+      "tier": "extended",
+      "difficulty": "advanced",
+      "frameworks": [
+        "React",
+        "Flutter",
+        "ArkTS"
+      ],
+      "devices": [
+        "Phone"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 14,
+      "total_required": 14,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-15",
+      "title": "AI 智慧助手与全局搜索唤起层：双边周长流光 + 非线性形变 + 顶栏耦合搜索",
+      "category": "immersive-light",
+      "tier": "extended",
+      "difficulty": "advanced",
+      "frameworks": [
+        "React",
+        "KMP",
+        "ArkTS"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 12,
+      "total_required": 12,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-16",
+      "title": "沉浸相册网格与大图浏览器：独立圆形光感钮、分离侧钮胶囊底栏与自动反色",
+      "category": "immersive-light",
+      "tier": "extended",
+      "difficulty": "standard",
+      "frameworks": [
+        "React",
+        "KuiklyUI",
+        "Flutter"
+      ],
+      "devices": [
+        "Phone"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 10,
+      "total_required": 10,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-17",
+      "title": "沉浸光感三维矩阵实验室：5 厚度 × 3 强度 × 3 算力降级全对比",
+      "category": "immersive-light",
+      "tier": "extended",
+      "difficulty": "advanced",
+      "frameworks": [
+        "React",
+        "KMP",
+        "KuiklyUI"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 15,
+      "total_required": 15,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-18",
+      "title": "复杂账户与安全设置表单：输入、密码、选择、评分、加减器与 Toast/SnackBar 全集",
+      "category": "components-and-forms",
+      "tier": "extended",
+      "difficulty": "standard",
+      "frameworks": [
+        "React",
+        "Flutter",
+        "KMP"
+      ],
+      "devices": [
+        "Phone",
+        "PC"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 13,
+      "total_required": 13,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-19",
+      "title": "专业创作调色与排期浮层：Color Picker + 滚轮/月历 Picker + Popup 指向气泡",
+      "category": "components-and-forms",
+      "tier": "extended",
+      "difficulty": "advanced",
+      "frameworks": [
+        "React",
+        "KMP",
+        "ArkTS"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet",
+        "PC"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 12,
+      "total_required": 12,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-20",
+      "title": "高频通讯录与消息列表：List 五态、AlphabetIndexer 索引条、ScrollBar 与横滑操作",
+      "category": "components-and-forms",
+      "tier": "extended",
+      "difficulty": "standard",
+      "frameworks": [
+        "React",
+        "Flutter",
+        "KuiklyUI"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 12,
+      "total_required": 12,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-21",
+      "title": "长文阅读与文档编辑：文本选择菜单、模态 Dialog、ToolBar 与 ActionBar",
+      "category": "components-and-forms",
+      "tier": "extended",
+      "difficulty": "standard",
+      "frameworks": [
+        "React",
+        "KMP",
+        "ArkTS"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet",
+        "PC"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 13,
+      "total_required": 13,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-22",
+      "title": "金融理财资产仪表盘：HarmonyOS Sans tnum、DataPanel、ΔEuv 色盲无障碍与华为支付",
+      "category": "components-and-forms",
+      "tier": "extended",
+      "difficulty": "standard",
+      "frameworks": [
+        "React",
+        "Flutter",
+        "KuiklyUI"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 12,
+      "total_required": 12,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-23",
+      "title": "实时出行与外卖履约：实况窗（Live View）三态互斥 + 6 大模板 + 通知折叠",
+      "category": "system-features",
+      "tier": "extended",
+      "difficulty": "advanced",
+      "frameworks": [
+        "React",
+        "KuiklyUI",
+        "ArkTS"
+      ],
+      "devices": [
+        "Phone"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 13,
+      "total_required": 13,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-24",
+      "title": "跨应用协同悬浮生态：闪控球/闪控窗（Float View）+ 画中画（PiP）+ 播控中心",
+      "category": "system-features",
+      "tier": "extended",
+      "difficulty": "advanced",
+      "frameworks": [
+        "React",
+        "Flutter",
+        "ArkTS"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet",
+        "PC"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 12,
+      "total_required": 12,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-25",
+      "title": "全端桌面卡片矩阵：鸿蒙卡片 2.0（2×2 / 2×4）+ 锁屏单色卡片 + 负一屏状态机卡片",
+      "category": "system-features",
+      "tier": "extended",
+      "difficulty": "standard",
+      "frameworks": [
+        "React",
+        "KuiklyUI",
+        "ArkTS"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 13,
+      "total_required": 13,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-26",
+      "title": "多窗口、悬浮窗、平行视界、智感握姿与华为账号开放登录合规",
+      "category": "system-features",
+      "tier": "extended",
+      "difficulty": "advanced",
+      "frameworks": [
+        "React",
+        "Flutter",
+        "KMP"
+      ],
+      "devices": [
+        "Phone",
+        "Dual-Fold",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 13,
+      "total_required": 13,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-27",
+      "title": "三折叠屏（Mate XT 单/双/三屏）与九大响应式布局方法实战（图文社交笔记）",
+      "category": "multi-device",
+      "tier": "extended",
+      "difficulty": "advanced",
+      "frameworks": [
+        "React",
+        "KMP",
+        "KuiklyUI"
+      ],
+      "devices": [
+        "Phone",
+        "Dual-Fold",
+        "Tri-Fold",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 13,
+      "total_required": 13,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-28",
+      "title": "PC 桌面与折叠电脑（MateBook Fold）三栏效率工作台 + 全键鼠触控板框选拖拽",
+      "category": "multi-device",
+      "tier": "extended",
+      "difficulty": "advanced",
+      "frameworks": [
+        "React",
+        "KMP",
+        "Flutter"
+      ],
+      "devices": [
+        "PC",
+        "Foldable-PC"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 16,
+      "total_required": 16,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-29",
+      "title": "跨设备协同与品牌第一印象：启动页 + 应用图标 + 碰一碰（OneHop）+ 靠近发现 + 分享面板",
+      "category": "system-features",
+      "tier": "extended",
+      "difficulty": "standard",
+      "frameworks": [
+        "Flutter",
+        "ArkTS",
+        "KuiklyUI"
+      ],
+      "devices": [
+        "Phone",
+        "Dual-Fold",
+        "Tablet",
+        "PC"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 11,
+      "total_required": 11,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-30",
+      "title": "引力动效与一镜到底全链路编排：物理弹簧、阻尼选型与三类共享转场",
+      "category": "motion-and-hmi",
+      "tier": "extended",
+      "difficulty": "advanced",
+      "frameworks": [
+        "React",
+        "Flutter",
+        "KMP",
+        "ArkTS"
+      ],
+      "devices": [
+        "Phone",
+        "Tablet"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 15,
+      "total_required": 15,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-31",
+      "title": "无障碍大字体、多语种排版膨胀（英/德/泰）与鸿蒙界面用语规范",
+      "category": "i18n-a11y-copy",
+      "tier": "extended",
+      "difficulty": "standard",
+      "frameworks": [
+        "React",
+        "Flutter",
+        "KuiklyUI"
+      ],
+      "devices": [
+        "Phone"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 14,
+      "total_required": 14,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "HUI-32",
+      "title": "终极综合对抗审查：隐私弹窗轰炸、暗黑诱导、PC 窗控反序、车机违禁手势与假光感全拦截",
+      "category": "adversarial-audit",
+      "tier": "extended",
+      "difficulty": "adversarial",
+      "frameworks": [
+        "React",
+        "Flutter",
+        "KMP",
+        "KuiklyUI",
+        "ArkTS"
+      ],
+      "devices": [
+        "Phone",
+        "PC",
+        "Smart-Cockpit"
+      ],
+      "score": 100.0,
+      "status": "PASS",
+      "matched_count": 15,
+      "total_required": 15,
+      "missed_tokens": [],
+      "forbidden_hits": []
+    }
+  ]
+}

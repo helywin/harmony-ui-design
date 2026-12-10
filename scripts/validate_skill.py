@@ -129,8 +129,8 @@ def check_docs_archive(rep: ValidationReport) -> None:
         rep.fail(f"docs/manifest.json reports missing docs: {counts}")
     if counts.get("design_guides", 0) < 168:
         rep.fail(f"Expected >=168 UX design guides, found {counts.get('design_guides')}")
-    if counts.get("immersive_light_specs", 0) < 15:
-        rep.fail(f"Expected >=15 Immersive Light/HDS specs, found {counts.get('immersive_light_specs')}")
+    if counts.get("immersive_light_specs", 0) < 29:
+        rep.fail(f"Expected >=29 Immersive Light/HDS/API specs, found {counts.get('immersive_light_specs')}")
 
     missing_files = []
     for rec in m.get("design_guides", []) + m.get("immersive_light_specs", []):
@@ -212,12 +212,61 @@ def check_tokens(rep: ValidationReport) -> None:
             set(im["compute_material_levels"].keys()) == {"EXQUISITE", "GENTLE", "SMOOTH"},
             "Immersive Light must define all 3 compute material levels",
         ),
+        (
+            im.get("official_shader_math", {}).get("official_immersive_shadow", {}).get("blur_radius_vp") == 26,
+            "Immersive Light must declare official Rosen shadow blur_radius_vp == 26",
+        ),
+        (
+            "apple_liquid_glass_differentiation" in im or "aesthetic_positioning_vs_apple_liquid_glass" in im,
+            "Immersive Light spec must explicitly differentiate HarmonyOS 7 from Apple Liquid Glass",
+        ),
+        (
+            "source_of_truth_priority" in im,
+            "Immersive Light spec must declare source_of_truth_priority",
+        ),
     ]
     failed = [msg for cond, msg in assert_checks if not cond]
+
+    # Check the displayed blur values and Web calibration in their own table columns.
+    im_md_path = SKILL_DIR / "references" / "immersive-light.md"
+    if im_md_path.exists():
+        im_md_lines = im_md_path.read_text(encoding="utf-8").splitlines()
+        for tier in ["ULTRA_THIN", "THIN", "REGULAR", "THICK", "ULTRA_THICK"]:
+            thickness = im["material_thickness_tiers"][tier]
+            row = next((ln for ln in im_md_lines if f"**`{tier}`**" in ln and ln.strip().startswith("|")), "")
+            cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
+            if len(cells) != 6:
+                failed.append(f"references/immersive-light.md missing a complete table row for {tier}")
+                continue
+
+            rosen = thickness["rosen_grounded_params"]
+            blur_values = " / ".join(
+                str(rosen[mode]["blur_vp"]["bg"]) for mode in ("strong_T3", "balanced_T4", "weak_T5")
+            )
+            native_edge = rosen["balanced_T4"]["blur_vp"]["edge"]
+            expected_rosen = (f"`{blur_values} vp`", f"均衡边缘 `{native_edge} vp`")
+            for value in expected_rosen:
+                if value not in cells[2]:
+                    failed.append(f"{tier} Rosen blur table drifted (expected {value})")
+
+            web = thickness["cross_engine_balanced_reference"]
+            expected_web = [
+                f"`blur {web['blur_radius_vp']}px`",
+                f"`saturate {web['backdrop_saturate']:g}`",
+                f"亮提 `{web['backdrop_brightness_light']:.2f}`",
+                f"`{web['luminous_veil_light'].replace(' ', '')}`",
+                f"`{web['luminous_veil_dark'].replace(' ', '')}`",
+            ]
+            if "edge_blur_radius_vp" in web:
+                expected_web.append(f"边缘缓冲 `{web['edge_blur_radius_vp']} px`")
+            for value in expected_web:
+                if value not in cells[5]:
+                    failed.append(f"{tier} Web material table drifted (expected {value})")
+
     if failed:
         rep.fail("Token assertions failed: " + "; ".join(failed))
     else:
-        rep.ok("All official HarmonyOS 7 Design Token & Immersive Light spec assertions passed")
+        rep.ok("Token assertions and displayed Rosen blur and Web calibration checks passed")
 
 
 def check_repo_purity(rep: ValidationReport) -> None:
@@ -256,16 +305,35 @@ def check_eval_suite(rep: ValidationReport) -> None:
         return
     data = json.loads(cpath.read_text(encoding="utf-8"))
     cases = data.get("cases", [])
-    covered_fw: set[str] = set()
+    fw_counts: dict[str, int] = {fw: 0 for fw in REQUIRED_FRAMEWORKS}
+    seen_ids: set[str] = set()
+    dup_ids: list[str] = []
+    missing_visual: list[str] = []
     for c in cases:
-        covered_fw.update(c.get("frameworks", []))
-    missing_fw = REQUIRED_FRAMEWORKS - covered_fw
-    if missing_fw:
+        cid = c.get("id", "")
+        if cid in seen_ids:
+            dup_ids.append(cid)
+        seen_ids.add(cid)
+        for fw in c.get("frameworks", []):
+            if fw in fw_counts:
+                fw_counts[fw] += 1
+        if not c.get("visual_checks"):
+            missing_visual.append(cid)
+    missing_fw = [fw for fw, cnt in fw_counts.items() if cnt == 0]
+    low_fw = {fw: cnt for fw, cnt in fw_counts.items() if cnt < 10}
+    if dup_ids:
+        rep.fail(f"Duplicate eval case IDs: {dup_ids}")
+    elif missing_fw:
         rep.fail(f"Eval cases missing required frameworks: {sorted(missing_fw)}")
-    elif len(cases) < 10:
-        rep.warn(f"Only {len(cases)} eval cases defined; recommend >=10")
+    elif len(cases) < 30:
+        rep.warn(f"Only {len(cases)} eval cases defined; recommend >=30")
+    elif low_fw:
+        rep.warn(f"Some frameworks have <10 bench cases: {low_fw}")
+    elif missing_visual:
+        rep.warn(f"Cases missing visual_checks: {missing_visual[:5]}")
     else:
-        rep.ok(f"Eval suite valid: {len(cases)} cases covering all 5 frameworks ({', '.join(sorted(covered_fw))})")
+        summary_fw = ", ".join(f"{fw}:{cnt}" for fw, cnt in sorted(fw_counts.items()))
+        rep.ok(f"Eval benchmark valid: {len(cases)} cases with visual_checks ({summary_fw})")
 
 
 def main() -> int:

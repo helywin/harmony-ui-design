@@ -6,7 +6,7 @@ category_path: ["HarmonyOS 7 技术规范", "沉浸光感与UI Design Kit"]
 source_url: "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-overview"
 source_format: "api-html-to-md"
 version: "V23"
-synced_at: "2026-12-09T08:29:23Z"
+synced_at: "2026-12-09T10:04:39Z"
 ---
 
 # 沉浸光感简介
@@ -17,7 +17,7 @@ synced_at: "2026-12-09T08:29:23Z"
 
 沉浸光感是ArkUI提供的一套从“视觉层”到“感知层”的体验，将光影材质与交互动效表现相结合，帮助应用建立清晰的视觉层次，并在不同设备上保持和谐一致的观感。例如：用户展开菜单时，伴随着形变弹出打破生硬的规整边界，边缘流光勾勒着面板轮廓，将菜单的弹出操作转化为富有沉浸感的体验。
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/73/v3/xcON3RXZRwuDSB3SqTWLJw/zh-cn_image_0000002829706753.gif?HW-CC-KV=V1&HW-CC-Date=20261209T082958Z&HW-CC-Expire=31536000000&HW-CC-Sign=C5D474F0E37480DA35BBD8FF8740A18FC60170950CF7891A03E93916C550A713)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/73/v3/xcON3RXZRwuDSB3SqTWLJw/zh-cn_image_0000002829706753.gif?HW-CC-KV=V1&HW-CC-Date=20261209T100442Z&HW-CC-Expire=31536000000&HW-CC-Sign=520AB8A970E198C9A283C21028EFCD5391E518B11240B8187095C20770606873)
 
 沉浸光感包含[沉浸式系统材质](#沉浸式系统材质)与[沉浸式空间动效](#沉浸式空间动效)两部分能力，前者为组件赋予轻盈通透的质感、在内容之上建立清晰的视觉层次，后者为弹窗和菜单的弹出过程增添灵动自然的动态表现。
 

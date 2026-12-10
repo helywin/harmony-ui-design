@@ -1,13 +1,13 @@
 {
-  "synced_at": "2026-12-09T08:29:23Z",
+  "synced_at": "2026-12-09T10:04:39Z",
   "portal_url": "https://developer.huawei.com/consumer/cn/design",
   "ux_design_root": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-concepts-0000001795698445",
   "counts": {
     "design_guides": 168,
-    "immersive_light_specs": 16,
-    "total": 184,
+    "immersive_light_specs": 29,
+    "total": 197,
     "official_md": 167,
-    "api_html_to_md": 17,
+    "api_html_to_md": 30,
     "missing": 0
   },
   "design_guides": [
@@ -2839,7 +2839,7 @@
       "version": "V23",
       "chars": 7240,
       "images": 1,
-      "sha256": "b36318c4446f87cd"
+      "sha256": "4a8c4da9d7a8f868"
     },
     {
       "title": "沉浸光感开发指导",
@@ -2871,7 +2871,7 @@
       "version": "V24",
       "chars": 8598,
       "images": 3,
-      "sha256": "f2a366f03823a49a"
+      "sha256": "58a367c01aa8e3ca"
     },
     {
       "title": "组件适配沉浸光感",
@@ -2903,7 +2903,7 @@
       "version": "V23",
       "chars": 10125,
       "images": 5,
-      "sha256": "3f71e8bcd89682eb"
+      "sha256": "6f55235485250fb6"
     },
     {
       "title": "沉浸光感功耗优化",
@@ -2919,7 +2919,7 @@
       "version": "V23",
       "chars": 7985,
       "images": 1,
-      "sha256": "999d8ee9542ab999"
+      "sha256": "6f522b8f903192d8"
     },
     {
       "title": "沉浸光感常见问题",
@@ -2935,7 +2935,7 @@
       "version": "V39",
       "chars": 25455,
       "images": 8,
-      "sha256": "dd5c20f38f419948"
+      "sha256": "25fcf295f937441d"
     },
     {
       "title": "沉浸光感典型场景",
@@ -2951,7 +2951,7 @@
       "version": "V23",
       "chars": 10814,
       "images": 2,
-      "sha256": "5cbea87607f68c1b"
+      "sha256": "c128ce3b5472003c"
     },
     {
       "title": "UI Design Kit（UI设计套件）",
@@ -2983,7 +2983,7 @@
       "version": "V256",
       "chars": 10227,
       "images": 15,
-      "sha256": "99f7e51da08aba22"
+      "sha256": "701aeca290458a5b"
     },
     {
       "title": "沉浸光感",
@@ -2999,7 +2999,135 @@
       "version": "V62",
       "chars": 11855,
       "images": 1,
-      "sha256": "038a206ab611baaf"
+      "sha256": "41a71a1650ff36b0"
+    },
+    {
+      "title": "视效",
+      "object_id": "ui-design-visual-effect",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-design-visual-effect.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-visual-effect",
+      "source_format": "api-html-to-md",
+      "version": "V230",
+      "chars": 624,
+      "images": 0,
+      "sha256": "4bc705efab16e3ab"
+    },
+    {
+      "title": "点光源效果",
+      "object_id": "ui-design-visual-effect-point-light",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-design-visual-effect-point-light.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-visual-effect-point-light",
+      "source_format": "api-html-to-md",
+      "version": "V230",
+      "chars": 5203,
+      "images": 1,
+      "sha256": "b24bcd5c7e7014f5"
+    },
+    {
+      "title": "按压阴影",
+      "object_id": "ui-design-visual-effect-background-color",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-design-visual-effect-background-color.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-visual-effect-background-color",
+      "source_format": "api-html-to-md",
+      "version": "V230",
+      "chars": 2257,
+      "images": 1,
+      "sha256": "01cabf9e83d1b48e"
+    },
+    {
+      "title": "双边边缘流光",
+      "object_id": "ui-design-visual-effect-double-edge-streamer",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-design-visual-effect-double-edge-streamer.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-visual-effect-double-edge-streamer",
+      "source_format": "api-html-to-md",
+      "version": "V230",
+      "chars": 1775,
+      "images": 1,
+      "sha256": "04c30bad29fd5756"
+    },
+    {
+      "title": "背景流光",
+      "object_id": "ui-design-visual-effect-background-streamer",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-design-visual-effect-background-streamer.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-visual-effect-background-streamer",
+      "source_format": "api-html-to-md",
+      "version": "V230",
+      "chars": 1218,
+      "images": 1,
+      "sha256": "8232b4c1668f0cfd"
+    },
+    {
+      "title": "自带背景的双边流光",
+      "object_id": "ui-design-visual-effect-background-streamer-with-mask",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-design-visual-effect-background-streamer-with-mask.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-visual-effect-background-streamer-with-mask",
+      "source_format": "api-html-to-md",
+      "version": "V46",
+      "chars": 1604,
+      "images": 1,
+      "sha256": "0f08f4bcd3842077"
+    },
+    {
+      "title": "动态模糊",
+      "object_id": "arkts-blur-effect",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/arkts-blur-effect.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-blur-effect",
+      "source_format": "api-html-to-md",
+      "version": "V257",
+      "chars": 21929,
+      "images": 6,
+      "sha256": "34a39786caefef66"
+    },
+    {
+      "title": "对比动态模糊与静态模糊",
+      "object_id": "ui-dynamic-vs-static-blur-examples",
+      "catalog": "harmonyos-guides",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与UI Design Kit"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-dynamic-vs-static-blur-examples.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-dynamic-vs-static-blur-examples",
+      "source_format": "api-html-to-md",
+      "version": "V33",
+      "chars": 10470,
+      "images": 5,
+      "sha256": "08a9391fb90096df"
     },
     {
       "title": "应用加载自定义Symbol",
@@ -3015,7 +3143,7 @@
       "version": "V62",
       "chars": 2331,
       "images": 3,
-      "sha256": "585a969633017165"
+      "sha256": "19e925532a695bf0"
     },
     {
       "title": "UI Design Kit常见问题",
@@ -3063,7 +3191,87 @@
       "version": "V257",
       "chars": 22786,
       "images": 15,
-      "sha256": "1424ee6714b2a1ce"
+      "sha256": "2e77480493d5f470"
+    },
+    {
+      "title": "@ohos.arkui.uiMaterial (系统材质)",
+      "object_id": "arkts-apis-uimaterial",
+      "catalog": "harmonyos-references",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与HDS视效API参考"
+      ],
+      "relative_path": "docs/immersive-light-specs/arkts-apis-uimaterial.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-uimaterial",
+      "source_format": "api-html-to-md",
+      "version": "V43",
+      "chars": 41012,
+      "images": 28,
+      "sha256": "81554c9117e62fe6"
+    },
+    {
+      "title": "hdsMaterial (hds沉浸光感材质)",
+      "object_id": "ui-design-hdsmaterial",
+      "catalog": "harmonyos-references",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与HDS视效API参考"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-design-hdsmaterial.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ui-design-hdsmaterial",
+      "source_format": "api-html-to-md",
+      "version": "V62",
+      "chars": 2345,
+      "images": 1,
+      "sha256": "84d823d19b05a346"
+    },
+    {
+      "title": "hdsEffect (hds高级视效)",
+      "object_id": "ui-design-hdseffect",
+      "catalog": "harmonyos-references",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与HDS视效API参考"
+      ],
+      "relative_path": "docs/immersive-light-specs/ui-design-hdseffect.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ui-design-hdseffect",
+      "source_format": "api-html-to-md",
+      "version": "V231",
+      "chars": 17414,
+      "images": 4,
+      "sha256": "27d47faf1d457695"
+    },
+    {
+      "title": "视效设置",
+      "object_id": "ts-universal-attributes-filter-effect",
+      "catalog": "harmonyos-references",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与HDS视效API参考"
+      ],
+      "relative_path": "docs/immersive-light-specs/ts-universal-attributes-filter-effect.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-filter-effect",
+      "source_format": "api-html-to-md",
+      "version": "V256",
+      "chars": 7962,
+      "images": 7,
+      "sha256": "375dfa5f49d834fc"
+    },
+    {
+      "title": "@ohos.graphics.uiEffect (效果级联)",
+      "object_id": "js-apis-uieffect",
+      "catalog": "harmonyos-references",
+      "category_path": [
+        "HarmonyOS 7 技术规范",
+        "沉浸光感与HDS视效API参考"
+      ],
+      "relative_path": "docs/immersive-light-specs/js-apis-uieffect.md",
+      "source_url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-uieffect",
+      "source_format": "api-html-to-md",
+      "version": "V254",
+      "chars": 4189,
+      "images": 3,
+      "sha256": "6c395b47c804a4b8"
     }
   ]
 }

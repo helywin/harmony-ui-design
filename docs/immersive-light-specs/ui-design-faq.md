@@ -6,7 +6,7 @@ category_path: ["HarmonyOS 7 技术规范", "沉浸光感与UI Design Kit"]
 source_url: "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-faq"
 source_format: "api-html-to-md"
 version: "V256"
-synced_at: "2026-12-09T08:29:23Z"
+synced_at: "2026-12-09T10:04:39Z"
 ---
 
 # UI Design Kit常见问题

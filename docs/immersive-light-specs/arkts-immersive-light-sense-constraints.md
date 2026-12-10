@@ -6,7 +6,7 @@ category_path: ["HarmonyOS 7 技术规范", "沉浸光感与UI Design Kit"]
 source_url: "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-constraints"
 source_format: "api-html-to-md"
 version: "V23"
-synced_at: "2026-12-09T08:29:23Z"
+synced_at: "2026-12-09T10:04:39Z"
 ---
 
 # 沉浸光感功耗优化
@@ -21,7 +21,7 @@ synced_at: "2026-12-09T08:29:23Z"
 
 沉浸式系统材质影响的区域越大，需要处理的像素越多，功耗越高。应避免在单个超大尺寸区域上使用沉浸式系统材质，也应避免在大量小区域上重复使用沉浸式系统材质；推荐在Navigation顶部标题栏和底部Tabs区域中少量使用，优先将沉浸式系统材质限定在需要凸显的局部区域中。
 
-  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/d7/v3/wJi0W5BdQrqirUdjSg_cdg/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T082959Z&HW-CC-Expire=31536000000&HW-CC-Sign=1F22F15A35B3F50FAABCEB10EF632B7226E864EB15FF0DD9283837A798F9E8AD)
+  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/d7/v3/wJi0W5BdQrqirUdjSg_cdg/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T100443Z&HW-CC-Expire=31536000000&HW-CC-Sign=450551E2F32CBF26A491463E0C16570607C4ED3095E7FB43D81BB611C1532A4D)
 
 沉浸光感开启后，
 

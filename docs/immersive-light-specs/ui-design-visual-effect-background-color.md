@@ -1,0 +1,81 @@
+---
+title: "按压阴影"
+object_id: "ui-design-visual-effect-background-color"
+catalog: "harmonyos-guides"
+category_path: ["HarmonyOS 7 技术规范", "沉浸光感与UI Design Kit"]
+source_url: "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-visual-effect-background-color"
+source_format: "api-html-to-md"
+version: "V230"
+synced_at: "2026-12-09T10:04:39Z"
+---
+
+# 按压阴影
+
+# 按压阴影
+
+#### 场景介绍
+
+从6.0.0(20)版本开始，新增支持[按压阴影](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ui-design-hdseffect#pressshadow)。
+
+通过按压阴影接口可以设置组件的背景色变化效果，一般常用于组件按压交互时的背景色变化场景。
+
+#### 开发步骤
+
+1.
+
+导入模块。
+
+```
+import { hdsEffect } from '@kit.UIDesignKit';
+```
+
+2.
+
+创建按压阴影效果。
+
+```
+@Entry
+@Component
+struct PressShadowExample {
+  @State buttonBlendState: hdsEffect.PressShadowType = hdsEffect.PressShadowType.NONE;
+  @State buttonGradientState: hdsEffect.PressShadowType = hdsEffect.PressShadowType.NONE;
+
+  build() {
+    NavDestination() {
+      Column({ space: 50 }) {
+        Button('BLEND_WHITE', { buttonStyle: ButtonStyleMode.EMPHASIZED, role: ButtonRole.ERROR, stateEffect: false })
+          .visualEffect(new hdsEffect.HdsEffectBuilder()
+            .pressShadow(this.buttonBlendState)
+            .buildEffect())
+          .onTouch((event: TouchEvent) => {
+            if (event.type === TouchType.Down) {
+              this.buttonBlendState = hdsEffect.PressShadowType.BLEND_WHITE;
+            } else if (event.type === TouchType.Up || event.type === TouchType.Cancel) {
+              this.buttonBlendState = hdsEffect.PressShadowType.NONE;
+            }
+          })
+
+        Button('GRADIENT', { buttonStyle: ButtonStyleMode.NORMAL, stateEffect: false })
+          .visualEffect(new hdsEffect.HdsEffectBuilder()
+            .pressShadow(this.buttonGradientState)
+            .buildEffect())
+          .onTouch((event: TouchEvent) => {
+            if (event.type === TouchType.Down) {
+              this.buttonGradientState = hdsEffect.PressShadowType.BLEND_GRADIENT;
+            } else if (event.type === TouchType.Up || event.type === TouchType.Cancel) {
+              this.buttonGradientState = hdsEffect.PressShadowType.NONE;
+            }
+          })
+      }
+      .height('70%')
+      .justifyContent(FlexAlign.Center)
+    }
+    .width('100%')
+    .height('100%')
+    .title('Button example')
+    .backgroundColor('#040404')
+  }
+}
+```
+
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/d5/v3/V5x_5-ARTgyzI6n4qApCKg/zh-cn_image_0000002829747233.gif?HW-CC-KV=V1&HW-CC-Date=20261209T100446Z&HW-CC-Expire=31536000000&HW-CC-Sign=07A55D18C88BE446909CE8A43F4B7950050E59EC2DAB855820841CDCE1D1CFBC)

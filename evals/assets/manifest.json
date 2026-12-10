@@ -1,0 +1,69 @@
+{
+  "source": "HarmonyUI React Benchmark v2.9.0",
+  "license_url": "https://unsplash.com/license",
+  "images": [
+    {
+      "path": "images/aurora.jpg",
+      "width": 1800,
+      "height": 1201,
+      "bytes": 177872,
+      "sha256": "e89dfa68c7b72c10b2f210ea417b61a285e4324a6a94219d2c8059cacdb085ff"
+    },
+    {
+      "path": "images/coast.jpg",
+      "width": 1200,
+      "height": 1800,
+      "bytes": 777461,
+      "sha256": "4b55cc5bb817bd92365e9c392b4b47205b4d67f07847df1750634f6f8ee3a9a2"
+    },
+    {
+      "path": "images/cover.jpg",
+      "width": 800,
+      "height": 800,
+      "bytes": 309104,
+      "sha256": "4b0e3319a7006bfe546d54614920798f339a44ba847c8cfe4226624bf9d6bf80"
+    },
+    {
+      "path": "images/daylight.jpg",
+      "width": 1400,
+      "height": 900,
+      "bytes": 248798,
+      "sha256": "f02ebd9df12d3d672a81df17d9929c0c40bf2fc36653f1f0875f1ea2319cc929"
+    },
+    {
+      "path": "images/dune.jpg",
+      "width": 1201,
+      "height": 1800,
+      "bytes": 287141,
+      "sha256": "69a72bd806219166ecd4e64463382bb7bcbc80d5916d4428552e59b7cadf68c0"
+    },
+    {
+      "path": "images/mixed.jpg",
+      "width": 1400,
+      "height": 900,
+      "bytes": 261622,
+      "sha256": "d4b4979f00d411b1967304534bade56f74c3b77399f09e37817e4fbece0a170f"
+    },
+    {
+      "path": "images/night.jpg",
+      "width": 1400,
+      "height": 900,
+      "bytes": 130873,
+      "sha256": "edcb98d454c4eb0224f0866dd674c52902aeb864d650de4939b704deeecf6ae5"
+    },
+    {
+      "path": "images/snow.jpg",
+      "width": 1800,
+      "height": 1200,
+      "bytes": 445744,
+      "sha256": "bfd86f40d72a60d7e99fc1d2571b11b636cd4581484c91f6bd0c61cdf3a8e2c7"
+    },
+    {
+      "path": "images/widget-art.jpg",
+      "width": 220,
+      "height": 220,
+      "bytes": 11154,
+      "sha256": "8100433aa1a9061459f3cb23ff21697b90431ac77e144d2464c527a7efd5e35f"
+    }
+  ]
+}

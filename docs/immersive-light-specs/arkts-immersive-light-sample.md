@@ -6,7 +6,7 @@ category_path: ["HarmonyOS 7 技术规范", "沉浸光感与UI Design Kit"]
 source_url: "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sample"
 source_format: "api-html-to-md"
 version: "V23"
-synced_at: "2026-12-09T08:30:54Z"
+synced_at: "2026-12-09T10:04:39Z"
 ---
 
 # 沉浸光感典型场景
@@ -182,7 +182,7 @@ struct ExploreHomePage {
 }
 ```
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/d9/v3/ZoKhj6XlS6uueGGLYOY_pQ/zh-cn_image_0000002801306848.gif?HW-CC-KV=V1&HW-CC-Date=20261209T083055Z&HW-CC-Expire=31536000000&HW-CC-Sign=0C45D16ACCDEB1ED6820762CF193E53566A8D8B2813AECCAD7EEDB829CE81872)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/d9/v3/ZoKhj6XlS6uueGGLYOY_pQ/zh-cn_image_0000002801306848.gif?HW-CC-KV=V1&HW-CC-Date=20261209T100444Z&HW-CC-Expire=31536000000&HW-CC-Sign=842040B754221AC586BF3D59DF26EBC223C603E90FDC177AF6A2BC4EB5F748C0)
 
 #### 内容区标题栏开启沉浸光感
 
@@ -356,4 +356,4 @@ struct GamePage {
 }
 ```
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/0b/v3/htwDOK5DRQCW3Kd2x_1QPw/zh-cn_image_0000002801146904.gif?HW-CC-KV=V1&HW-CC-Date=20261209T083055Z&HW-CC-Expire=31536000000&HW-CC-Sign=DEB22E45F4158A71F4F9E6694840E2973122FD7FB3FAAE14B9C8E952510DD926)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/0b/v3/htwDOK5DRQCW3Kd2x_1QPw/zh-cn_image_0000002801146904.gif?HW-CC-KV=V1&HW-CC-Date=20261209T100444Z&HW-CC-Expire=31536000000&HW-CC-Sign=E793224CAB9F7BA4387BF490812422E3F0F38CC17C3ECE920FBF7C0EA8AB7009)

@@ -1,8 +1,8 @@
 # HarmonyOS 官方设计文档本地归档索引
 
-> 同步时间：`2026-12-09T08:30:54Z`  
+> 同步时间：`2026-12-09T10:04:39Z`  
 > 文档来源：[华为开发者联盟 · HarmonyOS 设计](https://developer.huawei.com/consumer/cn/design) · [设计指南 (doccenter-ux-design)](https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-concepts-0000001795698445)  
-> 归档总量：**168 篇官方 UX 设计指南** + **16 篇 HarmonyOS 7 沉浸光感 / UI Design Kit / Symbol 技术规范** = **184 篇**。
+> 归档总量：**168 篇官方 UX 设计指南** + **29 篇 HarmonyOS 7 沉浸光感 / UI Design Kit / Symbol 技术规范** = **197 篇**。
 
 ---
 
@@ -205,21 +205,34 @@
 
 ---
 
-## 二、HarmonyOS 7 沉浸光感与 UI Design Kit 技术规范（harmonyos-guides）
+## 二、HarmonyOS 7 沉浸光感、HDS 视效与系统材质技术规范（29 篇，`harmonyos-guides` + `harmonyos-references`）
 
-- [沉浸光感](./immersive-light-specs/arkts-immersive-light-sense.md) · `arkts-immersive-light-sense` (596 字, 0 图, api-html-to-md)
-- [沉浸光感简介](./immersive-light-specs/arkts-immersive-light-sense-overview.md) · `arkts-immersive-light-sense-overview` (7240 字, 1 图, api-html-to-md)
-- [沉浸光感开发指导](./immersive-light-specs/arkts-immersive-light-sense-development.md) · `arkts-immersive-light-sense-development` (395 字, 0 图, api-html-to-md)
-- [开启沉浸光感](./immersive-light-specs/arkts-immersive-light-sense-enable.md) · `arkts-immersive-light-sense-enable` (8598 字, 3 图, api-html-to-md)
-- [组件适配沉浸光感](./immersive-light-specs/arkts-immersive-light-sense-component-adaptation.md) · `arkts-immersive-light-sense-component-adaptation` (17521 字, 0 图, api-html-to-md)
-- [沉浸式系统材质视效](./immersive-light-specs/arkts-immersive-light-sense-common-capability.md) · `arkts-immersive-light-sense-common-capability` (10125 字, 5 图, api-html-to-md)
-- [沉浸光感功耗优化](./immersive-light-specs/arkts-immersive-light-sense-constraints.md) · `arkts-immersive-light-sense-constraints` (7985 字, 1 图, api-html-to-md)
-- [沉浸光感常见问题](./immersive-light-specs/arkts-immersive-light-sense-faq.md) · `arkts-immersive-light-sense-faq` (25455 字, 8 图, api-html-to-md)
-- [沉浸光感典型场景](./immersive-light-specs/arkts-immersive-light-sample.md) · `arkts-immersive-light-sample` (10814 字, 2 图, api-html-to-md)
-- [UI Design Kit（UI设计套件）](./immersive-light-specs/ui-design-kit-guide.md) · `ui-design-kit-guide` (1712 字, 0 图, api-html-to-md)
-- [UI Design Kit简介](./immersive-light-specs/ui-design-introduction.md) · `ui-design-introduction` (10227 字, 15 图, api-html-to-md)
-- [沉浸光感](./immersive-light-specs/ui-design-hds-component-material.md) · `ui-design-hds-component-material` (11855 字, 1 图, api-html-to-md)
-- [应用加载自定义Symbol](./immersive-light-specs/ui-design-custom-symbol-res-register.md) · `ui-design-custom-symbol-res-register` (2331 字, 3 图, api-html-to-md)
-- [UI Design Kit常见问题](./immersive-light-specs/ui-design-faq.md) · `ui-design-faq` (271 字, 0 图, api-html-to-md)
-- [UI Design Kit术语](./immersive-light-specs/ui-design-glossary.md) · `ui-design-glossary` (272 字, 0 图, api-html-to-md)
-- [图标小符号 (SymbolGlyph/SymbolSpan)](./immersive-light-specs/arkts-common-components-symbol.md) · `arkts-common-components-symbol` (22786 字, 15 图, api-html-to-md)
+- [沉浸光感](./immersive-light-specs/arkts-immersive-light-sense.md) · `harmonyos-guides/arkts-immersive-light-sense` (596 字, 0 图, api-html-to-md)
+- [沉浸光感简介](./immersive-light-specs/arkts-immersive-light-sense-overview.md) · `harmonyos-guides/arkts-immersive-light-sense-overview` (7240 字, 1 图, api-html-to-md)
+- [沉浸光感开发指导](./immersive-light-specs/arkts-immersive-light-sense-development.md) · `harmonyos-guides/arkts-immersive-light-sense-development` (395 字, 0 图, api-html-to-md)
+- [开启沉浸光感](./immersive-light-specs/arkts-immersive-light-sense-enable.md) · `harmonyos-guides/arkts-immersive-light-sense-enable` (8598 字, 3 图, api-html-to-md)
+- [组件适配沉浸光感](./immersive-light-specs/arkts-immersive-light-sense-component-adaptation.md) · `harmonyos-guides/arkts-immersive-light-sense-component-adaptation` (17521 字, 0 图, api-html-to-md)
+- [沉浸式系统材质视效](./immersive-light-specs/arkts-immersive-light-sense-common-capability.md) · `harmonyos-guides/arkts-immersive-light-sense-common-capability` (10125 字, 5 图, api-html-to-md)
+- [沉浸光感功耗优化](./immersive-light-specs/arkts-immersive-light-sense-constraints.md) · `harmonyos-guides/arkts-immersive-light-sense-constraints` (7985 字, 1 图, api-html-to-md)
+- [沉浸光感常见问题](./immersive-light-specs/arkts-immersive-light-sense-faq.md) · `harmonyos-guides/arkts-immersive-light-sense-faq` (25455 字, 8 图, api-html-to-md)
+- [沉浸光感典型场景](./immersive-light-specs/arkts-immersive-light-sample.md) · `harmonyos-guides/arkts-immersive-light-sample` (10814 字, 2 图, api-html-to-md)
+- [UI Design Kit（UI设计套件）](./immersive-light-specs/ui-design-kit-guide.md) · `harmonyos-guides/ui-design-kit-guide` (1712 字, 0 图, api-html-to-md)
+- [UI Design Kit简介](./immersive-light-specs/ui-design-introduction.md) · `harmonyos-guides/ui-design-introduction` (10227 字, 15 图, api-html-to-md)
+- [沉浸光感](./immersive-light-specs/ui-design-hds-component-material.md) · `harmonyos-guides/ui-design-hds-component-material` (11855 字, 1 图, api-html-to-md)
+- [视效](./immersive-light-specs/ui-design-visual-effect.md) · `harmonyos-guides/ui-design-visual-effect` (624 字, 0 图, api-html-to-md)
+- [点光源效果](./immersive-light-specs/ui-design-visual-effect-point-light.md) · `harmonyos-guides/ui-design-visual-effect-point-light` (5203 字, 1 图, api-html-to-md)
+- [按压阴影](./immersive-light-specs/ui-design-visual-effect-background-color.md) · `harmonyos-guides/ui-design-visual-effect-background-color` (2257 字, 1 图, api-html-to-md)
+- [双边边缘流光](./immersive-light-specs/ui-design-visual-effect-double-edge-streamer.md) · `harmonyos-guides/ui-design-visual-effect-double-edge-streamer` (1775 字, 1 图, api-html-to-md)
+- [背景流光](./immersive-light-specs/ui-design-visual-effect-background-streamer.md) · `harmonyos-guides/ui-design-visual-effect-background-streamer` (1218 字, 1 图, api-html-to-md)
+- [自带背景的双边流光](./immersive-light-specs/ui-design-visual-effect-background-streamer-with-mask.md) · `harmonyos-guides/ui-design-visual-effect-background-streamer-with-mask` (1604 字, 1 图, api-html-to-md)
+- [动态模糊](./immersive-light-specs/arkts-blur-effect.md) · `harmonyos-guides/arkts-blur-effect` (21929 字, 6 图, api-html-to-md)
+- [对比动态模糊与静态模糊](./immersive-light-specs/ui-dynamic-vs-static-blur-examples.md) · `harmonyos-guides/ui-dynamic-vs-static-blur-examples` (10470 字, 5 图, api-html-to-md)
+- [应用加载自定义Symbol](./immersive-light-specs/ui-design-custom-symbol-res-register.md) · `harmonyos-guides/ui-design-custom-symbol-res-register` (2331 字, 3 图, api-html-to-md)
+- [UI Design Kit常见问题](./immersive-light-specs/ui-design-faq.md) · `harmonyos-guides/ui-design-faq` (271 字, 0 图, api-html-to-md)
+- [UI Design Kit术语](./immersive-light-specs/ui-design-glossary.md) · `harmonyos-guides/ui-design-glossary` (272 字, 0 图, api-html-to-md)
+- [图标小符号 (SymbolGlyph/SymbolSpan)](./immersive-light-specs/arkts-common-components-symbol.md) · `harmonyos-guides/arkts-common-components-symbol` (22786 字, 15 图, api-html-to-md)
+- [@ohos.arkui.uiMaterial (系统材质)](./immersive-light-specs/arkts-apis-uimaterial.md) · `harmonyos-references/arkts-apis-uimaterial` (41012 字, 28 图, api-html-to-md)
+- [hdsMaterial (hds沉浸光感材质)](./immersive-light-specs/ui-design-hdsmaterial.md) · `harmonyos-references/ui-design-hdsmaterial` (2345 字, 1 图, api-html-to-md)
+- [hdsEffect (hds高级视效)](./immersive-light-specs/ui-design-hdseffect.md) · `harmonyos-references/ui-design-hdseffect` (17414 字, 4 图, api-html-to-md)
+- [视效设置](./immersive-light-specs/ts-universal-attributes-filter-effect.md) · `harmonyos-references/ts-universal-attributes-filter-effect` (7962 字, 7 图, api-html-to-md)
+- [@ohos.graphics.uiEffect (效果级联)](./immersive-light-specs/js-apis-uieffect.md) · `harmonyos-references/js-apis-uieffect` (4189 字, 3 图, api-html-to-md)

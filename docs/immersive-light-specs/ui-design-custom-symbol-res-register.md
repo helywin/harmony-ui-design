@@ -6,7 +6,7 @@ category_path: ["HarmonyOS 7 技术规范", "沉浸光感与UI Design Kit"]
 source_url: "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ui-design-custom-symbol-res-register"
 source_format: "api-html-to-md"
 version: "V62"
-synced_at: "2026-12-09T08:29:23Z"
+synced_at: "2026-12-09T10:04:39Z"
 ---
 
 # 应用加载自定义Symbol
@@ -29,13 +29,13 @@ synced_at: "2026-12-09T08:29:23Z"
 
 将Symbol图标资源（TTF文件，设计规范参见[图标设计文档](https://developer.huawei.com/consumer/cn/doc/design-guides/system-icons-0000001929854962#section26702397263)）与动效参数资源（JSON文件）放入entry/src/main/resources/rawfile目录下，可在此目录下新建子目录。
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/2d/v3/BDJwYmNWTX-RFEcNCJoZ5Q/zh-cn_image_0000002829747231.png?HW-CC-KV=V1&HW-CC-Date=20261209T083001Z&HW-CC-Expire=31536000000&HW-CC-Sign=44BF30B40851591985202FB364E1372EFDDE6E5ACE5428ED533323783986EFDE)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/2d/v3/BDJwYmNWTX-RFEcNCJoZ5Q/zh-cn_image_0000002829747231.png?HW-CC-KV=V1&HW-CC-Date=20261209T100448Z&HW-CC-Expire=31536000000&HW-CC-Sign=09641F69F2233B63EFFE99BBC2528E6A7143CDC366033A3E05DBB5AFEA188597)
 
 2.
 
 多语言场景，在entry/src/main/resources目录中对应语言目录下的string.json文件中配置对应的Symbol图标Unicode值。
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/52/v3/N6a2X8LZSGKm3D_bQxBKfw/zh-cn_image_0000002801307382.png?HW-CC-KV=V1&HW-CC-Date=20261209T083001Z&HW-CC-Expire=31536000000&HW-CC-Sign=E6CE8A409022E69D4DBF6C1715270487E01B104B6B890B4C4140D7B04D0C8A93)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/52/v3/N6a2X8LZSGKm3D_bQxBKfw/zh-cn_image_0000002801307382.png?HW-CC-KV=V1&HW-CC-Date=20261209T100448Z&HW-CC-Expire=31536000000&HW-CC-Sign=98E880037DE373750B79BEB4FABA50097DC217371EE8C665DF06ED3688EA825A)
 
 ```
 {
@@ -84,4 +84,4 @@ struct Index {
 }
 ```
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/52/v3/-M7W5MMXS9qqcnVuX3dy2A/zh-cn_image_0000002801147434.png?HW-CC-KV=V1&HW-CC-Date=20261209T083001Z&HW-CC-Expire=31536000000&HW-CC-Sign=166C7CFC0DC0111271F2CB1EA406FA971D337D7614695BDD5C9AD94AB45299BB)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/52/v3/-M7W5MMXS9qqcnVuX3dy2A/zh-cn_image_0000002801147434.png?HW-CC-KV=V1&HW-CC-Date=20261209T100448Z&HW-CC-Expire=31536000000&HW-CC-Sign=8D8D589C2F41E8D2A0F2E1C2EA02FD480F521BA5998C6BE8FBCC833D53393E57)

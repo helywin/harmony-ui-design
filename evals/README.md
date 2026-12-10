@@ -1,6 +1,8 @@
-# Skill 迭代评测与回归指南（Evals）
+# Skill 迭代评测与回归指南（Evals · 32 题全场景 Benchmark v2.9）
 
-本目录用于对 `.agents/skills/harmony-ui-design/` 进行**可量化、可回归、可对比的持续迭代测试**。
+本目录用于对 `.agents/skills/harmony-ui-design/` 进行**可量化、可回归、可按框架/分类/难度切片的持续迭代测试**。
+
+跑测时优先使用 [Benchmark 配图](./assets/README.md)，沿用文件名和字节以便跨轮比较。题目确需新场景时再补充素材。用于验收的截图仍由当轮构建采集。
 
 ## 评测闭环工作流
 
@@ -8,21 +10,56 @@
 1. 修订 SKILL.md / references / tokens
          │
          ▼
-2. 静态完整性门禁: python scripts/validate_skill.py
+2. 静态完整性门禁:   python scripts/validate_skill.py
          │
          ▼
-3. 知识覆盖回归:   python scripts/run_eval.py --check-skill --save-baseline v1.0
+3. 查看 Bench 目录:  python scripts/run_eval.py --list
          │
          ▼
-4. 导出实战评测包: python scripts/run_eval.py --export-prompts evals/runs/v1.0-prompts
-   (用目标模型 + 本 Skill 逐题生成输出，保存为 HUI-01.md .. HUI-12.md)
+4. 知识覆盖全量回归: python scripts/run_eval.py --check-skill
          │
          ▼
-5. 自动打分与对比: python scripts/run_eval.py --score evals/runs/v1.0-outputs --save-baseline v1.0-live
-                   python scripts/run_eval.py --diff evals/baselines/v1.0-live.json evals/baselines/v1.1-live.json
+5. 按框架/分类导出:  python scripts/run_eval.py --export-prompts evals/runs/react-core --framework React --tier core
+   或全量导出 32 题: python scripts/run_eval.py --export-prompts evals/runs/prompts
+   (用目标模型 + 本 Skill 生成设计规范/可运行原型与截图，回答保存为 HUI-01.md .. HUI-32.md)
+         │
+         ▼
+6. 文案覆盖与对比:   python scripts/run_eval.py --score evals/runs/outputs
+                     python scripts/run_eval.py --diff evals/baselines/v2.8-knowledge.json evals/baselines/v2.9-knowledge.json
 ```
 
+## 常用切片筛选命令
+
+`scripts/run_eval.py` 支持组合筛选参数（`--framework` / `--category` / `--tier` / `--difficulty` / `--ids`）：
+
+```bash
+# 查看 React 全部评测题（24 题）
+python scripts/run_eval.py --list --framework React
+
+# 只跑核心 13 题（快速冒烟）或扩展 19 题（深度压测）
+python scripts/run_eval.py --check-skill --tier core
+python scripts/run_eval.py --check-skill --tier extended
+
+# 专项压测：沉浸光感（7 题）/ 42 控件表单（6 题）/ 系统特性（5 题）/ 多设备（7 题）/ 对抗审查（2 题）
+python scripts/run_eval.py --list --category immersive-light
+python scripts/run_eval.py --export-prompts evals/runs/il-pack --category immersive-light --framework React
+```
+
+## 8 大评测维度与 32 题分布
+
+| 分类 (`category`) | 题号 | 覆盖重点 |
+|---|---|---|
+| `immersive-light`（7 题） | `HUI-01, 05, 13, 14, 15, 16, 17` | 五档厚度、防发灰 `bgKBS`、3D 点光源联动邻边、双边流光、相册独立胶囊顶栏、三维降级与苹果 Liquid Glass 辨析 |
+| `components-and-forms`（6 题） | `HUI-04, 18, 19, 20, 21, 22` | BindSheet、全量输入/选择/评分/Toast/SnackBar、Color Picker/Picker/Popup、List/AlphabetIndexer/ScrollBar、TextSelection/Dialog/ToolBar、DataPanel/`tnum`/`ΔEuv` |
+| `system-features`（5 题） | `HUI-23, 24, 25, 26, 29` | 实况窗三态互斥、闪控球/闪控窗/PiP/播控、鸿蒙卡片 2.0/锁屏/状态机卡片、多窗口/悬浮窗/平行视界/智感握姿/华为账号、启动页/图标/碰一碰/靠近发现/分享 |
+| `multi-device`（7 题） | `HUI-03, 08, 09, 10, 11, 27, 28` | 手机→双折叠悬停→三折叠 Mate XT→阔折叠 Pura X→平板→PC/MateBook Fold 三栏→智能座舱/HiCar→圆/方手表→智慧屏 10-Foot |
+| `motion-and-hmi`（1 题专项 + 多题联合） | `HUI-30` | 引力动效三柱、touch down、弹簧阻尼选型与换算、三类一镜到底转场 |
+| `i18n-a11y-copy`（2 题） | `HUI-12, 31` | 元服务 + 阿语 RTL 镜像、多语种文本膨胀（100/50/30%）、泰语附标、无障碍大字体与鸿蒙界面用语 |
+| `cross-framework`（2 题专项 + 全集覆盖） | `HUI-02, 06` | Flutter 去 Material 化、五端一致性设计契约 |
+| `adversarial-audit`（2 题） | `HUI-07, 32` | 短视频光感滥用拦截 + 10 项全场景反模式终极对抗审查 |
+
 ## 目录说明
-- [`rubric.md`](./rubric.md)：7 维度 100 分制评分量表与 7 条零容忍致命红线（Fatal Flags）。
-- [`cases.json`](./cases.json)：覆盖 **React、KMP、KuiklyUI、ArkTS、Flutter** 五大 UI 库 × **手机、双/阔折叠、平板、PC、智能座舱、穿戴、智慧屏** 全设备 × **沉浸光感、对抗性反模式、元服务、RTL 全球化与隐私**的 12 道标准评测题。
+
+- [`rubric.md`](./rubric.md) 定义评分维度、L1–L4 结论、实跑证据要求和致命红线。每次跑测按题保留输入版本、环境、实测结果及原图或轨迹。
+- [`cases.json`](./cases.json)：32 道结构化评测题，每题含 `tier`、`category`、`difficulty`、`required_knowledge_tokens`、`visual_checks`（供浏览器/端侧实跑截图验收）与 `forbidden_patterns`。
 - `baselines/`：每次迭代沉淀的结构化 JSON 评测报告与版本基线。

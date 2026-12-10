@@ -76,23 +76,36 @@ SUB_CATEGORY_SLUGS = {
     "智能穿戴": "wearable",
 }
 
-IMMERSIVE_AND_HDS_SPECS = [
-    ("arkts-immersive-light-sense", "沉浸光感-总览"),
-    ("arkts-immersive-light-sense-overview", "沉浸光感简介"),
-    ("arkts-immersive-light-sense-development", "沉浸光感开发指导"),
-    ("arkts-immersive-light-sense-enable", "开启沉浸光感"),
-    ("arkts-immersive-light-sense-component-adaptation", "组件适配沉浸光感"),
-    ("arkts-immersive-light-sense-common-capability", "沉浸式系统材质视效"),
-    ("arkts-immersive-light-sense-constraints", "沉浸光感功耗优化"),
-    ("arkts-immersive-light-sense-faq", "沉浸光感常见问题"),
-    ("arkts-immersive-light-sample", "沉浸光感典型场景"),
-    ("ui-design-kit-guide", "UI Design Kit-总览"),
-    ("ui-design-introduction", "UI Design Kit简介"),
-    ("ui-design-hds-component-material", "HDS组件沉浸光感"),
-    ("ui-design-custom-symbol-res-register", "应用加载自定义Symbol"),
-    ("ui-design-faq", "UI Design Kit常见问题"),
-    ("ui-design-glossary", "UI Design Kit术语"),
-    ("arkts-common-components-symbol", "图标小符号(SymbolGlyph/SymbolSpan)"),
+IMMERSIVE_AND_HDS_SPECS: list[tuple[str, str, str]] = [
+    ("harmonyos-guides", "arkts-immersive-light-sense", "沉浸光感-总览"),
+    ("harmonyos-guides", "arkts-immersive-light-sense-overview", "沉浸光感简介"),
+    ("harmonyos-guides", "arkts-immersive-light-sense-development", "沉浸光感开发指导"),
+    ("harmonyos-guides", "arkts-immersive-light-sense-enable", "开启沉浸光感"),
+    ("harmonyos-guides", "arkts-immersive-light-sense-component-adaptation", "组件适配沉浸光感"),
+    ("harmonyos-guides", "arkts-immersive-light-sense-common-capability", "沉浸式系统材质视效"),
+    ("harmonyos-guides", "arkts-immersive-light-sense-constraints", "沉浸光感功耗优化"),
+    ("harmonyos-guides", "arkts-immersive-light-sense-faq", "沉浸光感常见问题"),
+    ("harmonyos-guides", "arkts-immersive-light-sample", "沉浸光感典型场景"),
+    ("harmonyos-guides", "ui-design-kit-guide", "UI Design Kit-总览"),
+    ("harmonyos-guides", "ui-design-introduction", "UI Design Kit简介"),
+    ("harmonyos-guides", "ui-design-hds-component-material", "HDS组件沉浸光感"),
+    ("harmonyos-guides", "ui-design-visual-effect", "HDS视效-总览"),
+    ("harmonyos-guides", "ui-design-visual-effect-point-light", "HDS视效-点光源效果"),
+    ("harmonyos-guides", "ui-design-visual-effect-background-color", "HDS视效-按压阴影"),
+    ("harmonyos-guides", "ui-design-visual-effect-double-edge-streamer", "HDS视效-双边边缘流光"),
+    ("harmonyos-guides", "ui-design-visual-effect-background-streamer", "HDS视效-背景流光"),
+    ("harmonyos-guides", "ui-design-visual-effect-background-streamer-with-mask", "HDS视效-自带背景的双边流光"),
+    ("harmonyos-guides", "arkts-blur-effect", "动态模糊"),
+    ("harmonyos-guides", "ui-dynamic-vs-static-blur-examples", "动态模糊与静态模糊场景"),
+    ("harmonyos-guides", "ui-design-custom-symbol-res-register", "应用加载自定义Symbol"),
+    ("harmonyos-guides", "ui-design-faq", "UI Design Kit常见问题"),
+    ("harmonyos-guides", "ui-design-glossary", "UI Design Kit术语"),
+    ("harmonyos-guides", "arkts-common-components-symbol", "图标小符号(SymbolGlyph/SymbolSpan)"),
+    ("harmonyos-references", "arkts-apis-uimaterial", "API参考-@ohos.arkui.uiMaterial(系统材质)"),
+    ("harmonyos-references", "ui-design-hdsmaterial", "API参考-hdsMaterial(hds沉浸光感材质)"),
+    ("harmonyos-references", "ui-design-hdseffect", "API参考-hdsEffect(hds高级视效)"),
+    ("harmonyos-references", "ts-universal-attributes-filter-effect", "API参考-视效设置(materialFilter)"),
+    ("harmonyos-references", "js-apis-uieffect", "API参考-@ohos.graphics.uiEffect(效果级联)"),
 ]
 
 
@@ -421,8 +434,8 @@ def fetch_design_guide_doc(item: dict[str, Any], synced_at: str) -> dict[str, An
     }
 
 
-def fetch_immersive_spec_doc(slug: str, fallback_title: str, synced_at: str) -> dict[str, Any]:
-    page_url = f"https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/{slug}"
+def fetch_immersive_spec_doc(catalog: str, slug: str, fallback_title: str, synced_at: str) -> dict[str, Any]:
+    page_url = f"https://developer.huawei.com/consumer/cn/doc/{catalog}/{slug}"
     md_url = f"{page_url}.md"
 
     md_body = http_get_text(md_url)
@@ -433,7 +446,7 @@ def fetch_immersive_spec_doc(slug: str, fallback_title: str, synced_at: str) -> 
     if not md_body or len(md_body.strip()) < 20:
         res = http_post_json(
             f"{API_BASE}/getDocumentById",
-            {"objectId": slug, "catalogName": "harmonyos-guides", "language": "cn", "version": ""},
+            {"objectId": slug, "catalogName": catalog, "language": "cn", "version": ""},
             referer=page_url,
         )
         val = res.get("value") or {}
@@ -455,12 +468,13 @@ def fetch_immersive_spec_doc(slug: str, fallback_title: str, synced_at: str) -> 
     out_path = IMMERSIVE_SPECS_DIR / f"{slug}.md"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
+    category_sub = "沉浸光感与HDS视效API参考" if catalog == "harmonyos-references" else "沉浸光感与UI Design Kit"
     frontmatter = build_frontmatter(
         {
             "title": title,
             "object_id": slug,
-            "catalog": "harmonyos-guides",
-            "category_path": ["HarmonyOS 7 技术规范", "沉浸光感与UI Design Kit"],
+            "catalog": catalog,
+            "category_path": ["HarmonyOS 7 技术规范", category_sub],
             "source_url": page_url,
             "source_format": source_format,
             "version": version or "API 26 / HarmonyOS 7",
@@ -472,8 +486,8 @@ def fetch_immersive_spec_doc(slug: str, fallback_title: str, synced_at: str) -> 
     return {
         "title": title,
         "object_id": slug,
-        "catalog": "harmonyos-guides",
-        "category_path": ["HarmonyOS 7 技术规范", "沉浸光感与UI Design Kit"],
+        "catalog": catalog,
+        "category_path": ["HarmonyOS 7 技术规范", category_sub],
         "relative_path": out_path.relative_to(REPO_ROOT).as_posix(),
         "source_url": page_url,
         "source_format": source_format,
@@ -566,14 +580,14 @@ def write_index_markdown(design_records: list[dict[str, Any]], immersive_records
         [
             "---",
             "",
-            "## 二、HarmonyOS 7 沉浸光感与 UI Design Kit 技术规范（harmonyos-guides）",
+            f"## 二、HarmonyOS 7 沉浸光感、HDS 视效与系统材质技术规范（{len(immersive_records)} 篇，`harmonyos-guides` + `harmonyos-references`）",
             "",
         ]
     )
     for rec in immersive_records:
         rel_from_docs = Path(rec["relative_path"]).relative_to("docs").as_posix()
         lines.append(
-            f"- [{rec['title']}](./{rel_from_docs}) · `{rec['object_id']}` "
+            f"- [{rec['title']}](./{rel_from_docs}) · `{rec['catalog']}/{rec['object_id']}` "
             f"({rec['chars']} 字, {rec['images']} 图, {rec['source_format']})"
         )
     lines.append("")
@@ -585,44 +599,55 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Sync official Huawei HarmonyOS design docs.")
     parser.add_argument("--workers", type=int, default=8, help="Concurrent download workers (default: 8)")
     parser.add_argument("--limit", type=int, default=0, help="Limit number of UX design docs (0 = all)")
+    parser.add_argument(
+        "--specs-only",
+        action="store_true",
+        help="Only re-sync Immersive Light / HDS specs and keep existing UX design guides from manifest.json",
+    )
     args = parser.parse_args()
 
     synced_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    print("[1/4] Fetching official doccenter-ux-design catalog tree...")
-    tree_resp = http_post_json(
-        f"{API_BASE}/getCatalogTree",
-        {
-            "catalogName": "design-guides",
-            "objectId": "design-concepts-0000001795698445",
-            "language": "cn",
-            "showHide": "0",
-        },
-        referer="https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-concepts-0000001795698445",
-    )
-    if tree_resp.get("code") != 0 or not tree_resp.get("value"):
-        print("ERROR: Failed to fetch catalog tree:", tree_resp, file=sys.stderr)
-        return 1
-
-    items = collect_design_guide_items(tree_resp["value"])
-    if args.limit > 0:
-        items = items[: args.limit]
-    print(f"[2/4] Syncing {len(items)} official UX design guide documents (workers={args.workers})...")
-
     design_records: list[dict[str, Any]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futs = [pool.submit(fetch_design_guide_doc, item, synced_at) for item in items]
-        for idx, fut in enumerate(futs, 1):
-            rec = fut.result()
-            design_records.append(rec)
-            if idx % 25 == 0 or idx == len(items):
-                print(f"      UX guides progress: {idx}/{len(items)}")
+    manifest_path = DOCS_DIR / "manifest.json"
+    if args.specs_only and manifest_path.exists():
+        existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+        design_records = existing.get("design_guides", [])
+        print(f"[1-2/4] Reusing {len(design_records)} archived UX design guides (--specs-only)...")
+    else:
+        print("[1/4] Fetching official doccenter-ux-design catalog tree...")
+        tree_resp = http_post_json(
+            f"{API_BASE}/getCatalogTree",
+            {
+                "catalogName": "design-guides",
+                "objectId": "design-concepts-0000001795698445",
+                "language": "cn",
+                "showHide": "0",
+            },
+            referer="https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-concepts-0000001795698445",
+        )
+        if tree_resp.get("code") != 0 or not tree_resp.get("value"):
+            print("ERROR: Failed to fetch catalog tree:", tree_resp, file=sys.stderr)
+            return 1
 
-    print(f"[3/4] Syncing {len(IMMERSIVE_AND_HDS_SPECS)} Immersive Light / UI Design Kit specs...")
+        items = collect_design_guide_items(tree_resp["value"])
+        if args.limit > 0:
+            items = items[: args.limit]
+        print(f"[2/4] Syncing {len(items)} official UX design guide documents (workers={args.workers})...")
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futs = [pool.submit(fetch_design_guide_doc, item, synced_at) for item in items]
+            for idx, fut in enumerate(futs, 1):
+                rec = fut.result()
+                design_records.append(rec)
+                if idx % 25 == 0 or idx == len(items):
+                    print(f"      UX guides progress: {idx}/{len(items)}")
+
+    print(f"[3/4] Syncing {len(IMMERSIVE_AND_HDS_SPECS)} Immersive Light / HDS / API Reference specs...")
     immersive_records: list[dict[str, Any]] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(args.workers, 6)) as pool:
         futs = [
-            pool.submit(fetch_immersive_spec_doc, slug, title, synced_at)
-            for slug, title in IMMERSIVE_AND_HDS_SPECS
+            pool.submit(fetch_immersive_spec_doc, catalog, slug, title, synced_at)
+            for catalog, slug, title in IMMERSIVE_AND_HDS_SPECS
         ]
         for fut in futs:
             immersive_records.append(fut.result())

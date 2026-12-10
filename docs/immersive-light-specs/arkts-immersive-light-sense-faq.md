@@ -6,7 +6,7 @@ category_path: ["HarmonyOS 7 技术规范", "沉浸光感与UI Design Kit"]
 source_url: "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-faq"
 source_format: "api-html-to-md"
 version: "V39"
-synced_at: "2026-12-09T08:29:23Z"
+synced_at: "2026-12-09T10:04:39Z"
 ---
 
 # 沉浸光感常见问题
@@ -162,7 +162,7 @@ struct MaterialScopeAdaptExample {
 }
 ```
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/ea/v3/majXetj0RDKtwwpINCxgfA/zh-cn_image_0000002829746699.jpg?HW-CC-KV=V1&HW-CC-Date=20261209T083000Z&HW-CC-Expire=31536000000&HW-CC-Sign=21658B2E7DC76386962D7D2AC4D48BF102DF6FA239E213B0EDFA1D7753E1A37C)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/ea/v3/majXetj0RDKtwwpINCxgfA/zh-cn_image_0000002829746699.jpg?HW-CC-KV=V1&HW-CC-Date=20261209T100444Z&HW-CC-Expire=31536000000&HW-CC-Sign=E73C8F7FFD0767ED1194FB74545B32394AEDE38ABB78C041ECA5CB314184F7B6)
 
 #### 
 
@@ -317,7 +317,7 @@ Column() {
 
 为[materialColor](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-uimaterial#immersiveoptions)传入带有透明度的颜色值。
 
-  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/5e/v3/daKXmB55QquhNSIYTYQGuQ/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T083000Z&HW-CC-Expire=31536000000&HW-CC-Sign=42DB70B20A70835F8D218E1E32CEB67825AC0842A1AEB77F43619561AF572301)
+  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/5e/v3/daKXmB55QquhNSIYTYQGuQ/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T100444Z&HW-CC-Expire=31536000000&HW-CC-Sign=B5FCAF9DB32A02EECDF793947BEDC2F87875A5F61B3D416E83D96C57EBD22AC2)
 
 [materialColor](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-uimaterial#immersiveoptions)参数对所有档位的算力设备均生效。在高算力和中算力设备上，该参数为材质滤镜再混合一层纯色效果；在低算力设备上，该参数作为背景色[backgroundColor](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-background#backgroundcolor)属性值。
 
@@ -486,19 +486,19 @@ Column() {
 
 Checkbox可视区域为40*40的圆形，材质渲染区域为40*40的矩形。
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/54/v3/gDDxkbUPSfusKqtByURk0g/zh-cn_image_0000002801306846.jpg?HW-CC-KV=V1&HW-CC-Date=20261209T083000Z&HW-CC-Expire=31536000000&HW-CC-Sign=5E1EA0854A693E41EF7CE5BEB48C627B2917FFD16056BC6F1ED79FD61BA24541)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/54/v3/gDDxkbUPSfusKqtByURk0g/zh-cn_image_0000002801306846.jpg?HW-CC-KV=V1&HW-CC-Date=20261209T100444Z&HW-CC-Expire=31536000000&HW-CC-Sign=DE024AF51DA0A401A2DF094FAB5F463BB86532479E4E01BBA886EF0A401C6355)
 
 -
 
 Text组件可视区域为文本内容，材质渲染区域为100*40的矩形。
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/b1/v3/UogUTbz-Q3iQvOndwP2tsg/zh-cn_image_0000002801146902.jpg?HW-CC-KV=V1&HW-CC-Date=20261209T083000Z&HW-CC-Expire=31536000000&HW-CC-Sign=7A90D63266CA82F9946670B09EC43165B233292B61A23DA8C9AA0E32AF19DD62)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/b1/v3/UogUTbz-Q3iQvOndwP2tsg/zh-cn_image_0000002801146902.jpg?HW-CC-KV=V1&HW-CC-Date=20261209T100444Z&HW-CC-Expire=31536000000&HW-CC-Sign=9734BC0DAC6ABA2F2A2B1BC058CEE3C8A0DFAD0981FA082BB2CC219AB831297C)
 
 -
 
 Progress组件可视区域为胶囊形，材质渲染区域为100*40的矩形。
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/c7/v3/Qdse6XBzRG6Tecr_WW7wWA/zh-cn_image_0000002829706757.jpg?HW-CC-KV=V1&HW-CC-Date=20261209T083000Z&HW-CC-Expire=31536000000&HW-CC-Sign=AB659F625EC0A1F0C3BB4542F812B4E9355DF345D1603A8BA6708367B8DD38D5)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/c7/v3/Qdse6XBzRG6Tecr_WW7wWA/zh-cn_image_0000002829706757.jpg?HW-CC-KV=V1&HW-CC-Date=20261209T100444Z&HW-CC-Expire=31536000000&HW-CC-Sign=5EBD5BB012C32572461FC0BAECCF3FBD0594A91F8771D9CD42635039F0D3483D)
 
 **可能原因**
 
@@ -508,7 +508,7 @@ Progress组件可视区域为胶囊形，材质渲染区域为100*40的矩形。
 
 通过[width](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-size#width)、[height](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-size#height)、[borderRadius](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-border#borderradius)接口控制组件可视区域与材质渲染区域一致。
 
-  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/97/v3/sB8QgLwFTEGS3CswiL8vXA/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T083000Z&HW-CC-Expire=31536000000&HW-CC-Sign=41CB4DD459734D6C7CCE5CFBFA92C4E7A2E070101AC54A93C0EDE4A8F7BFCF72)
+  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/97/v3/sB8QgLwFTEGS3CswiL8vXA/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T100444Z&HW-CC-Expire=31536000000&HW-CC-Sign=8F09728164928ECE4C54F3E7968F159CA926C4461D704461863300994AF697E3)
 
 Text组件无法给文本内容设置沉浸式系统材质。
 
@@ -574,7 +574,7 @@ Row() {
 
 同时给组件设置沉浸式系统材质和背景色，材质效果被遮盖。例如TextArea组件设置背景色后，会遮盖材质效果。
 
-![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/5c/v3/cicKufjPTOCECyCO-aa6Xg/zh-cn_image_0000002829746701.jpg?HW-CC-KV=V1&HW-CC-Date=20261209T083000Z&HW-CC-Expire=31536000000&HW-CC-Sign=887BC23963C1C10976C819957294EDA045F2DCE8B788727682B0B91A972F5AD8)
+![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/5c/v3/cicKufjPTOCECyCO-aa6Xg/zh-cn_image_0000002829746701.jpg?HW-CC-KV=V1&HW-CC-Date=20261209T100444Z&HW-CC-Expire=31536000000&HW-CC-Sign=FDC03FCBE68F4629D68FF28359A2337948EB950A5EFEC9A8A1D803C318F02F30)
 
 **可能原因**
 
@@ -584,7 +584,7 @@ Row() {
 
 不建议同时使用沉浸式系统材质和背景色[backgroundColor](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-universal-attributes-background#backgroundcolor)接口。
 
-  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/94/v3/ICA2g-iyTT6qv-hy38KqBg/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T083000Z&HW-CC-Expire=31536000000&HW-CC-Sign=DA9B0DA20DD0BAD354AFA20FCB9E84C4E4A347C9B37F4CE433C0F5F40D212BFC)
+  ![](https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_scene_100_1/94/v3/ICA2g-iyTT6qv-hy38KqBg/note_3.0-zh-cn.png?HW-CC-KV=V1&HW-CC-Date=20261209T100444Z&HW-CC-Expire=31536000000&HW-CC-Sign=9B4CA553366E258C41EC86DF1CE2BDA0A7BF1FA64D740607668082A111830549)
 
 沉浸式系统材质无法绘制在内容层。
 
