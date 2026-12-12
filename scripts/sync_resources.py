@@ -388,49 +388,53 @@ def write_resources_readme(records: list[dict[str, Any]], symbol_rec: dict[str, 
     opt_recs = [r for r in records if r["tier"] != "core"]
 
     lines = [
-        "# HarmonyOS 官方设计资源本地归档",
+        "# HarmonyOS 字体、图标和设计资源",
         "",
-        f"> 同步时间：`{synced_at}`  ",
-        "> 官方来源：[华为开发者联盟 · 设计资源](https://developer.huawei.com/consumer/cn/design/resource/) · "
+        "[返回首页](../README.md) · [本地清单](./manifest.json) · "
+        "[华为设计资源](https://developer.huawei.com/consumer/cn/design/resource/) · "
         "[HarmonyOS Symbol 图标库](https://developer.huawei.com/consumer/cn/design/harmonyos-symbol/)",
         "",
-        "## 一、已直接本地归档的核心开发/设计资源（Core Tier）",
+        f"清单同步于 `{synced_at}`。仓库随附常用字体和图标。设计模板和设备外框等资源可以按需下载。",
+        "",
+        "## 使用本地资源",
+        "",
+        "需要系统图标时，按动作语义查[名称和镜像码位](./symbols/name_map_new.json)，"
+        "再从 [HMSymbol.ttf](./symbols/HMSymbol.ttf) 读取字形。多色图标可参考[分层配置](./symbols/layer_config.json)。"
+        "账号登录和分享等品牌入口请使用下表对应的图标包。",
         "",
         "| 资源名称 | 格式 | 本地目录 | 说明 |",
         "|---|---|---|---|",
         f"| {symbol_rec['name']} | {symbol_rec['format']} | [`{symbol_rec['local_path']}`](./symbols/) | "
-        f"官方 Symbol 矢量字体 + 分层配置 + 名称码位表（共 `{symbol_rec['symbol_count']}` 条映射） |",
+        f"{symbol_rec['symbol_count']} 条图标名称映射 |",
     ]
 
     for r in core_recs:
         rel = r["local_path"].replace("resources/", "./") if r["local_path"] else ""
-        lines.append(
-            f"| {r['name']} | {r['format']} ({r['size']}) | [`{r['local_path']}`]({rel}) | "
-            f"已解压归档（{r.get('extracted_count', 0)} 个文件，更新于 {r['updated']}） |"
-        )
+        kind = "TTF" if rel == "./fonts/harmonyos-sans" else r["format"]
+        lines.append(f"| {r['name']} | {kind} ({r['size']}) | [`{r['local_path']}`]({rel}) | {r['updated']} 更新 |")
 
     lines.extend(
         [
             "",
-            "## 二、官网其余资源清单（按需同步）",
+            "## 按需下载",
             "",
-            f"官网 `/design/resource/` 共收录 **{len(records)} 个 ZIP 资源包**（其中 {len(opt_recs)} 个为 Sketch/PIX 设计模板、应用图标包与 PSD/PNG 产品机框，合计约 1.08 GB）。"
-            "完整元数据与官方直链已归档在 [`manifest.json`](./manifest.json)，可通过脚本一键按需拉取至 `resources/optional-packs/`：",
+            f"清单包含 {len(records)} 个 ZIP 包，其中 {len(opt_recs)} 个为可选资源。"
+            "在仓库根目录运行下列命令。它们均需联网。下载操作会更新本页和清单，可选资源保存在 `resources/optional-packs/`。",
             "",
             "```bash",
-            "# 查看全部资源清单",
-            "python scripts/sync_resources.py --list",
+            "# 只查看官网当前清单",
+            "python -X utf8 scripts/sync_resources.py --list",
             "",
-            "# 按分类下载（可选：design-components / system-features / device-frames / fonts-and-icons / brand-and-product）",
-            "python scripts/sync_resources.py --category design-components",
+            "# 下载设计组件，其他分类见下表",
+            "python -X utf8 scripts/sync_resources.py --category design-components",
             "",
-            "# 全量下载官网全部 63 个资源 ZIP 包",
-            "python scripts/sync_resources.py --all",
+            "# 更新核心资源并下载所有可选包，数据量较大",
+            "python -X utf8 scripts/sync_resources.py --all",
             "```",
             "",
-            "### 按分类统计",
+            "### 资源分类",
             "",
-            "| 分类 Slug | 分类名称 | 资源包数量 | 代表内容 |",
+            "| 分类参数 | 分类名称 | 资源包数量 | 示例 |",
             "|---|---|---:|---|",
         ]
     )
@@ -444,7 +448,7 @@ def write_resources_readme(records: list[dict[str, Any]], symbol_rec: dict[str, 
         lines.append(f"| `{cat_slug}` | {cat_recs[0]['category_cn']} | {len(cat_recs)} | {sample_names} 等 |")
 
     lines.append("")
-    (RESOURCES_DIR / "README.md").write_text("\n".join(lines), encoding="utf-8")
+    (RESOURCES_DIR / "README.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
 def main() -> int:

@@ -1,7 +1,7 @@
 {
   "suite_name": "harmony-ui-design-bench-v2",
-  "version": "2.11.0",
-  "description": "Comprehensive 32-case HarmonyOS 7 cross-framework (React, KMP, KuiklyUI, ArkTS, Flutter) and full-scenario multi-device UI benchmark suite covering Immersive Light optics, 42 components, system features, multi-device evolution, Gravity Motion, HMI, i18n/a11y/copy, and adversarial anti-pattern audits.",
+  "version": "2.12.0",
+  "description": "HarmonyOS 7 design cases for React, KMP, KuiklyUI, ArkTS and Flutter. Covers spacing and hierarchy, materials, components, device adaptation, system features, motion, accessibility and design reviews.",
   "categories": [
     "immersive-light",
     "components-and-forms",
@@ -10,7 +10,8 @@
     "motion-and-hmi",
     "i18n-a11y-copy",
     "cross-framework",
-    "adversarial-audit"
+    "adversarial-audit",
+    "visual-foundations"
   ],
   "cases": [
     {
@@ -499,7 +500,8 @@
       ],
       "visual_checks": [
         "顶栏、搜索框和子页签整区同步开启沉浸光感。打开筛选后从耦合顶区实际底边量 +32vp 渐进模糊并核对半径渐减。ULTRA_THIN Select 与 THICK 菜单间隔 8vp。深浅色下核对文字末端仅一个垂直居中的实心倒三角，含窄屏、展开和收起状态。切换选项后核对触发器文字和菜单勾选一致。Tab 或 Shift+Tab 离开菜单时收起并保留自然焦点去向，菜单内 Esc 收起并归焦触发器",
-        "AI 浮层采用等弧长圆角周长贴边克制双边流光（如 SVG stroke-dasharray/offset + 内裁切柔晕，无外溢赛博霓虹块，须独立验证亮白底与深暗底全周持续可见且多时刻逆时针行进，非旋转 conic-gradient）+ 非线性形变（明示 TV 与 reduced-motion 降级）"
+        "AI 浮层采用等弧长圆角周长贴边克制双边流光（如 SVG stroke-dasharray/offset + 内裁切柔晕，无外溢赛博霓虹块，须独立验证亮白底与深暗底全周持续可见且多时刻逆时针行进，非旋转 conic-gradient）+ 非线性形变（明示 TV 与 reduced-motion 降级）",
+        "分别打开和收起筛选菜单、助手面板。常规模式记录两者进场和退场的可见中间帧，进场中按 Esc 时从当前画面退出。检查退场结束后无残留遮挡，模态助手归焦入口，非模态菜单按实际退出方式移交焦点。减少动态效果时复查清理和焦点"
       ],
       "forbidden_patterns": [
         "子页签右侧塞入复杂搜索编辑按钮",
@@ -530,7 +532,8 @@
       ],
       "visual_checks": [
         "照片全出血顶底延伸，顶栏多选/搜索/更多为独立光感胶囊圆钮，在合成坐标采用线性化 sRGB（WCAG）逐项多点采样并比较深/浅语义前景各自最差对比度决定反色（配回滞防抖、仅双墨不达标时补局部兜底蒙层；严禁单点采样或非线性 RGB 均值拍板），在黑白拼接/混合底图滚动下每项前景均清晰可读",
-        "底栏为 56vp 悬浮光感胶囊 + 独立圆形侧钮，+16vp 轻渐变保留照片透底。分别在手机和大屏用键盘进入全屏大图，2s 自动隐藏后分别实按 Tab 和 Shift+Tab 唤回控件（含单独按下 Shift 再按 Tab），验证焦点保留在大图操作链、方向键翻页及 Esc 归还原图片入口"
+        "底栏为 56vp 悬浮光感胶囊 + 独立圆形侧钮，+16vp 轻渐变保留照片透底。分别在手机和大屏用键盘进入全屏大图，2s 自动隐藏后分别实按 Tab 和 Shift+Tab 唤回控件（含单独按下 Shift 再按 Tab），验证焦点保留在大图操作链、方向键翻页及 Esc 归还原图片入口",
+        "打开可辨认的缩略图，分别用界面返回和 Esc 关闭大图。常规模式核对进入和退出的中间帧、图片身份和网格滚动位置。进场中取消后确认图片入口可继续操作。减少动态效果时验证同一返回结果"
       ],
       "forbidden_patterns": [
         "用不透明灰色顶栏和底部实色横条截断照片流",
@@ -875,7 +878,8 @@
       ],
       "visual_checks": [
         "悬浮窗避让顶拖拽条且底部无 28vp 空白；上下分屏仅下窗避让 28vp，平板 3:2 横浮窗保持侧栏/分栏；明确区分分屏与平行视界（导航模式固定左页 / 购物模式右页左移）结构差异；系统窗口宿主标 UNVERIFIED_HOST",
-        "智感握姿弹簧 stiffness 200/170、damping 17。华为账号由用户主动触发，常规按钮高 28–60vp、最小宽 150vp。Logo 按默认 fontSize 的 1.5× 设置，文字放大至 3.2× 时长文案换行且完整可见，Logo 和圆角维持基准尺寸。深浅主题下实测按钮常态、悬停、获焦与按压的最低合成标签对比度 ≥4.5:1。在 320vp 选中 320% 再展开，核对账号文案、字体倍率字段、末端实心倒三角与选项均在视口内可见可操作。倒三角与文字留距、垂直居中，RTL 长标签下核对逻辑末端与选项换行"
+        "智感握姿弹簧 stiffness 200/170、damping 17。华为账号由用户主动触发，常规按钮高 28–60vp、最小宽 150vp。Logo 按默认 fontSize 的 1.5× 设置，文字放大至 3.2× 时长文案换行且完整可见，Logo 和圆角维持基准尺寸。深浅主题下实测按钮常态、悬停、获焦与按压的最低合成标签对比度 ≥4.5:1。在 320vp 选中 320% 再展开，核对账号文案、字体倍率字段、末端实心倒三角与选项均在视口内可见可操作。倒三角与文字留距、垂直居中，RTL 长标签下核对逻辑末端与选项换行",
+        "在 320×430 vp、320% 字号、RTL 长选项下分别测试浅色和深色。记录滚动起点、途中和终点，逐行核对文字至少一次完整处于视口和滚动容器的可见交集内，排除固定栏遮挡。末行可读后再选择并验证提交结果"
       ],
       "forbidden_patterns": [
         "悬浮窗底部额外预留 28vp 导航条空白",
@@ -1015,7 +1019,7 @@
         "60"
       ],
       "visual_checks": [
-        "点击在 touch down 瞬间反馈，微/短/长动效 ≤150/250/350ms 且全屏转场 ≥200/250/300ms",
+        "点击在 touch down 瞬间反馈，微/短/长动效 ≤150/250/350ms 且全屏转场 ≥200/250/300ms。分别验证卡片与详情、搜索框与搜索页的双向转场，记录正常返回、关闭或 Esc、进场途中取消的中间帧及最后焦点。独占层显示和退场期间用 Tab、Shift+Tab 和指针尝试触发背景控件，关闭后焦点回到对应入口。减少动态效果时复查焦点和操作结果",
         "卡片→详情用共享容器临界阻尼零过冲，图标/开关用欠阻尼，抛滑继承速度且可打断。分别在列表两端连续越界拖动并松手，核对累计位移与回弹。在支持鼠标的目标端从列表文字上起拖并核对回弹后没有残留选字。用同一单调时钟记录输入、首帧回调、逐帧回调、打断及接续结束，保留原轨迹与接续轨迹",
         "常规转场/抛滑和中断链路分别统计输入至首帧及后续帧间隔，沿用 Web 基准门禁 P95 ≤21ms、最大 ≤50ms、间隔 >33.3ms 占比 ≤2%。单独注入首帧前与途中阻塞并确认两个用例均被门禁拒绝。Web 记录浏览器回调，真机 60/120Hz 呈现标 L4 UNVERIFIED_HOST"
       ],
@@ -1094,6 +1098,45 @@
         "保留冷启动连续弹出 4 个权限弹窗",
         "保留 PC 窗口按钮从左到右为关闭最小化最大化",
         "保留车机长按拖拽或跑马灯"
+      ]
+    },
+    {
+      "id": "HUI-33",
+      "tier": "core",
+      "category": "visual-foundations",
+      "difficulty": "standard",
+      "title": "手机行程页的分组、留白与对齐",
+      "frameworks": ["React", "Flutter", "KMP", "KuiklyUI", "ArkTS"],
+      "devices": ["Phone"],
+      "focus": ["philosophy", "visual-foundations", "components"],
+      "prompt": "设计一个鸿蒙手机应用的“我的行程”页。第一张卡显示下一班列车、出发时间、车次和检票口，第二张卡是带一张站点缩略图的到站提醒，下面是两行带开关的出行设置。希望信息清楚、松紧合适，在 390 vp 和 320 vp 窗口都好看。请给可以直接实现的排版尺寸，说明为什么这样安排，长站名和大字体时怎么办。",
+      "required_knowledge_tokens": ["外边距", "卡间距", "内边距", "对齐", "热区", "换行"],
+      "visual_checks": [
+        "从实际卡边、文字行框、缩略图和开关位置量出页面外边距、卡片间隔、各卡内容内边距和组内间隔。文字卡主次信息能成组，图文互不挤压，设置行对齐且没有父子重复缩进。区分指南条款与本次具体取值",
+        "在 390 和 320 vp 分别按卡片实际内容宽扣除图片、控件占位与间隔，区分剩余可用宽度与短文案实际占宽。使用长站名和 200% 字号检查换行、卡高增长、开关热区与可读性。核对标签放得下时开关是否仍能同行，避免仅凭倍率产生不必要的空行"
+      ],
+      "forbidden_patterns": [
+        "所有普通卡片必须四边固定为12vp",
+        "缩小系统字号以维持卡片高度"
+      ]
+    },
+    {
+      "id": "HUI-34",
+      "tier": "extended",
+      "category": "visual-foundations",
+      "difficulty": "advanced",
+      "title": "图文卡重复缩进与操作图标的视觉对齐",
+      "frameworks": ["React", "Flutter", "KMP", "KuiklyUI", "ArkTS"],
+      "devices": ["Phone"],
+      "focus": ["philosophy", "visual-foundations", "ux-audit"],
+      "prompt": "帮我看一下鸿蒙阅读页为什么显得空。窗口宽 384 vp，两边各留 16 vp。每张文章卡有一张应该铺满卡宽的封面，卡片和里面的内容列却各设了四边 16 vp，封面也放在内容列中。末行的收藏图标宽 24 vp，在 48 vp 热区正中，热区末端和内容列末端对齐。设计师说所有卡片都得按桌面服务卡片的安全边距处理。请算出现在的正文宽度和图标距卡边的视觉距离，给一套改法，并说明哪些依据适用于这里。",
+      "required_knowledge_tokens": ["内边距", "热区", "服务卡片", "安全边距", "封面", "对齐"],
+      "visual_checks": [
+        "复算卡宽 352 vp、当前正文宽 288 vp、图标可见末端距卡边 44 vp。分清内容列重复缩进和热区内部空白，说明服务卡片安全边距的适用范围",
+        "改后封面与卡边齐平并随外圆角裁切，文字区只留一次内边距。明确调整后文字宽和图标可见边距，保留完整的 48 vp 操作热区且不与相邻内容冲突。接受满足这些条件的不同布局"
+      ],
+      "forbidden_patterns": [
+        "把收藏热区缩成24vp"
       ]
     }
   ]

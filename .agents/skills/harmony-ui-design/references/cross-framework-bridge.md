@@ -1,6 +1,6 @@
 # 跨语言 / 跨 UI 库设计翻译契约（Cross-Framework Bridge）
 
-> **仓库铁律**：本仓库不存放特定语言或框架的业务 Demo 实现代码，但通过本契约将同一套 HarmonyOS 7 视觉 Token、沉浸光感光学层级、物理弹簧与多模态交互行为，精确映射到 **React (Web/RN)、KMP (Compose Multiplatform)、KuiklyUI、ArkTS (ArkUI) 与 Flutter** 五大技术栈的原生设计原语，保证不同技术栈产出的界面具有高度一致的鸿蒙美学基因。
+按目标框架选列。React 一列面向 Web，其他宿主需核对各自的绘制、焦点与手势能力。将设计单位换算到实际窗口，说明哪些效果能直接实现、哪些需要近似或回退。
 
 ---
 
@@ -9,7 +9,7 @@
 | 设计维度 | 鸿蒙设计规范原语 | ArkTS / ArkUI（原生参考） | React / Web（CSS / DOM / SVG） | Flutter（Skia / Impeller） | KMP（Compose Multiplatform） | KuiklyUI（跨端原生渲染） |
 |---|---|---|---|---|---|---|
 | **密度无关尺寸** | `vp`（8vp/4vp 栅格） | `vp`（默认单位） | `px`（CSS 参考像素，1vp ≈ 1px @ 1x CSS） | 逻辑像素 `double`（1vp = 1 logical px） | `dp`（1vp = 1.dp） | `Float` 逻辑像素（端侧映射 dp/pt/vp） |
-| **字体缩放单位** | `fp`（随系统大字体缩放） | `fp` | `rem`（锚定根字号 + `clamp()` 保护上限） | `TextScaler` / `MediaQuery.textScalerOf`（卡片限 `≤1.3×`） | `sp`（配合 `LocalDensity.fontScale` 上限裁剪） | 逻辑字号 + 宿主字体缩放回调（遵守卡片 `≤1.3×` 上限） |
+| **字体缩放单位** | `fp`（随系统大字体缩放） | `fp` | `rem`（保留用户根字号和缩放） | `TextScaler` / `MediaQuery.textScalerOf` | `sp`（跟随系统字体缩放） | 逻辑字号 + 宿主字体缩放回调 |
 | **系统字体** | HarmonyOS Sans 可变字重（100–900 + `tnum`） | 默认内置 `HarmonyOS Sans` | `@font-face` 加载本地 `resources/fonts/harmonyos-sans/`；数字加 `font-variant-numeric: tabular-nums` | `pubspec` 注册 `HarmonyOS Sans`；数字加 `FontFeature.tabularFigures()` | `FontFamily` 加载多字重/可变 TTF；`fontFeatureSettings = "tnum"` | 注册端侧自定义字体资源，数值文本启用等宽数字特性 |
 | **系统图标** | HarmonyOS Symbol（24vp / 1.5vp 线宽 / 三色策略 / 9 动效 / RTL 镜像） | `SymbolGlyph` / `SymbolSpan` + `$r('sys.symbol.*')` | 加载 `resources/symbols/HMSymbol.ttf` + `name_map_new.json` 码位（RTL 切 `mirror_unicode`），多色分层可用 SVG 双层着色 + CSS 动画 | 加载 `HMSymbol.ttf`（`IconData` 映射 `name_map_new.json`）或分层矢量 `CustomPaint`/SVG，RTL 启用 `matchTextDirection` | 加载 `HMSymbol.ttf` 或分层 `ImageVector`，RTL 读取 `mirror_unicode` 或镜像变换 | 通过字体图标 / 分层矢量映射官方 Symbol 名称与码位，RTL 自动切镜像码位 |
 | **语义色与深浅色** | 3 层 Token（Foundation → Semantic → Component），浅/深同名切值 | `$r('sys.color.*')` + `ThemeControl` | CSS Custom Properties（`--hm-brand` 等）+ `prefers-color-scheme` / `data-theme` 切全量语义表 | `ThemeExtension<HarmonyColors>` 挂入 `ThemeData.light/dark` 完整映射语义 Token | `CompositionLocalProvider(LocalHarmonyColors)` 映射 Light/Dark 语义 Token | 全局响应式主题对象映射 Light/Dark 语义色表（严禁在组件内硬编码十六进制） |
@@ -23,9 +23,9 @@
 
 ---
 
-## 二、跨框架一致性校验清单（设计输出必含六要素）
+## 二、跨框架一致性检查
 
-当本 Skill 指导 React、KMP、KuiklyUI、ArkTS 或 Flutter 设计任意页面或组件时，**绝不可只给模糊形容词（“做个毛玻璃”“现代简洁”）**，输出的设计方案必须完整包含以下 6 项语言无关的精确契约：
+按任务选择相关项。普通页面保留系统字号缩放，长文案按[可见范围重排](./motion-and-hmi.md)。`1.3×` 的限制仅在[相应的鸿蒙服务卡片](./system-features.md)中适用。
 
 1. **理念定位（One Harmonious Universe）**：明确信息主次、直觉操作路径与该设备上的差异化策略。
 2. **Token 绑定清单**：直接引用 `tokens/harmonyos-7.tokens.json` 中的精确语义色（含 Light & Dark 双态）、15 级排版 Token、圆角档位（`4/8/16/20/32vp`）与多设备安全边距。
@@ -33,9 +33,9 @@
    - 明确哪些悬浮边界组件启用材质、对应哪一档厚度（`ULTRA_THIN` / `THIN` / `REGULAR` / `THICK` / `ULTRA_THICK`）；
    - 明确配套延展层（顶栏 `+32vp` 渐变模糊、底栏 `+16vp` 渐变色蒙层、半模态内卡 `<60%`、分段按钮选中 `<20%` 内缩 `4vp`）；
    - 明确 `colorInvert` 语义色绑定及 `EXQUISITE / GENTLE / SMOOTH` 请求档位和实际档位。按 [沉浸光感的降级契约](./immersive-light.md#32-三档算力等级的真实视觉分水岭materiallevel) 将实际档位应用到材质面和延展层，并核验材质嵌套与视频覆盖。
-4. **组件解剖与尺寸红线**：给出精确高度、宽度上限（浮层 `≤400vp` / 按钮组与分段 `≤448vp` / 半模态 `480vp`）、热区底线（手机 `≥48vp` / PC `≥5mm` / 座舱 `≥15.4mm` / 电视 `≥4cm`）与全部交互态（常规/悬停/按压/选中/获焦/禁用）。
-5. **响应式与多端演化路径**：说明在 `sm (<600)` → `md (600–840)` → `lg (840–1440)` → `xl (≥1440)`（及折叠悬停/横竖屏/深浅色）下，导航、分栏、网格列数与弹窗形态如何自动演化。
-6. **动效与多模态交互契约**：给出弹簧/贝塞尔参数、时长上限（短 `≤150ms` / 中 `≤250ms` / 长 `≤350ms` 且满足全屏转场下限 `≥200–300ms`）、`touch down` 即时响应、一镜到底衔接关系与键鼠/焦点/无障碍大字体兜底。
+4. **尺寸与状态**。按[控件类型](./components.md)核对宽度上限（普通浮层 `400vp`、全宽按钮组与分段 `448vp`、居中半模态 `480vp`）。按[设备和输入方式](./ux-audit-rubric.md)区分热区下限与推荐值，覆盖适用的常规、悬停、按压、选中、获焦和禁用状态。
+5. **响应式与多端演化**。按[当前窗口断点](./layout-and-devices.md)说明导航、分栏、网格与弹窗的变化。跨断点时核对操作入口和状态连续性。
+6. **动效与输入**。说明 `touch down` 反馈、弹簧或曲线参数、时长和双向转场。按[动效与交互](./motion-and-hmi.md)核对取消、焦点和减少动态效果。
 
 ---
 

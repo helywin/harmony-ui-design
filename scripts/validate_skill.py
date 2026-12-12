@@ -5,7 +5,7 @@ Automated integrity & compliance validator for the harmony-ui-design skill repos
 Checks:
 1. Skill frontmatter & progressive-disclosure budget (.agents/skills/harmony-ui-design/SKILL.md)
 2. Zero broken relative Markdown links across Skill, references, tokens, resources, evals, README
-3. Official Huawei docs archive completeness (168 UX guides + 16 Immersive Light/HDS specs, 0 missing)
+3. Official Huawei docs archive completeness (168 UX guides + 29 Immersive Light/HDS specs, 0 missing)
 4. Core official design resources integrity (HarmonyOS Sans, HarmonyOS Symbol, Brand icons)
 5. Design tokens & Immersive Light JSON spec schema + official value assertions
 6. Repository purity: zero framework-specific demo implementation files (.tsx/.jsx/.dart/.kt/.ets)
@@ -90,9 +90,11 @@ def check_skill_frontmatter(rep: ValidationReport) -> None:
 def check_markdown_links(rep: ValidationReport) -> None:
     targets = [
         REPO_ROOT / "README.md",
+        REPO_ROOT / "README.en.md",
         REPO_ROOT / "tokens" / "README.md",
         REPO_ROOT / "resources" / "README.md",
         REPO_ROOT / "evals" / "README.md",
+        REPO_ROOT / "evals" / "assets" / "README.md",
         REPO_ROOT / "evals" / "rubric.md",
         SKILL_MD,
         *sorted((SKILL_DIR / "references").glob("*.md")),

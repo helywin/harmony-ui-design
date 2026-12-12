@@ -1,96 +1,59 @@
 ---
 name: harmony-ui-design
 description: >-
-  Use when designing, specifying, translating, reviewing, or auditing HarmonyOS 7
-  (HarmonyOS NEXT / HDC 2026) user interfaces, components, multi-device layouts,
-  or HarmonyOS Immersive Light (沉浸光感) visual systems across any UI framework or
-  language (including React, KMP / Compose Multiplatform, KuiklyUI, ArkTS, and Flutter).
-  Grounded in Huawei's official Design Philosophy (One Harmonious Universe),
-  visual tokens, 42 official components, multi-modal HMI, and App UX Experience Standards.
+  Design, implement, or review HarmonyOS 7 (HarmonyOS NEXT) interfaces, including
+  鸿蒙 UI, 沉浸光感 (Immersive Light), card spacing, typography, motion, accessibility,
+  and adaptive layouts. Use for HarmonyOS design work in ArkTS, React, Flutter,
+  Compose Multiplatform (KMP), KuiklyUI, or another UI framework.
 ---
 
-# HarmonyOS 7 UI Design Skill（跨语言 / 全场景鸿蒙设计规范）
+# HarmonyOS 7 UI 设计
 
-本 Skill 用于指导任意语言与 UI 框架（**React、KMP / Compose Multiplatform、KuiklyUI、ArkTS、Flutter** 等）设计并产出**美学风格高度一致、具备 HarmonyOS 7 沉浸光感（Immersive Light）质感、且通过官方 UX 体验标准**的鸿蒙界面。
+先确定用户要完成的操作、交付形式、目标窗口和输入方式。沿用项目已有的框架、导航和主题。缺少设备信息时说明所选窗口，只有会改变方案的关键条件才需要追问。
 
-> **核心原则**：本仓库不预设特定语言的实现 Demo，而是以**官方归档文档 + 语言无关 Design Token + 跨框架渲染原语契约**作为唯一事实来源（Single Source of Truth）。
+- **设计或答疑**。给出适用条件、具体数值、状态变化和必要的取舍。问单个控件时直接回答该控件。
+- **实现**。从真实入口走到操作结果，补齐返回、取消和不可用时的处理。遵循目标项目的代码约定。这个技能仓库只维护规范、资源和评测，运行原型放在目标项目或仓库外。
+- **评审**。按影响列出问题，给出位置、复现条件、依据和修正建议。区分强制要求、设计建议和项目约定。只要求评审时保持只读。
 
----
+给开发者的规格要让人能按值实现。用需求中的控件名定位，保留对应的组件名和关键属性名。区分默认值、建议值和硬性限制，说明适用的窗口和变体。正文里的尺寸、字号和时长随数值写单位，如 `56 vp`、`16 fp`、`250 ms`。表格可按列标单位。引用颜色或曲线时保留原参数及用途，近似值单独注明。
 
-## 一、最高设计准绳：One Harmonious Universe
+## 先安排内容和留白
 
-所有视觉取舍、光感克制与多端演化均以《设计理念》（`design-concepts-0000001795698445`）为终局裁决，执行任何设计前先对照三条铁律（详阅 [references/philosophy.md](./references/philosophy.md)）：
+做页面、列表或卡片时，先读[设计理念中的卡片内边距](./references/philosophy.md#怎样决定卡片内边距)。先确定最重要的一组信息和主操作，再分配页面外边距、卡间距、卡内边距和组内间距。检查每段距离由哪一层提供，尤其留意列表行、默认段落边距和图标热区自带的空白。
 
-1. **One（万物归一 · 以人为本）**：一切由严谨人因结论驱动——清晰易读的字号与对比度、几何亲和的 Symbol 图标、自然直觉的层级与可交互暗示（Affordance）、零学习负担的主动适配（无障碍大字体、智感握姿、事件归一）。
-2. **Harmonious（一生为二 · 平衡共生）**：虚与实、阴与阳、内容与浮层和谐交融——将物理世界的光影材质与弹性记忆映射入数字界面；在 **HarmonyOS 7** 中体现为**沉浸光感（Immersive Light）**，内容全出血铺底，悬浮控件以通透光学介质轻盈分离 Z 轴层级。
-3. **Universe（三生万物 · 演化自如）**：天生面向全场景多设备——用统一视觉与交互基因降低学习成本（一致性），同时针对手机、双/三/阔折叠屏、平板、电脑、智能座舱、穿戴与智慧屏的尺寸、视距和输入方式深度差异化演化（差异性），兼顾全球化（RTL/膨胀预留）、无障碍与数字健康。
+手机普通文字卡可从左右 `16 vp`、上下 `12 vp` 起步，紧凑图文卡先试四边 `12 vp`，通栏封面贴边、说明区单独缩进，设置卡让每一行负责留白。这些是设计起点。检查真实文字宽度和对齐线，必要时重排。问具体间距时直接给出选值、依据和扣完图片与控件后的可用宽度。桌面服务卡片另按系统规范处理。
 
----
+## 按问题查资料
 
-## 二、按需渐进加载路由（Progressive Disclosure）
+下表按需选读，组合任务再补相关条目。查数值时按字段检索 JSON。遇到例外或依据冲突，从[归档索引](../../../docs/INDEX.md)定位对应设备和组件的原文。若只安装了技能目录，说明缺少的文件，避免把推测写成已核实的规范。
 
-根据当前任务类型，**只读取相关参考文档**，避免无意义上下文膨胀：
-
-| 任务场景 | 必读核心规范（`references/`） | 机读 Token / 归档资产 |
+| 要解决的问题 | 先看这里 | 重点 |
 |---|---|---|
-| **所有设计/评审任务起点** | [references/philosophy.md](./references/philosophy.md) | `tokens/harmonyos-7.tokens.json` |
-| **色彩 / 深色模式 / 字体排版 / 圆角 / 间隔 / 图标** | [references/visual-foundations.md](./references/visual-foundations.md) | `resources/fonts/harmonyos-sans/` · `resources/symbols/` |
-| **HarmonyOS 7 沉浸光感（材质/折射/流光/反色/降级）** | [references/immersive-light.md](./references/immersive-light.md) | `tokens/immersive-light.spec.json` |
-| **具体控件设计与状态规格（42 控件全集）** | [references/components.md](./references/components.md) | `docs/design-guides/02-components/`（深度查原件） |
-| **断点 / 栅格 / 手机·折叠·平板·PC·座舱·穿戴·电视适配** | [references/layout-and-devices.md](./references/layout-and-devices.md) | `docs/design-guides/06-multi-device/` |
-| **物理弹簧 / 一镜到底 / 键鼠焦点手势 / 文案 / 全球化 / 隐私** | [references/motion-and-hmi.md](./references/motion-and-hmi.md) | `docs/design-guides/01-general-foundations/motion/` · `03-hmi/` |
-| **实况窗 / 闪控球 / 卡片 / 多窗口 / 平行视界 / 元服务** | [references/system-features.md](./references/system-features.md) | `docs/design-guides/04-system-features-and-capabilities/` |
-| **翻译至 React / KMP / KuiklyUI / ArkTS / Flutter** | [references/cross-framework-bridge.md](./references/cross-framework-bridge.md) | `resources/brand-icons/` · `resources/manifest.json` |
-| **UI 走查 / UX 体验标准打分 / 迭代评测** | [references/ux-audit-rubric.md](./references/ux-audit-rubric.md) | `docs/design-guides/08-ux-standards/` |
+| 整体设计、跨端取舍 | [设计理念](./references/philosophy.md) | One Harmonious Universe，先保证内容和操作清楚，再处理层次与设备差异 |
+| 颜色、字号、间距、圆角、图标 | [视觉基础](./references/visual-foundations.md) · [基础参数](../../../tokens/harmonyos-7.tokens.json) | 按主题绑定语义色，核对最终合成对比度。用 [Symbol 映射](../../../resources/symbols/name_map_new.json) 查图标语义和镜像 |
+| 控件尺寸、组合、状态和平台差异 | [42 个控件](./references/components.md) | 先查具体控件及变体，再套用通用上限。区分可见尺寸和可点击热区 |
+| 沉浸光感、反色和低配回退 | [材质与交互](./references/immersive-light.md) · [光学参数](../../../tokens/immersive-light.spec.json) | 先判断位置是否适用，再选厚度、用户强度和实际算力档位 |
+| 分屏、折叠、平板、桌面、座舱、穿戴、电视 | [布局与设备](./references/layout-and-devices.md) | 用当前窗口宽高和折叠状态，保留选择、输入、滚动位置和导航入口 |
+| 转场、手势、焦点、文案、RTL、大字体、隐私 | [动效与交互](./references/motion-and-hmi.md) | 全屏转场按屏幕英寸查时长下限，按运动距离查上限。核对中断、键鼠等效操作和长文本重排 |
+| 实况窗、闪控球、卡片、元服务、账号、多窗口 | [系统特性](./references/system-features.md) | 区分应用可控的交互、系统模板与宿主回执 |
+| 翻译到目标框架 | [跨框架映射](./references/cross-framework-bridge.md) | 只取目标端相关列，说明原生能力、近似实现和降级条件 |
+| 体验走查或验收 | [UX 体验标准](./references/ux-audit-rubric.md) | 按设备和场景检查适用条款。跑仓库评测时另看[评分与证据](../../../evals/rubric.md)和[配图](../../../evals/assets/README.md) |
 
-> 若需查证某垂类行业（影音、社交、新闻、电商、金融、出行、办公等 13 行业）或原生光学/HDS API 细节，直接检索仓库内 `docs/INDEX.md` 定位对应的 197 篇官方原件。实跑本仓 Benchmark 时先查 [评测配图](../../../evals/assets/README.md)，复用符合场景的归档素材。
+## 容易影响结果的决定
 
----
+**颜色和排版**。沿用已有主题。新建普通手机页面默认用 HarmonyOS Sans 和语义色，品牌色浅 `#0A59F7`、深 `#317AF7`，画布浅 `#F1F3F5`、深 `#000000`。数字列用 `tnum`。浅色正文对比度 `>4.5:1`，深色正文 `>5:1` 且 `≤17.6:1`，特殊设备另查体验标准。
 
-## 三、标准设计工作流（6 步闭环）
+**布局**。布局用 `vp`，字号用随系统缩放的 `fp`。手机和平板热区推荐 `48×48 vp`，最低 `40×40 vp`。放大字号后按实际剩余宽度决定是否换行，能并排的文字和开关保留同一行。普通页面不要套用服务卡片的字号上限。按 `320/600/840/1440 vp` 判断窗口档位，跨断点重排时保持任务连续。手机底部导航条通常避让 `28 vp`，多窗口按实际系统区域处理。
 
-### Step 1：明确场景、目标设备与目标 UI 库
-- 识别页面类型（浏览型 / 效率型 / 沉浸型 / 元服务）、目标设备形态（单端还是多端演化）以及目标渲染引擎（React / KMP / KuiklyUI / ArkTS / Flutter）。
-- 若用户未指定主题与强度，默认同时给出 **Light + Dark 双态 Token** 及沉浸光感 **均衡档（Balanced）** 设计方案。
+**材质**。正文、普通列表卡片和持续播放的视频上方固定控件优先用常规背板。适用的悬浮顶栏按钮和耦合搜索用 `ULTRA_THIN`，底部悬浮页签用 `THIN`，合规的局部信息浮层用 `REGULAR`，菜单用 `THICK`，对话框和半模态用 `ULTRA_THICK`。不要嵌套材质、重复模糊或用不透明底色遮盖效果。
 
-### Step 2：奠定视觉基石（禁止凭空编造色值与尺寸）
-- **色彩**：严守宇宙蓝（Light `#0A59F7` / Dark `#317AF7`）+ 雪域灰（Light `#F1F3F5` / Dark `#000000` 画布 + `#191A1C`/`#202224`/`#2E3033` 阶梯抬升），前景按 90%/60%/40%/20% 四级语义透明度分层；深色模式正文对比度 **> 5:1 且 ≤ 17.6:1**（防暗室眩光）。
-- **排版**：使用 `HarmonyOS Sans`（数值开启 `tnum`）与官方 15 级阶梯（`Display` / `Title` / `Subtitle` / `Body` / `Caption`），预留无障碍大字体与多语种膨胀空间。
-- **形态与节奏**：严格遵守 `8vp/4vp` 栅格、圆角层级正相关（`4 → 8 → 16 → 20 → 32 vp` + 同心嵌套公式）及设备安全边距（含底部 **`28 vp`** 导航条避让）。
-- **图标**：优先引用官方 `HarmonyOS Symbol` 语义名（可查 `resources/symbols/name_map_new.json`，RTL 切 `mirror_unicode`），遵循 `24vp` 网格与 `1.5vp` 圆头描边。
+- 默认强度 `Balanced`。Rosen 管线查 `rosen_grounded_params`，无着色器的 Web 近似查 `cross_engine_balanced_reference`。分别说明请求档位和实际效果，单层模糊不足以达到 `EXQUISITE`。
+- 薄档在支持时对语义前景逐项做多点反色和回滞。顶栏渐进模糊限于内容列，向下延伸 `32 vp`。底部悬浮页签用 `56 vp` 胶囊和 `16 vp` 渐变蒙层。降至 `SMOOTH` 时连同延展层一起停止实时滤镜和反色。中档 `GENTLE` 的 `BindSheet` 也走此回退。
 
-### Step 3：正确设计 HarmonyOS 7 沉浸光感（Immersive Light / 炫彩透光）
-严格按 [references/immersive-light.md](./references/immersive-light.md) 与 `tokens/immersive-light.spec.json` 落实（**严禁用扁平发灰毛玻璃冒充 `EXQUISITE`，也严禁错做成 0 模糊强鱼眼畸变的 Apple Liquid Glass**）：
-1. **选对位置、结构与五档厚度（源码校准）**：
-   - 顶部悬浮标题栏（`STACK` 透底 + 仅限主内容列宽的**多段真渐进模糊 `+32 vp`** + **独立圆形/胶囊动作按钮**）及顶栏耦合搜索/子页签 → **`ULTRA_THIN`**；
-   - 底部悬浮页签（`56 vp` 胶囊 + 可选分离式圆形侧钮 + 轻盈 `+16 vp` 渐变色蒙层）及底部悬浮搜索、悬浮分段按钮 → **`THIN`**；
-   - 已满足材质使用条件的局部悬浮信息容器 → **`REGULAR`**，使用稳定的语义前景色；
-   - 菜单 / Toast / SnackBar / Popup / 索引条浮泡 / 文本选择菜单 → **`THICK`**；弹出框 Dialog / 半模态 BindSheet → **`ULTRA_THICK`**；
-   - 数值按渲染管线读取 JSON。Rosen 读 `rosen_grounded_params`，无着色器 Web 读 `cross_engine_balanced_reference`。两种参数分别控制原生亮度曲线与 Web 合成；
-   - 全页交互特例：`Slider`（悬浮光感 + 发光粒子）、`Toggle Switch`（悬浮光感 + 拖拽切换）、`Select`。
-2. **还原鸿蒙标志性光学与光场交互（`EXQUISITE` 必备）**：
-   - **提亮去脏灰（`BlurVibrancy` / `bgKBS`）**：浮层叠加高饱和提亮润色，绝不允许浅色 Menu 在暗图上发灰发脏；
-   - **窄边微浮雕 + 方向性双瓣高光边**：用 SDF 窄边微浮雕与随底色变色的对角/顶底方向高光环取代死板均匀 `1px` 灰白边，统一配官方空气感投影（`blur 26vp, offsetY +8vp, rgba(5,5,5,0.08)`）；
-   - **3D 多组件点光源与流光（`lightEffect` / `hdsEffect`）**：触碰/悬停不仅产生内部柔和光晕，还照亮相邻控件面向触点的边框（`BORDER` / `DEFAULT_FEATHERING_BORDER`）；Menu/Dialog 弹出配双边周长流光（`DUAL_EDGE_FLOW_LIGHT`）；
-   - **耦合硬细则**：薄材质开启 `colorInvert` 且绑定语义色 Token；半模态内卡不透明度 **`< 60%`** 且关闭按钮开光感；分段按钮选中胶囊 **`< 20%`** 且内缩 **`4 vp`**；彩色光感钮用半透明 `materialColor`（自动关闭边浮雕）。
-3. **声明请求档位与实际档位**。`EXQUISITE` 使用微浮雕、提亮润色和邻边受光，`GENTLE` 使用单路模糊和提亮润色，`SMOOTH` 使用实底或静态微透背板、细描边和 `26vp` 轻投影。低配及减少透明度回退时，整个材质区域（含顶栏延展层）随实际档位关闭实时背景滤镜，状态标签跟随实际档位。`BindSheet` 在 `GENTLE` 档降为 `SMOOTH`。
+**交互**。按下即反馈，确认激活后才执行业务动作。为同一入口设计打开、返回、进场中取消三条路径。正常动效从当前画面连续退出，完成后再移除视图。减少动态效果时仍要处理焦点、遮挡和状态恢复。区分模态层的焦点隔离与非模态菜单的自然离开。
 
-### Step 4：布局、组件与多端响应式演化
-- 按 `600/840/1440 vp` 与 4/8/12 列栅格（最大内容宽 `2220 vp`）设计窗口演化。按设备与业务选择侧边导航或适用的底部页签。迁移时保留当前项和全部入口，`≥1440 vp` 优先给 2–3 项页签采用侧边导航。具体条件见 [布局与设备](./references/layout-and-devices.md)。
-- 严守通用组件宽度上限：**浮层 ≤ `400 vp`**、**按钮组/分段按钮 ≤ `448 vp`**、**居中半模态 `480 vp`**、**手机菜单 `224 vp`**。
-- 若涉及 PC / 折叠屏 / 穿戴 / 智慧屏 / 智能座舱，按 [references/layout-and-devices.md](./references/layout-and-devices.md) 落实专属差异化（如 PC 小圆角+外描边+焦点阴影+最大化/最小化/关闭顺序；折叠悬停上 `16vp`/下 `40vp` 折痕避让；穿戴 `ArcList 108%` 中心缩放；座舱 `≥15.4mm` 宁缩宽不缩高且主按钮居左）。
+## 交付前核对
 
-### Step 5：动效、多模态交互与跨引擎翻译
-- 动效优先物理弹簧（可打断、继承手势初速度），简单补间用标准曲线 `(0.4, 0, 0.2, 1)` 或减速入场 `(0, 0, 0.4, 1)`；点击必须在 **`touch down`** 瞬间响应；长距离 `≤350ms`、短距离 `≤250ms`、微动效 `≤150ms` 且全屏转场不低于屏幕对应下限（`200/250/300ms`）。
-- 补齐多模态事件归一（长按上下文菜单同步右键/双指/`Shift+F10`、仅可交互元素可获焦、悬停与手形指针不重复）。
-- 若输出面向特定 UI 库的设计方案或组件实现指导，按 [references/cross-framework-bridge.md](./references/cross-framework-bridge.md) 明确原语映射并主动纠偏该框架常见“非鸿蒙化”陷阱（如 Flutter 去水波纹与改圆形 Checkbox、React 去全页重阴影、KMP 去 M3 默认粉紫与 80dp 实色底栏、ArkTS 严守 `systemMaterial` 生效区）。
-
-### Step 6：强制自检门禁（输出前必过）
-交付设计规范或实现前，按 [references/ux-audit-rubric.md](./references/ux-audit-rubric.md) 核对以下项目。
-- [ ] **理念自洽**：是否体现 One（人因直觉）、Harmonious（虚实光感）、Universe（多端一致与差异）？
-- [ ] **对比度与符号语义合规**。按 [视觉基础](./references/visual-foundations.md) 用触控、鼠标和键盘触发适用的常态、悬停、按压、获焦和选中状态，核对最终合成前景与背板。薄材质采用逐项多点与回滞 `colorInvert`，图标与实际动作语义对应。
-- [ ] **光感保真与零滥用**：无全屏铺材质、无材质嵌套、无重复叠加背景模糊、无不透明底色遮盖材质、无固定悬停在视频/动图之上；高算力 `EXQUISITE` 薄档透彩不发灰、厚档洁净高饱和、`≤1px` 发丝方向高光边（禁 `2–3px` 厚白塑料边）、等弧长周长双边流光、点光源邻边交互与独立胶囊/真渐进模糊顶栏（非扁平发灰毛玻璃，亦非苹果强鱼眼液态玻璃）？
-- [ ] **热区与字号达标**：手机/平板热区 ≥48vp（硬底线 ≥40vp）、字号 ≥12vp（硬底线 ≥8vp）、导航条 `28vp` 避让与挖孔避让完备？
-- [ ] **控件反模式清零**：无 Bottom Tab 与 ToolBar 共存、无单按钮 ToolBar、无孤立 Toggle Button、无空输入可点确认的 Dialog、无密码框字数统计？
-- [ ] **跨框架保真**：目标 UI 库已按跨端契约消除了原生默认风格（Material/Web 通用模板）残留？
-- [ ] **实跑证据**。对目标端的视觉与交互验收项，记录真实入口、目标对象、操作前后结果及可复核截图或轨迹。涉及阈值时检查两侧，依赖宿主能力时检查回退。动效取样覆盖输入到首帧及中断前后。
+- 规范给出可验证的预期。实现或评审只报告实际观察到的结果，注明运行环境和未测项。浏览器模拟无法确认系统宿主行为或真机帧率。
+- 布局变化检查临界点两侧。短窗口叠加大字或 RTL 时，核对滚动过程能完整读到每行，尤其是固定操作区上方的末行。
+- 动效检查输入到首帧、进出场中间帧和中断后的落点。用键盘和指针实际尝试访问被遮挡的控件，关闭后确认焦点去向。视觉检查按适用主题和交互态核对图标、热区及前景与背板的最终对比度。
